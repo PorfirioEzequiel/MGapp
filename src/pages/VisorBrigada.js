@@ -239,13 +239,13 @@ const VisorBrigada = () => {
 
   // ── Render ────────────────────────────────────────────────────────────────
   if (cargando) return (
-    <div className="h-dvh bg-slate-900 flex items-center justify-center">
+    <div className="h-screen bg-slate-900 flex items-center justify-center" style={{ height: '100dvh' }}>
       <div className="w-8 h-8 border-4 border-blue-400 border-t-transparent rounded-full animate-spin" />
     </div>
   );
 
   if (!brigada) return (
-    <div className="h-dvh bg-slate-900 flex items-center justify-center px-6">
+    <div className="h-screen bg-slate-900 flex items-center justify-center px-6" style={{ height: '100dvh' }}>
       <div className="text-center">
         <p className="text-5xl mb-4">🗺️</p>
         <p className="text-white font-bold text-lg">Brigada no encontrada</p>
@@ -264,7 +264,7 @@ const VisorBrigada = () => {
   const seccionesOrdenadas = [...(brigada.secciones ?? [])].sort((a, b) => a - b);
 
   return (
-    <div className="h-dvh flex flex-col overflow-hidden">
+    <div className="h-screen flex flex-col" style={{ height: '100dvh' }}>
 
       {/* Header */}
       <div className="flex-shrink-0 px-4 py-3 flex items-center gap-3" style={{ backgroundColor: '#0F172A' }}>
@@ -316,8 +316,8 @@ const VisorBrigada = () => {
         </div>
       )}
 
-      {/* Mapa */}
-      <div className="flex-1 relative min-h-0">
+      {/* Mapa — padding-bottom reserva espacio para la barra fija */}
+      <div className="flex-1 relative min-h-0" style={{ paddingBottom: 'calc(64px + env(safe-area-inset-bottom, 0px))' }}>
         {isLoaded ? (
           <GoogleMap
             mapContainerStyle={MAP_CONTAINER}
@@ -374,16 +374,19 @@ const VisorBrigada = () => {
 
         {/* Etiqueta de sección activa */}
         {secActiva !== null && (
-          <div className="absolute bottom-24 left-1/2 -translate-x-1/2 bg-black/80 text-white text-sm font-bold px-4 py-2 rounded-xl shadow-lg pointer-events-none">
+          <div className="absolute bottom-28 left-1/2 -translate-x-1/2 bg-black/80 text-white text-sm font-bold px-4 py-2 rounded-xl shadow-lg pointer-events-none">
             Sección {secActiva}
           </div>
         )}
       </div>
 
-      {/* Barra de seguimiento */}
+      {/* Barra de seguimiento — fixed al fondo para garantizar visibilidad en todo browser */}
       <div
-        className="flex-shrink-0 px-4 pt-3 pb-safe-or-3 border-t border-slate-800 flex items-center gap-3"
-        style={{ backgroundColor: '#0F172A' }}
+        className="fixed bottom-0 left-0 right-0 z-50 px-4 pt-3 border-t border-slate-800 flex items-center gap-3"
+        style={{
+          backgroundColor: '#0F172A',
+          paddingBottom: 'max(0.75rem, env(safe-area-inset-bottom, 0px))',
+        }}
       >
         {geoError && (
           <p className="text-xs text-red-400 flex-1">{geoError}</p>
