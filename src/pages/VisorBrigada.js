@@ -239,13 +239,13 @@ const VisorBrigada = () => {
 
   // ── Render ────────────────────────────────────────────────────────────────
   if (cargando) return (
-    <div className="h-screen bg-slate-900 flex items-center justify-center">
+    <div className="h-dvh bg-slate-900 flex items-center justify-center">
       <div className="w-8 h-8 border-4 border-blue-400 border-t-transparent rounded-full animate-spin" />
     </div>
   );
 
   if (!brigada) return (
-    <div className="h-screen bg-slate-900 flex items-center justify-center px-6">
+    <div className="h-dvh bg-slate-900 flex items-center justify-center px-6">
       <div className="text-center">
         <p className="text-5xl mb-4">🗺️</p>
         <p className="text-white font-bold text-lg">Brigada no encontrada</p>
@@ -264,7 +264,7 @@ const VisorBrigada = () => {
   const seccionesOrdenadas = [...(brigada.secciones ?? [])].sort((a, b) => a - b);
 
   return (
-    <div className="h-screen flex flex-col overflow-hidden">
+    <div className="h-dvh flex flex-col overflow-hidden">
 
       {/* Header */}
       <div className="flex-shrink-0 px-4 py-3 flex items-center gap-3" style={{ backgroundColor: '#0F172A' }}>
@@ -292,7 +292,7 @@ const VisorBrigada = () => {
       {panelOpen && (
         <div className="flex-shrink-0 px-4 py-3 border-b border-slate-800" style={{ backgroundColor: '#1E293B' }}>
           <p className="text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-2">Secciones asignadas</p>
-          <div className="flex flex-wrap gap-1.5 max-h-28 overflow-y-auto">
+          <div className="flex flex-wrap gap-1.5 max-h-28 overflow-y-scroll overscroll-contain" style={{ WebkitOverflowScrolling: 'touch' }}>
             {seccionesOrdenadas.map(s => (
               <span
                 key={s}
@@ -381,7 +381,10 @@ const VisorBrigada = () => {
       </div>
 
       {/* Barra de seguimiento */}
-      <div className="flex-shrink-0 px-4 py-3 border-t border-slate-800 flex items-center gap-3" style={{ backgroundColor: '#0F172A' }}>
+      <div
+        className="flex-shrink-0 px-4 pt-3 pb-safe-or-3 border-t border-slate-800 flex items-center gap-3"
+        style={{ backgroundColor: '#0F172A' }}
+      >
         {geoError && (
           <p className="text-xs text-red-400 flex-1">{geoError}</p>
         )}

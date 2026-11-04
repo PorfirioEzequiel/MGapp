@@ -175,7 +175,9 @@ const Brigadeo = () => {
         </button>
       </div>
 
-      <div className="max-w-2xl mx-auto px-4 py-5">
+      <div className="max-w-2xl mx-auto px-4 pt-5"
+        style={{ paddingBottom: 'max(1.25rem, env(safe-area-inset-bottom, 0px))' }}
+      >
 
         {/* ── LISTA ── */}
         {tab === 'lista' && (
@@ -340,13 +342,13 @@ const Brigadeo = () => {
               {secciones.length === 0 ? (
                 <p className="text-sm text-slate-400 text-center py-4">Cargando secciones…</p>
               ) : (
-                <div className="grid grid-cols-6 gap-1.5 max-h-72 overflow-y-auto pr-1">
+                <div className="grid grid-cols-5 sm:grid-cols-6 gap-1.5 max-h-72 overflow-y-auto pr-1">
                   {secciones.map(sec => (
                     <button
                       key={sec}
                       type="button"
                       onClick={() => toggleSec(sec)}
-                      className={`py-1.5 rounded-lg text-xs font-semibold transition-all ${
+                      className={`py-2 rounded-lg text-xs font-semibold transition-all ${
                         secsSel.includes(sec)
                           ? 'text-white shadow-sm'
                           : 'bg-slate-100 text-slate-500 hover:bg-slate-200'
