@@ -557,6 +557,7 @@ export default function AgregarCiudadanoCP() {
   const [confirmOpen, setConfirmOpen] = useState(false);
   const [seccionGeoAlta, setSeccionGeoAlta] = useState(null);
   const [fraccionesAlta, setFraccionesAlta] = useState([]);
+  const [cambioDeRol, setCambioDeRol] = useState(null); // null = alta nueva, string = cargo previo
   const [nuevoCiudadano, setNuevoCiudadano] = useState({
     curp: "",
     nombre: "",
@@ -658,23 +659,45 @@ export default function AgregarCiudadanoCP() {
 
     if (error) throw error;
 
+    // Roles que solo puede modificar el administrador — el SP no puede promover a estos
+    const ROLES_PROTEGIDOS = ['SP', 'ADMINISTRADOR', 'SECCIONAL', 'ENLACE', 'CONSULTOR', 'MASTER'];
+
     if (data) {
-      const role = data.puesto?.toUpperCase();
-      if (!['SM', 'BENEFICIARIO'].includes(role) ||
-          (data.poligono != null && data.poligono !== '' && String(data.poligono) !== String(user.poligono))) {
-        alert('Este CURP ya tiene otro cargo o pertenece a otro sector. Solicita su revisión al administrador.');
+      const role = data.puesto?.toUpperCase() ?? '';
+
+      // Bloqueo 1: pertenece a otro sector
+      if (data.poligono != null && data.poligono !== '' && String(data.poligono) !== String(user.poligono)) {
+        alert('Este CURP ya tiene un cargo y pertenece a otro sector. Solicita su revisión al administrador.');
         return;
       }
-      // Consultar no cambia el estatus ni guarda nada. Una SM activa se edita en su ficha.
+
+      // Bloqueo 2: cargo de estructura protegido
+      if (ROLES_PROTEGIDOS.includes(role)) {
+        alert(`Este CURP tiene el cargo de ${data.puesto}, que solo puede ser modificado por el administrador.`);
+        return;
+      }
+
+      // SM activa → redirigir a su ficha
       if (role === 'SM' && data.status === 'ACTIVO') {
         navigate(`/ciudadano/${data.id}`);
         return;
       }
-      alert("CURP encontrado, los datos serán autocompletados.");
+
+      // Cargo diferente a SM (movilizador, beneficiario, etc.) → cambio de cargo
+      const esCambio = role !== '' && role !== 'SM';
+      if (esCambio) {
+        const nombre = [data.nombre, data.a_paterno].filter(Boolean).join(' ') || 'La persona';
+        alert(`${nombre} tiene el cargo de "${data.puesto}". Los datos se autocompletarán para solicitar el alta como SM.`);
+        setCambioDeRol(data.puesto);
+      } else {
+        alert('CURP encontrado, los datos serán autocompletados.');
+        setCambioDeRol(null);
+      }
       setNuevoCiudadano((prev) => ({ ...prev, ...data, curp, puesto: 'SM' }));
     } else {
-      alert("CURP válido, ingresa los datos del ciudadano.");
+      alert('CURP válido, ingresa los datos del ciudadano.');
       setNuevoCiudadano(prev => ({ ...prev, curp }));
+      setCambioDeRol(null);
     }
     setExistingCitizen(data || null);
     setValidatedCurp(curp);
@@ -936,6 +959,21 @@ const handleSubmit = async (e, confirmed = false) => {
               <div><h2>Completa el registro</h2><p>Asigna su fracción de trabajo y ubica su domicilio.</p></div>
               <p><span className="sm-required">*</span> Campos obligatorios</p>
             </div>
+
+            {/* Aviso de cambio de cargo */}
+            {cambioDeRol && (
+              <div className="rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 flex items-start gap-3">
+                <svg className="w-5 h-5 text-amber-500 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" />
+                </svg>
+                <div>
+                  <p className="text-sm font-bold text-amber-800">Cambio de cargo</p>
+                  <p className="text-sm text-amber-700 mt-0.5">
+                    Esta persona tiene actualmente el cargo de <strong>{cambioDeRol}</strong>. Revisa sus datos, actualiza lo necesario y guarda para solicitar el alta como <strong>SM</strong>.
+                  </p>
+                </div>
+              </div>
+            )}
 
             {/* Fotos */}
             <div className="sm-form-card">
