@@ -558,6 +558,11 @@ export default function AgregarCiudadanoCP() {
   const [seccionGeoAlta, setSeccionGeoAlta] = useState(null);
   const [fraccionesAlta, setFraccionesAlta] = useState([]);
   const [cambioDeRol, setCambioDeRol] = useState(null); // null = alta nueva, string = cargo previo
+
+  // Admin puede registrar SM en cualquier sector; SP solo en el suyo
+  const isAdmin = ['administrador', 'master'].includes(user?.puesto?.toLowerCase());
+  const [adminSector, setAdminSector] = useState('');
+  const efectiveSector = isAdmin ? adminSector : user?.poligono;
   const [nuevoCiudadano, setNuevoCiudadano] = useState({
     curp: "",
     nombre: "",
@@ -639,7 +644,11 @@ export default function AgregarCiudadanoCP() {
   const validarCurp = async () => {
   const curp = nuevoCiudadano.curp.trim().toUpperCase();
   if (loading) return;
-  if (user?.puesto?.toUpperCase() !== 'SP' || !user?.poligono) {
+  if (isAdmin && !adminSector) {
+    alert('Selecciona el sector antes de continuar.');
+    return;
+  }
+  if (!isAdmin && (user?.puesto?.toUpperCase() !== 'SP' || !user?.poligono)) {
     alert('No se encontró el sector del SP. Ingresa de nuevo desde tu panel.');
     return;
   }
@@ -665,14 +674,14 @@ export default function AgregarCiudadanoCP() {
     if (data) {
       const role = data.puesto?.toUpperCase() ?? '';
 
-      // Bloqueo 1: pertenece a otro sector
-      if (data.poligono != null && data.poligono !== '' && String(data.poligono) !== String(user.poligono)) {
+      // Bloqueo 1: pertenece a otro sector (solo aplica al SP, no al admin)
+      if (!isAdmin && data.poligono != null && data.poligono !== '' && String(data.poligono) !== String(user.poligono)) {
         alert('Este CURP ya tiene un cargo y pertenece a otro sector. Solicita su revisión al administrador.');
         return;
       }
 
-      // Bloqueo 2: cargo de estructura protegido
-      if (ROLES_PROTEGIDOS.includes(role)) {
+      // Bloqueo 2: cargo de estructura protegido (solo aplica al SP, no al admin)
+      if (!isAdmin && ROLES_PROTEGIDOS.includes(role)) {
         alert(`Este CURP tiene el cargo de ${data.puesto}, que solo puede ser modificado por el administrador.`);
         return;
       }
@@ -712,11 +721,11 @@ export default function AgregarCiudadanoCP() {
 };
 
 
-  // ================= CARGAR SECCIONES (sector del coordinador) =================
+  // ================= CARGAR SECCIONES (sector del coordinador o admin) =================
   useEffect(() => {
     if (step !== 2) return;
     let cancelled = false;
-    const pol = user?.poligono;
+    const pol = efectiveSector;
     if (!pol) return;
     setCatalogLoading(true);
     setCatalogError('');
@@ -839,7 +848,7 @@ const handleSubmit = async (e, confirmed = false) => {
     return;
   }
   const validationError = catalogLoading ? 'Espera a que cargue el catálogo de asignaciones.'
-    : catalogError || validateSmAssignment(nuevoCiudadano, catalogo, user?.poligono);
+    : catalogError || validateSmAssignment(nuevoCiudadano, catalogo, isAdmin ? null : user?.poligono);
   if (validationError) { alert(validationError); return; }
   if (['url_foto_perfil', 'url_foto_ine1', 'url_foto_ine2'].some(field => !nuevoCiudadano[field])) {
     alert('Espera a que las tres fotografías se carguen correctamente antes de enviar el registro.');
@@ -914,7 +923,7 @@ const handleSubmit = async (e, confirmed = false) => {
             <FiArrowLeft aria-hidden="true" />
           </button>
           <div>
-            <p className="sm-eyebrow">Estructura territorial · Sector {user?.poligono || '—'}</p>
+            <p className="sm-eyebrow">Estructura territorial · Sector {efectiveSector || '—'}</p>
             <h1>Alta de SM</h1>
           </div>
         </div>
@@ -930,6 +939,24 @@ const handleSubmit = async (e, confirmed = false) => {
         {step === 1 && (
           <div className="sm-form-card sm-curp-card">
             <SMSectionTitle hint="Primero revisaremos si la persona ya tiene un registro para recuperar sus datos.">Comienza con su CURP</SMSectionTitle>
+
+            {/* Selector de sector — solo admin */}
+            {isAdmin && (
+              <Field label="Sector" hint="Selecciona el sector donde trabajará esta SM.">
+                <select
+                  value={adminSector}
+                  onChange={e => setAdminSector(e.target.value)}
+                  className={fieldClass}
+                  required
+                >
+                  <option value="">Seleccionar sector</option>
+                  {[1, 2, 3, 4, 5, 6, 7, 8].map(s => (
+                    <option key={s} value={s}>Sector {s}</option>
+                  ))}
+                </select>
+              </Field>
+            )}
+
             <Field label="CURP" hint="18 caracteres. Ten a la mano sus datos y fotografías.">
               <input
                 type="text"

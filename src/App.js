@@ -114,6 +114,7 @@ function App() {
         <Route path="/admin/control-mgs" element={<PrivateRoute><ControlMGS /></PrivateRoute>} />
         <Route path="/admin/recuperar-apoyos" element={<PrivateRoute><RecuperarApoyos /></PrivateRoute>} />
         <Route path="/admin/brigadeo" element={<PrivateRoute><Brigadeo /></PrivateRoute>} />
+        <Route path="/admin/agregar-sm" element={<PrivateRoute><AgregarCiudadanoCP /></PrivateRoute>} />
         <Route path="/apoyos/:usuario" element={<PrivateRoute><Apoyos /></PrivateRoute>} />
         <Route path="/menu/:usuario" element={<PrivateRoute><MeniAdmin /></PrivateRoute>} />
         <Route path="/perfil/:usuario" element={<PrivateRoute><Perfil /></PrivateRoute>} />

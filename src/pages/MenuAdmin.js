@@ -13,6 +13,7 @@ import {
   LiaRunningSolid,
   LiaChartPieSolid,
   LiaFlagSolid,
+  LiaUserPlusSolid,
 } from "react-icons/lia";
 import { useNavigate } from 'react-router-dom';
 
@@ -75,6 +76,7 @@ const MenuAdmin = () => {
         {/* Sección operación */}
         {/* <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-3 px-2 mt-6">Operación</p> */}
         <div className="flex flex-wrap -mb-4 -mx-2 mb-6">
+          <MenuItem icon={LiaUserPlusSolid} label="ALTA SM" onClick={() => navigate('/admin/agregar-sm')} color="red" />
           <MenuItem icon={LiaFileContractSolid} label="ALTAS / BAJAS" onClick={() => navigate('/solicitudes')} />
           <MenuItem icon={LiaUsersSolid} label="APOYOS" onClick={() => navigate('/admin/programas')} />
           <MenuItem icon={LiaTruckSolid} label="MERCADO SOLIDARIO" onClick={() => navigate('/admin/mercado')} color="emerald" />
