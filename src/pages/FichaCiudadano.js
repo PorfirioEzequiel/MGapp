@@ -118,6 +118,7 @@ const FichaCiudadano = () => {
   const viewerEsSM = viewer?.puesto?.toUpperCase() === "SM";
   const viewerEsSP = viewer?.puesto?.toUpperCase() === "SP";
   const viewerPoligono = viewer?.poligono != null ? String(viewer.poligono) : null;
+  const viewerEsAdmin = ['administrador', 'master'].includes(viewer?.puesto?.toLowerCase());
 
   // Cargar ciudadano
   useEffect(() => {
@@ -347,6 +348,7 @@ const FichaCiudadano = () => {
       url_foto_perfil: ciudadano.url_foto_perfil, url_foto_ine1: ciudadano.url_foto_ine1,
       url_foto_ine2: ciudadano.url_foto_ine2, cuenta_inst: ciudadano.cuenta_inst,
       cuenta_fb: ciudadano.cuenta_fb, cuenta_x: ciudadano.cuenta_x,
+      ...(viewerEsAdmin && { status: ciudadano.status }),
     };
     try {
       const changes = esSM ? changedCitizenFields(original, payload) : payload;
@@ -531,7 +533,7 @@ const FichaCiudadano = () => {
               <input className={inputCls} value={ciudadano.telefono_2 || ""} maxLength="10" onChange={e => set("telefono_2", e.target.value)} />
             </Field>
             <Field label="Ingreso a la Estructura">
-              <input type="date" className={inputCls} value={ciudadano.ingreso_estructura || ""} onChange={e => set("ingreso_estructura", e.target.value)} />
+              <input type="date" className={inputCls} value={ciudadano.ingreso_estructura ? ciudadano.ingreso_estructura.split('T')[0] : ""} onChange={e => set("ingreso_estructura", e.target.value)} />
             </Field>
             <Field label="Movilizador">
               <input className={inputCls} value={ciudadano.movilizador || ""} onChange={e => set("movilizador", e.target.value.toUpperCase())} />
@@ -554,6 +556,15 @@ const FichaCiudadano = () => {
             <Field label="Contraseña">
               <input className={inputCls} value={ciudadano.password || ""} maxLength="18" onChange={e => set("password", e.target.value)} />
             </Field>
+            {viewerEsAdmin && (
+              <Field label="Estatus">
+                <select className={selectCls} value={ciudadano.status || ""} onChange={e => set("status", e.target.value)}>
+                  <option value="ACTIVO">ACTIVO</option>
+                  <option value="SOLICITUD DE ALTA">SOLICITUD DE ALTA</option>
+                  <option value="BAJA">BAJA</option>
+                </select>
+              </Field>
+            )}
           </div>
         </div>
 

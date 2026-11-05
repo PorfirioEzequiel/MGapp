@@ -171,7 +171,7 @@ const Filtro = () => {
               Limpiar
             </button>
             <button
-              onClick={() => navigate('/agregar')}
+              onClick={() => navigate('/admin/agregar-sm')}
               className="ml-auto bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold px-5 py-2 rounded-lg transition-colors"
             >
               + Agregar SM
