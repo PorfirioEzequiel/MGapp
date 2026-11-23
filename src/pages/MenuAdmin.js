@@ -13,6 +13,8 @@ import {
   LiaRunningSolid,
   LiaChartPieSolid,
   LiaVoteYeaSolid,
+  LiaFlagSolid,
+  LiaUserPlusSolid,
 } from "react-icons/lia";
 import { useNavigate } from 'react-router-dom';
 
@@ -59,6 +61,7 @@ const MenuAdmin = () => {
           <MenuItem icon={LiaRunningSolid} label="MOVILIZADORES DE GESTIÓN" onClick={() => navigate('/admin/movilizadores')} color="sky" />
           <MenuItem icon={LiaChartPieSolid} label="CONTROL MGS" onClick={() => navigate('/admin/control-mgs')} color="emerald" />
           <MenuItem icon={LiaVoteYeaSolid} label="DEFENSA DEL VOTO 2027" onClick={() => navigate('/admin/defensa-voto')} color="violet" />
+          <MenuItem icon={LiaFlagSolid} label="BRIGADEO" onClick={() => navigate('/admin/brigadeo')} color="violet" />
         </div>
 
         {/* Sección análisis */}
@@ -75,6 +78,7 @@ const MenuAdmin = () => {
         {/* Sección operación */}
         {/* <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-3 px-2 mt-6">Operación</p> */}
         <div className="flex flex-wrap -mb-4 -mx-2 mb-6">
+          <MenuItem icon={LiaUserPlusSolid} label="ALTA SM" onClick={() => navigate('/admin/agregar-sm')} color="red" />
           <MenuItem icon={LiaFileContractSolid} label="ALTAS / BAJAS" onClick={() => navigate('/solicitudes')} />
           <MenuItem icon={LiaUsersSolid} label="APOYOS" onClick={() => navigate('/admin/programas')} />
           <MenuItem icon={LiaTruckSolid} label="MERCADO SOLIDARIO" onClick={() => navigate('/admin/mercado')} color="emerald" />

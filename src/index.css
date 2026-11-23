@@ -100,4 +100,11 @@ body {
   .animate-pulse-ring {
     animation: pulseRing 2s ease-out infinite;
   }
+  /* iOS safe-area padding para barra inferior (home indicator / notch) */
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  .pb-safe-or-3 {
+    padding-bottom: max(0.75rem, env(safe-area-inset-bottom, 0px));
+  }
 }

@@ -43,6 +43,8 @@ import ControlMGS from './admin/ControlMGS';
 import DefensaVoto from './admin/DefensaVoto';
 import RecuperarApoyos from './admin/RecuperarApoyos';
 import TerritorialMapEntry from './componentes/TerritorialMapEntry';
+import Brigadeo from './admin/Brigadeo';
+import VisorBrigada from './pages/VisorBrigada';
 
 // Componente para proteger rutas privadas
 const PrivateRoute = ({ children }) => {
@@ -74,6 +76,9 @@ function App() {
 
         {/* Visor territorial — cargo consultor, solo lectura */}
         <Route path="/visor" element={<PrivateRoute><VisorConsultor /></PrivateRoute>} />
+
+        {/* Visor público de brigada: sin login a propósito */}
+        <Route path="/brigada/:slug" element={<VisorBrigada />} />
 
         {/* Registro público de evidencias de actividades: sin login a propósito */}
         <Route path="/evidencia-actividad/:actividadId" element={<SubirEvidenciaActividad />} />
@@ -110,6 +115,8 @@ function App() {
         <Route path="/admin/control-mgs" element={<PrivateRoute><ControlMGS /></PrivateRoute>} />
         <Route path="/admin/defensa-voto" element={<PrivateRoute><DefensaVoto /></PrivateRoute>} />
         <Route path="/admin/recuperar-apoyos" element={<PrivateRoute><RecuperarApoyos /></PrivateRoute>} />
+        <Route path="/admin/brigadeo" element={<PrivateRoute><Brigadeo /></PrivateRoute>} />
+        <Route path="/admin/agregar-sm" element={<PrivateRoute><AgregarCiudadanoCP /></PrivateRoute>} />
         <Route path="/apoyos/:usuario" element={<PrivateRoute><Apoyos /></PrivateRoute>} />
         <Route path="/menu/:usuario" element={<PrivateRoute><MeniAdmin /></PrivateRoute>} />
         <Route path="/perfil/:usuario" element={<PrivateRoute><Perfil /></PrivateRoute>} />

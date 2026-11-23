@@ -403,12 +403,15 @@ test('una SM activa abre edición sin cambiar su estatus', async () => {
   expect(mockWrites).toHaveLength(0);
 });
 
-test.each([{ poligono: 8 }, { puesto: 'SP' }])('alta impide sobrescribir un CURP de otro sector o cargo: %j', async overrides => {
+test.each([
+  [{ poligono: 8 }, 'pertenece a otro sector'],
+  [{ puesto: 'SP' }, 'cargo de SP, que solo puede ser modificado por el administrador'],
+])('alta impide sobrescribir un CURP de otro sector o cargo: %j', async (overrides, expectedAlert) => {
   mockExisting = { ...mockCitizen, ...overrides };
   await startAlta();
   expect(screen.queryByRole('button', { name: 'Guardar solicitud de alta' })).not.toBeInTheDocument();
   expect(mockWrites).toHaveLength(0);
-  expect(window.alert).toHaveBeenCalledWith(expect.stringContaining('otro cargo o pertenece a otro sector'));
+  expect(window.alert).toHaveBeenCalledWith(expect.stringContaining(expectedAlert));
 });
 
 test('si otro capturista da de alta el CURP entretanto, el insert falla sin sobrescribirlo', async () => {
