@@ -77,3 +77,34 @@ test('Control MGS carga y exporta más de mil registros sin truncarlos', async (
     expect(XLSX.utils.sheet_to_json(workbook.Sheets['Control MGS'])).toHaveLength(1004);
   } finally { mockMovs.splice(3); }
 });
+
+test.each([
+  ['nulo', null],
+  ['vacío', ''],
+  ['ausente', undefined],
+  ['capturado', 'mg-prueba'],
+])('abre y cierra las MGs de una SM con usuario %s y permite ver la lista general', async (_, usuario) => {
+  mockMovs.push({ id: 4, movilizador: 'sm1', nombre: 'MG DE PRUEBA', usuario });
+  try {
+    render(<MemoryRouter><ControlMGS /></MemoryRouter>);
+    fireEvent.change(screen.getByLabelText('PIN de acceso'), { target: { value: '2027' } });
+    const sm = await screen.findByRole('button', { name: /SM UNO/ });
+    expect(sm).toHaveTextContent('2/10');
+    expect(screen.queryByText('MG DE PRUEBA')).not.toBeInTheDocument();
+
+    fireEvent.click(sm);
+    expect(screen.getByText('MG DE PRUEBA')).toBeVisible();
+    expect(screen.getByText('ANA LÓPEZ RUIZ')).toBeVisible();
+    expect(screen.queryByText('LUISA PÉREZ')).not.toBeInTheDocument();
+
+    fireEvent.click(sm);
+    expect(screen.queryByText('MG DE PRUEBA')).not.toBeInTheDocument();
+    fireEvent.click(sm);
+    expect(screen.getByText('MG DE PRUEBA')).toBeVisible();
+
+    fireEvent.click(screen.getByRole('button', { name: /Lista MGS/ }));
+    // Both responsive views retain the record and its responsible SM.
+    expect(screen.getAllByText('MG DE PRUEBA')).toHaveLength(2);
+    expect(screen.getByRole('heading', { name: 'Control MGS' })).toBeVisible();
+  } finally { mockMovs.splice(3); }
+});
