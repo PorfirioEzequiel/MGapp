@@ -40,6 +40,7 @@ import Mensajeria from './admin/Mensajeria';
 import MoviladoresGestion from './admin/MoviladoresGestion';
 import SubirEvidenciaActividad from './pages/SubirEvidenciaActividad';
 import ControlMGS from './admin/ControlMGS';
+import DefensaVoto from './admin/DefensaVoto';
 import RecuperarApoyos from './admin/RecuperarApoyos';
 import TerritorialMapEntry from './componentes/TerritorialMapEntry';
 
@@ -107,6 +108,7 @@ function App() {
         <Route path="/admin/movilizadores" element={<PrivateRoute><MoviladoresGestion /></PrivateRoute>} />
         <Route path="/captura" element={<PrivateRoute><MoviladoresGestion /></PrivateRoute>} />
         <Route path="/admin/control-mgs" element={<PrivateRoute><ControlMGS /></PrivateRoute>} />
+        <Route path="/admin/defensa-voto" element={<PrivateRoute><DefensaVoto /></PrivateRoute>} />
         <Route path="/admin/recuperar-apoyos" element={<PrivateRoute><RecuperarApoyos /></PrivateRoute>} />
         <Route path="/apoyos/:usuario" element={<PrivateRoute><Apoyos /></PrivateRoute>} />
         <Route path="/menu/:usuario" element={<PrivateRoute><MeniAdmin /></PrivateRoute>} />
