@@ -6,6 +6,7 @@ const mockUpdate = jest.fn();
 const mockInsert = jest.fn();
 const mockFilters = jest.fn();
 let mockExisting;
+let mockLookup;
 let mockUpdateResult;
 const mockSM = { usuario: 'sm-prueba', nombre: 'SM PRUEBA', poligono: 2, seccion: 4251, ubt: 17 };
 let mockSms;
@@ -17,7 +18,7 @@ const mockClient = { from: () => {
   query.update = record => { query.operation = 'update'; mockUpdate(record); return query; };
   query.insert = records => { query.operation = 'insert'; mockInsert(records); return query; };
   query.then = (resolve, reject) => Promise.resolve(
-    query.operation === 'lookup' ? { data: mockExisting, error: null } :
+    query.operation === 'lookup' ? mockLookup() :
     query.operation === 'update' ? mockUpdateResult :
     query.operation === 'insert' ? { error: null } : { data: mockSms, error: null }
   ).then(resolve, reject);
@@ -29,8 +30,47 @@ const MoviladoresGestion = require('./MoviladoresGestion').default;
 beforeEach(() => {
   jest.clearAllMocks();
   mockExisting = { id: 42, puesto: 'BENEFICIARIO' };
+  mockLookup = jest.fn(() => ({ data: mockExisting, error: null }));
   mockUpdateResult = { data: [{ id: 42 }], error: null };
   mockSms = [mockSM];
+});
+
+test.each([
+  [null, 'CURP no registrada. Puedes continuar con la captura.'],
+  [{ id: 42, puesto: 'SM' }, 'Esta CURP ya está registrada en el sistema. No se puede crear otro registro.'],
+  [{ id: 42, puesto: 'BENEFICIARIO' }, /Esta CURP ya existe como beneficiario/],
+])('consulta la CURP antes de enviar y distingue el registro %j', async (existing, message) => {
+  mockExisting = existing;
+  render(<MemoryRouter><MoviladoresGestion /></MemoryRouter>);
+  fireEvent.change(screen.getByPlaceholderText('GALO800101HMCRZN09'), { target: { value: 'LORA900101MMCPZN09' } });
+  expect(screen.getByText('Buscando CURP en el sistema…')).toBeInTheDocument();
+  expect(await screen.findByText(message)).toBeInTheDocument();
+  expect(mockInsert).not.toHaveBeenCalled();
+  expect(mockUpdate).not.toHaveBeenCalled();
+});
+
+test('una respuesta anterior no contamina una CURP nueva y borrar limpia el aviso', async () => {
+  let resolveFirst;
+  mockLookup.mockImplementationOnce(() => new Promise(resolve => { resolveFirst = resolve; }));
+  mockExisting = null;
+  render(<MemoryRouter><MoviladoresGestion /></MemoryRouter>);
+  const input = screen.getByPlaceholderText('GALO800101HMCRZN09');
+  fireEvent.change(input, { target: { value: 'LORA900101MMCPZN09' } });
+  await waitFor(() => expect(mockLookup).toHaveBeenCalledTimes(1));
+  fireEvent.change(input, { target: { value: 'GALO800101HMCRZN09' } });
+  expect(await screen.findByText('CURP no registrada. Puedes continuar con la captura.')).toBeInTheDocument();
+  resolveFirst({ data: { id: 42, puesto: 'SM' }, error: null });
+  fireEvent.change(input, { target: { value: '' } });
+  expect(screen.queryByText(/Esta CURP ya está registrada/)).not.toBeInTheDocument();
+  expect(screen.getByText(/Al completar la CURP/)).toBeInTheDocument();
+});
+
+test('un error de consulta no presenta la CURP como disponible', async () => {
+  mockLookup.mockReturnValue({ data: null, error: { message: 'Sin conexión' } });
+  render(<MemoryRouter><MoviladoresGestion /></MemoryRouter>);
+  fireEvent.change(screen.getByPlaceholderText('GALO800101HMCRZN09'), { target: { value: 'LORA900101MMCPZN09' } });
+  expect(await screen.findByText(/No se pudo consultar la CURP/)).toBeInTheDocument();
+  expect(screen.queryByText(/CURP no registrada/)).not.toBeInTheDocument();
 });
 
 test.each([
@@ -73,7 +113,7 @@ async function submitForm(interior = 'a2', capturista = 'Karina') {
   fillAndSubmit(interior);
 }
 
-function fillAndSubmit(interior = 'a2', curp = 'LORA900101MMCPZN09') {
+function fillAndSubmit(interior = 'a2', curp = 'LORA900101MMCPZN09', submit = true) {
   const fields = {
     'JUAN PABLO': 'ana', 'GARCÍA': 'lopez', 'LÓPEZ': 'ruiz',
     'GALO800101HMCRZN09': curp, '5512345678': '0123456789',
@@ -86,8 +126,25 @@ function fillAndSubmit(interior = 'a2', curp = 'LORA900101MMCPZN09') {
     fireEvent.change(input, { target: { value: '' } });
     fireEvent.change(input, { target: { value } });
   });
-  fireEvent.click(screen.getByRole('button', { name: 'Registrar Movilizador' }));
+  if (submit) fireEvent.click(screen.getByRole('button', { name: 'Registrar Movilizador' }));
 }
+
+test.each(['BENEFICIARIO', null])('después de consultar en vivo permite guardar %s sin cambiar el flujo', async puesto => {
+  mockExisting = puesto ? { id: 42, puesto } : null;
+  render(<MemoryRouter><MoviladoresGestion /></MemoryRouter>);
+  fireEvent.click(screen.getByRole('radio', { name: 'Karina' }));
+  fireEvent.focus(screen.getByPlaceholderText('Buscar por nombre, sección o sector…'));
+  fireEvent.click(await screen.findByRole('button', { name: /SM PRUEBA/ }));
+  fillAndSubmit('a2', 'LORA900101MMCPZN09', false);
+  await screen.findByText(puesto ? /Esta CURP ya existe como beneficiario/ : /CURP no registrada/);
+  expect(mockUpdate).not.toHaveBeenCalled();
+  expect(mockInsert).not.toHaveBeenCalled();
+  fireEvent.click(screen.getByRole('button', { name: 'Registrar Movilizador' }));
+  expect(await screen.findByRole('status')).toHaveTextContent(puesto ? 'actualizado de Beneficiario a Movilizador' : 'registrado correctamente');
+  expect(mockLookup).toHaveBeenCalledTimes(2);
+  expect(puesto ? mockUpdate : mockInsert).toHaveBeenCalledTimes(1);
+  expect(puesto ? mockInsert : mockUpdate).not.toHaveBeenCalled();
+});
 
 test('convierte al beneficiario actualizando datos personales, domicilio y asignación en el mismo registro', async () => {
   await submitForm();
