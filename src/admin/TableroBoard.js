@@ -1138,7 +1138,7 @@ const TableroBoard = ({ readOnly = false }) => {
     if (!af) return null;
 
     const pipeSource = af.mode === 'seccion' ? af.seccion : af.total;
-    const { entregadas_sp = 0, comprobadas = 0 } = pipeSource ?? {};
+    const { impresiones = 0, comprobadas = 0 } = pipeSource ?? {};
     const pipeline = pipeSource ? [
       { label: 'Impresiones',   value: pipeSource.impresiones,   dot: '#64748B' },
       { label: 'Loteadas',      value: pipeSource.loteadas,      dot: '#3B82F6' },
@@ -1148,7 +1148,7 @@ const TableroBoard = ({ readOnly = false }) => {
       { label: 'Sin entregar',  value: pipeSource.sin_entregar,  dot: '#E11D48' },
     ].filter(r => r.value != null) : [];
 
-    const pctGlobal = entregadas_sp > 0 ? (comprobadas / entregadas_sp) * 100 : 0;
+    const pctGlobal = impresiones > 0 ? (comprobadas / impresiones) * 100 : 0;
 
     const semaforoColor = (p) => {
       if (p === null || p === undefined || isNaN(p)) return '#9CA3AF';
@@ -1159,7 +1159,7 @@ const TableroBoard = ({ readOnly = false }) => {
       return '#DC2626';
     };
     const semaforoLabel = (p, noData) => {
-      if (noData) return 'Sin entregas';
+      if (noData) return 'Sin impresiones';
       if (p >= 90) return 'Excelente';
       if (p >= 75) return 'Bien';
       if (p >= 50) return 'Regular';
@@ -1188,11 +1188,11 @@ const TableroBoard = ({ readOnly = false }) => {
           .map(r => ({
             label: `Sec. ${r.seccion}`,
             key: r.seccion,
-            entregadas_sp: r.entregadas_sp ?? 0,
+            impresiones: r.impresiones ?? 0,
             comprobadas:   comprobadasMongo[r.seccion] ?? r.comprobadas ?? 0,
           }))
-          .filter(r => r.entregadas_sp > 0)
-          .map(r => ({ ...r, pct: (r.comprobadas / r.entregadas_sp) * 100 }))
+          .filter(r => r.impresiones > 0)
+          .map(r => ({ ...r, pct: (r.comprobadas / r.impresiones) * 100 }))
           .sort((a, b) => a.pct - b.pct) // peor primero = más accionable
           .slice(0, 20) || null;
       }
@@ -1201,17 +1201,17 @@ const TableroBoard = ({ readOnly = false }) => {
         .map(([sp, d]) => ({
           label: `Sector ${sp}`,
           key: sp,
-          entregadas_sp: d.entregadas_sp ?? 0,
+          impresiones: d.impresiones ?? 0,
           comprobadas:   d.comprobadas   ?? 0,
         }))
-        .filter(r => r.entregadas_sp > 0)
-        .map(r => ({ ...r, pct: (r.comprobadas / r.entregadas_sp) * 100 }))
+        .filter(r => r.impresiones > 0)
+        .map(r => ({ ...r, pct: (r.comprobadas / r.impresiones) * 100 }))
         .sort((a, b) => a.pct - b.pct); // peor primero
       return rows.length ? rows : null;
     })();
 
     const barColor    = semaforoColor(pctGlobal);
-    const noData      = entregadas_sp === 0;
+    const noData      = impresiones === 0;
     const statusLabel = semaforoLabel(pctGlobal, noData);
 
     // Indicador de nivel para el breadcrumb visual
@@ -1265,7 +1265,7 @@ const TableroBoard = ({ readOnly = false }) => {
           <div className="flex items-start justify-between gap-2">
             <div>
               <p className="text-[9px] font-bold uppercase tracking-[0.14em] text-slate-400 leading-none mb-1">Entrega de credenciales</p>
-              <p className="text-xs font-bold text-slate-800 leading-snug">Entregadas al SP vs Comprobadas</p>
+              <p className="text-xs font-bold text-slate-800 leading-snug">Total de credenciales vs Comprobadas</p>
             </div>
             <span className="text-[9px] font-bold px-2 py-1 rounded-full whitespace-nowrap flex-shrink-0 text-white"
               style={{ backgroundColor: noData ? '#9CA3AF' : barColor }}>
@@ -1281,8 +1281,8 @@ const TableroBoard = ({ readOnly = false }) => {
         {/* Métricas clave */}
         <div className="grid grid-cols-3 gap-1.5">
           <div className="bg-amber-50 rounded-xl p-2 text-center">
-            <p className="text-[9px] font-bold uppercase tracking-widest text-amber-500 leading-none mb-1">Entregadas SP</p>
-            <p className="text-lg font-bold tabular-nums text-amber-700">{fmt(entregadas_sp)}</p>
+            <p className="text-[9px] font-bold uppercase tracking-widest text-amber-500 leading-none mb-1">Total de credenciales</p>
+            <p className="text-lg font-bold tabular-nums text-amber-700">{fmt(impresiones)}</p>
           </div>
           <div className="bg-emerald-50 rounded-xl p-2 text-center">
             <p className="text-[9px] font-bold uppercase tracking-widest text-emerald-600 leading-none mb-1">Comprobadas</p>
@@ -1373,7 +1373,7 @@ const TableroBoard = ({ readOnly = false }) => {
                     <div className="flex items-center justify-between mb-0.5">
                       <span className="text-[10px] font-semibold text-slate-700">{row.label}</span>
                       <div className="flex items-center gap-1.5">
-                        <span className="text-[9px] text-slate-400 tabular-nums">{fmt(row.comprobadas)}/{fmt(row.entregadas_sp)}</span>
+                        <span className="text-[9px] text-slate-400 tabular-nums">{fmt(row.comprobadas)}/{fmt(row.impresiones)}</span>
                         <span className="text-[9px] font-bold tabular-nums min-w-[2.5rem] text-right" style={{ color: rowColor }}>
                           {row.pct.toFixed(0)}%
                         </span>

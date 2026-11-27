@@ -101,6 +101,20 @@ test('el mapa de SP arranca en Claro', async () => {
   expect(screen.getByTestId('base-style')).toHaveTextContent('claro');
 });
 
+test.each([1024, 390])('el visor SP evalúa el total de credenciales impresas en ancho %i', async width => {
+  window.innerWidth = width;
+  await openMap();
+  fireEvent.click(screen.getByRole('button', { name: 'Capa credenciales' }));
+  const rows = require('../data/afiliacion.json').filter(r => Number(r.sp) === 1);
+  const printed = rows.reduce((sum, r) => sum + r.impresiones, 0);
+  const checked = rows.reduce((sum, r) => sum + r.comprobadas, 0);
+  const delivered = rows.reduce((sum, r) => sum + r.entregadas_sp, 0);
+  expect(printed).not.toBe(delivered);
+  expect(screen.getByText('Total de credenciales vs Comprobadas')).toBeInTheDocument();
+  expect(screen.getByText('Total de credenciales').parentElement).toHaveTextContent(printed.toLocaleString('es-MX'));
+  expect(screen.getAllByText(`${(checked / printed * 100).toFixed(1)}% comprobado`).length).toBeGreaterThan(0);
+});
+
 test.each([[[0, 0]], [[10, 0]], [[0]]])('los totales %j no producen NaN ni cambian la referencia de la segunda sección', async totals => {
   mockMarketRows = totals.map((total, index) => ({ seccion: 4251 + index, sector: 1, total }));
   await openMap();

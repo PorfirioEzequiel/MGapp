@@ -189,7 +189,7 @@ const buildSectorOutlines = (rings) => {
   return chains;
 };
 
-// Semáforo: comprobadas / entregadas_sp → rojo a verde
+// Semáforo: comprobadas / impresiones → rojo a verde
 const getSemaforoColor = (pct) => {
   if (pct === null || pct === undefined || isNaN(pct)) return { fill: '#9CA3AF', stroke: '#6B7280' };
   if (pct >= 90) return { fill: '#16A34A', stroke: '#14532D' };
@@ -2097,8 +2097,8 @@ const MapTerritorial = ({
               const color      = isSemaforo
                 ? (() => {
                     const af = afiliacionBySec[sec.seccion];
-                    const pct = af && af.entregadas_sp > 0
-                      ? (af.comprobadas / af.entregadas_sp) * 100
+                    const pct = af && af.impresiones > 0
+                      ? (af.comprobadas / af.impresiones) * 100
                       : af ? 0 : null;
                     return getSemaforoColor(pct);
                   })()

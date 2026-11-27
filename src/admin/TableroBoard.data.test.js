@@ -51,8 +51,9 @@ jest.mock('../utils/loadMapJson', () => ({ loadMapJson: jest.fn(async () => []) 
 jest.mock('../utils/backendFetch', () => ({ backendFetch: jest.fn(async () => null) }));
 jest.mock('xlsx', () => ({ ...jest.requireActual('xlsx'), writeFile: jest.fn() }));
 jest.mock('../map/MapaEstadoMexico', () => () => null);
-jest.mock('../map/MapTerritorial', () => ({ ciudadanos, onSelectSeccion, focusCoords, fraccionesGeo, afiliacionBySec }) => (
+jest.mock('../map/MapTerritorial', () => ({ ciudadanos, onSelectSeccion, focusCoords, fraccionesGeo, afiliacionBySec, onElectoralModeChange }) => (
   <div>
+    <button onClick={() => onElectoralModeChange('semaforo_cred')}>Evaluar credenciales</button>
     <div data-testid="credential-data">{JSON.stringify(afiliacionBySec)}</div>
     {mockSections.map(section => <button key={section.seccion} onClick={() => onSelectSeccion(section)}>Abrir {section.seccion}</button>)}
     <div data-testid="pins">{ciudadanos.map(c => c.nombre).join(',')}</div>
@@ -81,6 +82,19 @@ const finishSection = async (seccion = 4251) => {
   await screen.findByText('Fracciones y promotores SM');
 };
 afterEach(() => sessionStorage.clear());
+
+test.each([100, 0])('evalúa comprobadas contra %i impresiones sin usar entregadas SP', async impresiones => {
+  require('../utils/backendFetch').backendFetch.mockImplementation(async path => path === '/api/afiliacion'
+    ? [{ seccion: 4251, sp: 1, impresiones, entregadas_sp: 20, comprobadas: 1 }]
+    : { bySec: [{ seccion: 4251, comprobadas: 10 }], bySp0: {} });
+  render(<MemoryRouter><TableroBoard /></MemoryRouter>);
+  await waitFor(() => expect(JSON.parse(screen.getByTestId('credential-data').textContent)[4251]?.comprobadas).toBe(10));
+  fireEvent.click(screen.getByRole('button', { name: 'Evaluar credenciales' }));
+  expect(await screen.findByText('Total de credenciales vs Comprobadas')).toBeInTheDocument();
+  if (impresiones) expect(screen.getByText('10.0%')).toBeInTheDocument();
+  else expect(screen.getByText('Sin impresiones')).toBeInTheDocument();
+  expect(screen.queryByText('50.0%')).not.toBeInTheDocument();
+});
 
 test('una respuesta de la sección anterior no reemplaza los pines de la sección actual', async () => {
   render(<MemoryRouter><TableroBoard /></MemoryRouter>);
