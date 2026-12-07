@@ -13,7 +13,7 @@ const movs = ['a', 'a', 'b', 'c', 'd', 'e'].map((user, id) => ({ id, movilizador
 
 test('reconcilia todos los registros por relación, incluso SMs compartidas y fuera del catálogo', () => {
   const model = summarizeControlMGS({ sections, catalog: [...catalog, catalog[0]], sms, movs });
-  expect(model.stats).toMatchObject({ totalMovs: 6, totalMeta: 20, totalFracs: 2, totalSMs: 5 });
+  expect(model.stats).toMatchObject({ totalMovs: 6, totalMeta: 40, totalFracs: 2, totalSMs: 5, pct: 15 });
   expect(model.tree[1].total).toBe(3);
   expect(model.tree[2].total).toBe(3);
   const fraction = model.tree[1].secciones[100].fracciones[1];
@@ -48,7 +48,24 @@ test('conserva fracciones vacías y usa el sector de la SM con respaldo de su se
   const model = summarizeControlMGS({ sections, catalog, sms: [{ ...sms[0], poligono: null }, { ...sms[2], poligono: 8 }], movs });
   expect(model.tree[1].total).toBe(2);
   expect(model.tree[8].total).toBe(1);
-  expect(model.tree[2].secciones[200].fracciones[1]).toMatchObject({ count: 0, meta: 10 });
+  expect(model.tree[2].secciones[200].fracciones[1]).toMatchObject({ count: 0, meta: 20 });
+});
+
+test.each([
+  [10, 50, 0],
+  [19, 95, 0],
+  [20, 100, 1],
+  [21, 105, 1],
+])('evalúa %i MG contra 20 por fracción, aunque dos SM compartan la fracción', (count, pct, fracsOK) => {
+  const model = summarizeControlMGS({
+    sections,
+    catalog: [catalog[0], catalog[0]],
+    sms: sms.slice(0, 2),
+    movs: Array.from({ length: count }, (_, id) => ({ id, movilizador: id % 2 ? 'a' : 'b' })),
+  });
+  expect(model.stats).toMatchObject({ totalMovs: count, totalMeta: 20, totalFracs: 1, totalSMs: 2, pct, fracsOK });
+  expect(model.tree[1]).toMatchObject({ total: count, meta: 20 });
+  expect(model.tree[1].secciones[100].fracciones[1]).toMatchObject({ count, meta: 20 });
 });
 
 test('solo permite datos personales y relación; conserva usuario, fecha y campos históricos sin editar', () => {

@@ -38,6 +38,7 @@ jest.mock('../map/MapTerritorial', () => props => (
     <button onClick={() => props.onElectoralModeChange('semaforo_mercado')}>Capa Mercado</button>
     <button onClick={() => props.onElectoralModeChange('semaforo_cred')}>Capa credenciales</button>
     <button onClick={() => props.onElectoralModeChange('semaforo_mov')}>Capa MGS</button>
+    {props.hasCaminata && <button onClick={() => props.onElectoralModeChange('caminata_regeneracion')}>Capa caminata</button>}
     <button onClick={() => props.onElectoralModeChange('ayu_2021')}>Capa electoral</button>
     <button onClick={() => props.onElectoralModeChange(null)}>Vista territorial</button>
   </div>
@@ -45,6 +46,7 @@ jest.mock('../map/MapTerritorial', () => props => (
 const Coordinador = require('./Coordinador').default;
 
 beforeEach(() => {
+  localStorage.removeItem('mgapp:caminata-planner:v1');
   mockMarketRows = [
     { seccion: 4251, sector: 1, total: 150, estatus: 'ENTREGADO' },
     { seccion: 4251, sector: 1, total: 100, estatus: 'ENTREGADO' },
@@ -71,6 +73,30 @@ const selectSection = async section => {
   await act(async () => { fireEvent.click(screen.getByRole('button', { name: String(section), exact: true })); });
 };
 const marketData = () => JSON.parse(screen.getByTestId('market-data').textContent);
+
+test.each([1024, 390])('la caminata municipal preserva el sector y la sección de Mercado en ancho %i', async width => {
+  window.innerWidth = width;
+  await openMap();
+  await selectSection(4251);
+  const originalMarket = marketData();
+  fireEvent.click(screen.getByRole('button', { name: 'Capa caminata' }));
+  expect(screen.getByRole('heading', { name: 'Caminata de regeneración' })).toBeInTheDocument();
+  expect(screen.getByText(/polígonos de tu sector/)).toBeInTheDocument();
+  expect(screen.getByTestId('selected-section').textContent).toBe('');
+  fireEvent.click(screen.getByRole('button', { name: 'Dos días', exact: true }));
+  fireEvent.click(screen.getByRole('button', { name: 'Día 1', exact: true }));
+  expect(screen.queryByRole('button', { name: 'Punto 29: Portugal' })).not.toBeInTheDocument();
+  fireEvent.click(screen.getByRole('button', { name: 'Día 2', exact: true }));
+  expect(screen.queryByRole('button', { name: 'Punto 1: San Juan Pueblo Nuevo' })).not.toBeInTheDocument();
+  expect(screen.getByLabelText('Hora de salida del día 2')).toHaveValue('08:00');
+  fireEvent.click(screen.getByRole('button', { name: 'Punto 29: Portugal' }));
+  expect(screen.getByRole('heading', { name: 'Portugal' })).toBeInTheDocument();
+  fireEvent.click(screen.getByRole('button', { name: 'Capa Mercado' }));
+  expect(screen.queryByRole('heading', { name: 'Caminata de regeneración' })).not.toBeInTheDocument();
+  expect(screen.getByTestId('selected-section')).toHaveTextContent('4251');
+  expect(marketData()).toEqual(originalMarket);
+  expect(screen.getByText('Otros estatus')).toBeInTheDocument();
+});
 
 test.each([1024, 390])('Mercado abre con una sección seleccionada y conserva navegación y capas en ancho %i', async width => {
   window.innerWidth = width;
@@ -136,6 +162,10 @@ test('una sección sin registros informa la falta de datos y permite volver al s
 
 test('el panel móvil se coloca y responde al arrastre cada vez que se entra al mapa', async () => {
   window.innerWidth = 390;
+  // Synthetic moves can otherwise share a millisecond and preserve the prior
+  // flick velocity; model separate touch frames as on a real device.
+  let gestureTime = 1000;
+  const now = jest.spyOn(Date, 'now').mockImplementation(() => { gestureTime += 16; return gestureTime; });
   const height = Object.getOwnPropertyDescriptor(HTMLElement.prototype, 'clientHeight');
   Object.defineProperty(HTMLElement.prototype, 'clientHeight', { configurable: true, get: () => 800 });
   const originalMatrix = global.DOMMatrix;
@@ -155,6 +185,7 @@ test('el panel móvil se coloca y responde al arrastre cada vez que se entra al 
       fireEvent.click(screen.getByRole('button', { name: /^Mapa$/ }));
     }
   } finally {
+    now.mockRestore();
     global.DOMMatrix = originalMatrix;
     if (height) Object.defineProperty(HTMLElement.prototype, 'clientHeight', height);
     else delete HTMLElement.prototype.clientHeight;

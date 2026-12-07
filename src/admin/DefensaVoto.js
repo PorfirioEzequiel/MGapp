@@ -3,6 +3,7 @@ import { Navigate, useNavigate } from 'react-router-dom';
 import { LiaArrowLeftSolid, LiaSearchSolid, LiaDownloadSolid, LiaExternalLinkAltSolid, LiaVoteYeaSolid } from 'react-icons/lia';
 import catalogo from '../data/casillasTecamac2024.json';
 import DefensaVotoRC from './DefensaVotoRC';
+import DefensaVotoHistorico from './DefensaVotoHistorico';
 import { agruparSecciones, casillasCSV, filtrarCasillas, puedeConsultarCasillas, resumenCasillas, TIPOS_CASILLA } from '../utils/casillasElectorales';
 
 const fuentes = [
@@ -70,7 +71,7 @@ function FuentesRequisitos() {
 
 function VisorCasillas() {
   const navigate = useNavigate();
-  const [tab, setTab] = useState('rc');
+  const [tab, setTab] = useState(process.env.NODE_ENV === 'development' ? 'historico' : 'rc');
   const [busqueda, setBusqueda] = useState('');
   const [distrito, setDistrito] = useState('');
   const [tipo, setTipo] = useState('');
@@ -125,11 +126,11 @@ function VisorCasillas() {
       </section>
 
       <div className="mb-5 flex flex-wrap gap-2" aria-label="Vistas del módulo">
-        {[['rc', 'Avance RC'], ['casillas', 'Casillas 2024'], ['fuentes', 'Fuentes y requisitos']].map(([key, label]) => <button type="button" key={key} aria-pressed={tab === key} onClick={() => setTab(key)}
+        {[...(process.env.NODE_ENV !== 'production' ? [['historico', 'RC y actas 2024']] : []), ['rc', 'Avance RC'], ['casillas', 'Casillas 2024'], ['fuentes', 'Fuentes y requisitos']].map(([key, label]) => <button type="button" key={key} aria-pressed={tab === key} onClick={() => setTab(key)}
           className={`min-h-[44px] rounded-lg px-4 text-sm font-semibold ${focus} ${tab === key ? 'bg-[#7B1528] text-white' : 'border border-rose-100 bg-white text-slate-600 hover:bg-rose-50'}`}>{label}</button>)}
       </div>
 
-      {tab === 'rc' ? <DefensaVotoRC /> : tab === 'fuentes' ? <FuentesRequisitos /> : <>
+      {tab === 'historico' ? <DefensaVotoHistorico /> : tab === 'rc' ? <DefensaVotoRC /> : tab === 'fuentes' ? <FuentesRequisitos /> : <>
         <section aria-label="Filtros de casillas" className="mb-5 rounded-xl border border-slate-200 bg-white p-4">
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr]">
             <div><label htmlFor="casillas-busqueda" className="mb-2 block text-xs font-semibold text-slate-600">Buscar sección, casilla o domicilio</label>

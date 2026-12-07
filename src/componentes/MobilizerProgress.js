@@ -1,5 +1,6 @@
 import React from 'react';
 import { MOBILIZER_SCALE, mobilizerStatus } from '../utils/mobilizerProgress';
+import { MGS_META } from '../utils/mgsGoals';
 
 const fmt = value => Number(value).toLocaleString('es-MX');
 
@@ -59,7 +60,7 @@ export default function MobilizerProgress({ progress, sector, section, onSelectS
                 <div className="h-full rounded-full transition-all duration-500" style={{ width: `${pct}%`, backgroundColor: status.color }} />
               </div>
             )}
-            <p className="text-xs text-slate-500">Meta: 10 movilizadores por fracción del catálogo · solo registros activos.</p>
+            <p className="text-xs text-slate-500">Meta: {MGS_META} movilizadores por fracción del catálogo · solo registros activos.</p>
             {isReport && !section && (
               <div>
                 <p className="text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-2">Por sección · menor a mayor avance</p>

@@ -60,6 +60,26 @@ function chooseSM() {
   fireEvent.click(screen.getByRole('button', { name: /MARÍA LÓPEZ Sector 2/ }));
 }
 
+test.each([
+  [10, '50%', 'Regular'],
+  [20, '100%', 'Excelente'],
+])('muestra %i MG con la meta nueva en la SM y el avance del sector', async (count, percentage, label) => {
+  const mobilizer = mockRecords[2];
+  mockRecords = [...mockRecords.slice(0, 2), ...Array.from({ length: count }, (_, index) => ({ ...mobilizer, id: index + 3 }))];
+  render(<MemoryRouter><ControlMGS /></MemoryRouter>);
+  fireEvent.change(screen.getByLabelText('PIN de acceso'), { target: { value: '2027' } });
+  const sm = await screen.findByRole('button', { name: /SM UNO/ });
+  expect(sm).toHaveTextContent(`${count}/20`);
+  expect(sm).toHaveTextContent(label);
+  expect(screen.getByText(/Meta territorial:/)).toHaveTextContent('20 por fracción del catálogo');
+  expect(screen.getByText(/en meta \(20\/20\)/)).toBeVisible();
+  fireEvent.click(screen.getByRole('button', { name: 'Por Sector' }));
+  const sector = screen.getByRole('button', { name: /Sector 1 / });
+  expect(sector).toHaveTextContent(`${count}/20`);
+  expect(sector).toHaveTextContent(percentage);
+  expect(mockUpdates).not.toHaveBeenCalled();
+});
+
 test('guarda datos y reasigna por ID; reconcilia SMs, sectores, exportación y recarga', async () => {
   const dialog = await openEditor();
   chooseSM();
@@ -69,27 +89,27 @@ test('guarda datos y reasigna por ID; reconcilia SMs, sectores, exportación y r
   expect(mockUpdates).toHaveBeenCalledTimes(1);
   expect(mockUpdates).toHaveBeenCalledWith({ nombre: 'ANA MARIA', movilizador: 'sm2', poligono: 2, seccion: 200, ubt: 2 });
   expect(mockRecords[2]).toMatchObject({ id: 3, usuario: null, movilizador: 'sm2', ingreso_estructura: '2026-10-01T12:00:00Z', capturista: 'Karina' });
-  expect(screen.getByRole('button', { name: /SM UNO/ })).toHaveTextContent('0/10');
-  expect(screen.getByRole('button', { name: /MARÍA LÓPEZ/ })).toHaveTextContent('1/10');
+  expect(screen.getByRole('button', { name: /SM UNO/ })).toHaveTextContent('0/20');
+  expect(screen.getByRole('button', { name: /MARÍA LÓPEZ/ })).toHaveTextContent('1/20');
   fireEvent.click(screen.getByRole('button', { name: /MARÍA LÓPEZ/ }));
   expect(screen.getByText('ANA MARIA RUIZ')).toBeVisible();
   fireEvent.click(screen.getByRole('button', { name: 'Por Sector' }));
-  expect(screen.getByRole('button', { name: /Sector 1 / })).toHaveTextContent('0/10');
-  expect(screen.getByRole('button', { name: /Sector 2 / })).toHaveTextContent('1/10');
+  expect(screen.getByRole('button', { name: /Sector 1 / })).toHaveTextContent('0/20');
+  expect(screen.getByRole('button', { name: /Sector 2 / })).toHaveTextContent('1/20');
   fireEvent.click(screen.getAllByTitle('Descargar reporte Excel')[0]);
   const workbook = XLSX.writeFile.mock.calls[0][0];
   expect(XLSX.utils.sheet_to_json(workbook.Sheets['Control MGS'])).toEqual([expect.objectContaining({
     'MGS': 'ANA MARIA RUIZ', 'SM': 'MARÍA LÓPEZ', 'Sector / SP': 'Sector 2', 'Sección': 200, 'Fracción': 2,
   })]);
   fireEvent.click(screen.getByRole('button', { name: 'Actualizar datos' }));
-  expect(await screen.findByRole('button', { name: /Sector 2 / })).toHaveTextContent('1/10');
+  expect(await screen.findByRole('button', { name: /Sector 2 / })).toHaveTextContent('1/20');
 });
 
 test('cancelar no modifica registros ni contadores y devuelve el foco', async () => {
   await openEditor(); chooseSM();
   fireEvent.click(screen.getByRole('button', { name: 'Cancelar' }));
   expect(mockUpdates).not.toHaveBeenCalled();
-  expect(screen.getByRole('button', { name: /SM UNO/ })).toHaveTextContent('1/10');
+  expect(screen.getByRole('button', { name: /SM UNO/ })).toHaveTextContent('1/20');
   expect(screen.getByRole('button', { name: 'Editar MG ANA RUIZ' })).toHaveFocus();
 });
 
@@ -100,7 +120,7 @@ test('un error de escritura conserva el formulario y la asignación anterior', a
   expect(screen.getByRole('dialog')).toBeVisible();
   expect(mockRecords[2].movilizador).toBe('sm1');
   fireEvent.click(screen.getByRole('button', { name: 'Cancelar' }));
-  expect(screen.getByRole('button', { name: /SM UNO/ })).toHaveTextContent('1/10');
+  expect(screen.getByRole('button', { name: /SM UNO/ })).toHaveTextContent('1/20');
 });
 
 test('rechaza una reasignación concurrente en lugar de sobrescribirla', async () => {

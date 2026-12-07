@@ -890,7 +890,7 @@ export default function ControlMGS() {
 
       <div className="max-w-[1500px] mx-auto px-4 lg:px-8">
         <div className="flex flex-wrap items-center justify-between gap-3 pt-4">
-          <p className="text-xs text-slate-500">MGs activas por SM responsable · Meta territorial: 10 por fracción del catálogo</p>
+          <p className="text-xs text-slate-500">MGs activas por SM responsable · Meta territorial: {META} por fracción del catálogo</p>
           <button type="button" onClick={() => { setSaveMessage(''); setRetryCount(c => c + 1); }}
             className="min-h-[44px] rounded-xl px-3 py-2 text-sm font-semibold text-rose-800 hover:bg-rose-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-rose-700">Actualizar datos</button>
         </div>
@@ -948,7 +948,7 @@ export default function ControlMGS() {
               )
             }
             <p className="text-xs text-slate-400 mt-2">
-              {loading ? '—' : `en meta (10/10) · ${stats.fracsConAlMenos1} iniciadas`}
+              {loading ? '—' : `en meta (${META}/${META}) · ${stats.fracsConAlMenos1} iniciadas`}
             </p>
           </div>
 

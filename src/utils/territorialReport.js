@@ -1,4 +1,5 @@
 import * as XLSX from 'xlsx';
+import { MGS_META } from './mgsGoals';
 
 // A fresh query per page preserves the caller's filters and stable ordering.
 export async function readTerritorialRows(queryFactory, pageSize = 500) {
@@ -75,7 +76,7 @@ export function buildTerritorialReport({ sections, fractions, sms, affiliation, 
     const delivered = amount(af?.entregadas_sp);
     const checked = af ? amount(af.comprobadas) : (group.extraCredentials || '');
     const fractionCount = amount(fractions[sec] ?? 0);
-    const target = fractionCount * 10;
+    const target = fractionCount * MGS_META;
     // Use the raw section count, including sections with no fraction catalog.
     const count = amount(mobilizers[sec] ?? 0);
     return [

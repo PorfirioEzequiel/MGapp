@@ -152,6 +152,37 @@ export function Polygon({ paths, options = {}, onClick, onMouseOver, onMouseOut 
   return null;
 }
 
+// Open paths use the same lifecycle and stacking order as territorial polygons.
+// Keep route paths noninteractive at the call site so native map gestures pass through.
+export function Polyline({ path, options = {} }) {
+  const context = useContext(MapContext);
+  const ref = useRef(null);
+  const coordinates = useMemo(() => path.map(asLeafletCoordinate), [path]);
+  const color = options.strokeColor, weight = options.strokeWeight ?? 3;
+  const opacity = options.strokeOpacity ?? 1, zIndex = options.zIndex ?? 0;
+  const dashArray = options.strokeDasharray || null;
+  useEffect(() => {
+    if (!context?.active) return;
+    const layer = L.polyline(coordinates, {
+      interactive: options.clickable !== false, bubblingMouseEvents: false,
+    }).addTo(context.map);
+    ref.current = layer;
+    context.vectors.add(layer);
+    return () => {
+      context.vectors.delete(layer);
+      layer.remove();
+      ref.current = null;
+    };
+  }, [context, coordinates, options.clickable]);
+  useEffect(() => {
+    if (!context?.active || !ref.current || !context.map.hasLayer(ref.current)) return;
+    ref.current.setStyle({ color, weight, opacity, dashArray, lineCap: 'round', lineJoin: 'round' });
+    ref.current.territorialZ = zIndex;
+    context.reorder();
+  }, [context, coordinates, color, weight, opacity, zIndex, dashArray]);
+  return null;
+}
+
 export function OverlayView({ position, mapPaneName, children }) {
   const context = useContext(MapContext);
   const host = useMemo(() => document.createElement('div'), []);

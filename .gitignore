@@ -29,3 +29,12 @@ supabase/.temp
 # Variables de entorno con credenciales
 backend/.env
 .env
+
+# Cruces históricos locales: contienen nombres y enlaces de evidencias.
+/.local/
+
+# Archivos generados y entornos auxiliares de trabajo local.
+/outputs/
+/.claude/
+__pycache__/
+*.py[cod]

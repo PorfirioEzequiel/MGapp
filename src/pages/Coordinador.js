@@ -2,6 +2,9 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import supabase, { supabaseStorage as supabaseAdmin } from '../supabase/client';
 import MapTerritorial from '../map/MapTerritorial';
+import CaminataRegeneracionPanel from '../componentes/CaminataRegeneracionPanel';
+import useCaminataSelection from '../hooks/useCaminataSelection';
+import { CAMINATA_MODE } from '../utils/caminataRegeneracion';
 import ToggleStatusButtonCP from './ToggleStatusButtonCP';
 import AFILIACION from '../data/afiliacion.json';
 import { backendFetch } from '../utils/backendFetch';
@@ -367,6 +370,28 @@ const Coordinador = () => {
   const [loadingSecInfo, setLoadingSecInfo]     = useState(false);
   const [focusCoords, setFocusCoords]           = useState(null);
   const [electoralMode, setElectoralMode]       = useState(null);
+  const caminata = useCaminataSelection();
+  const isCaminata = electoralMode === CAMINATA_MODE;
+  const selectCaminataPoint = id => {
+    caminata.selectPoint(id);
+    if (isMobile && sheetSnap === 'full') setSheetSnap('half');
+  };
+  const showCaminata = () => {
+    caminata.showAll();
+    if (isMobile && sheetSnap === 'full') setSheetSnap('half');
+  };
+  const changeCaminataDay = day => {
+    caminata.changeDay(day);
+    if (isMobile && sheetSnap === 'full') setSheetSnap('half');
+  };
+  const handleLayerChange = mode => {
+    if (mode === CAMINATA_MODE) {
+      caminata.showAll();
+      setLeftPanelOpen(true);
+      if (isMobile) setSheetSnap('half');
+    }
+    setElectoralMode(mode);
+  };
   const [mobilizerProgress, setMobilizerProgress] = useState({ bySection: {}, total: null, loaded: false, error: null });
   const [mobilizerRefresh, setMobilizerRefresh] = useState(0);
 
@@ -844,7 +869,7 @@ const Coordinador = () => {
 
   // ── Estadísticas electorales — escopo sector SP ───────────────────────────
   const electoralStats = useMemo(() => {
-    if (!electoralMode || electoralMode === 'semaforo_cred' || electoralMode === 'semaforo_mercado') return null;
+    if (!electoralMode || electoralMode === CAMINATA_MODE || electoralMode === 'semaforo_cred' || electoralMode === 'semaforo_mercado') return null;
     const isIEEM     = electoralMode === 'ayu_2021_ieem';
     const is2024IEEM = electoralMode === 'ayu_2024_ieem';
     const isSenado   = electoralMode === 'senado_2024';
@@ -1675,7 +1700,7 @@ const Coordinador = () => {
                   secciones={seccionesSector}
                   fraccionesGeo={fraccionesConSM}
                   ciudadanos={ciudadanosGeo}
-                  selectedSeccion={seccionMapa ? Number(seccionMapa) : null}
+                  selectedSeccion={!isCaminata && seccionMapa ? Number(seccionMapa) : null}
                   onSelectSeccion={sec => { setSeccionMapa(String(sec.seccion)); setFocusCoords(null); }}
                   spName={fullName(user)}
                   focusCoords={focusCoords}
@@ -1686,7 +1711,14 @@ const Coordinador = () => {
                   mercadoBySec={mercadoBySec}
                   movilizadoresBySec={mobilizerProgress.bySection}
                   electoralModeExternal={electoralMode}
-                  onElectoralModeChange={setElectoralMode}
+                  onElectoralModeChange={handleLayerChange}
+                  hasCaminata
+                  caminataPointId={caminata.selectedPointId}
+                  onCaminataPointChange={selectCaminataPoint}
+                  caminataFocusRequest={caminata.focusRequest}
+                  caminataPlan={caminata.plan}
+                  caminataBottomInsetRatio={isMobile ? (sheetSnap === 'half' ? 0.5 : sheetSnap === 'full' ? 0.97 : 0) : 0}
+                  caminataBottomInsetPx={isMobile && sheetSnap === 'peek' ? 84 : 0}
                   initialStyle="claro"
                   gestureHandling="greedy"
                   readOnly
@@ -1877,6 +1909,18 @@ const Coordinador = () => {
 
               {/* ── Contenido scrollable ────────────────────────────────── */}
               <div className="flex-1 overflow-y-auto overscroll-contain p-3 space-y-3" style={!isMobile ? { minWidth: 300 } : {}}>
+                {isCaminata && (
+                  <>
+                    <div className="flex items-center justify-between gap-2">
+                      <p className="text-xs text-slate-600">Recorrido municipal · polígonos de tu sector</p>
+                      <button type="button" onClick={() => setElectoralMode(null)} className="min-h-[44px] text-xs font-semibold text-rose-900 underline">Ver territorial</button>
+                    </div>
+                    <CaminataRegeneracionPanel selectedPointId={caminata.selectedPointId}
+                      onSelectPoint={selectCaminataPoint} onShowAll={showCaminata}
+                      plan={caminata.plan} routeMode={caminata.routeMode} onRouteModeChange={caminata.changeRouteMode}
+                      planner={{ ...caminata, changeDay: changeCaminataDay }} />
+                  </>
+                )}
 
                 {electoralMode === 'semaforo_mov' && (
                   <MobilizerProgress progress={mobilizerProgress} sector={user.poligono} section={seccionMapa}
@@ -2266,7 +2310,7 @@ const Coordinador = () => {
                 })()}
 
                 {/* ── Capa activa: Resultados electorales ─────────────────── */}
-                {electoralMode && electoralMode !== 'semaforo_cred' && electoralMode !== 'semaforo_mercado' && electoralMode !== 'semaforo_mov' && (() => {
+                {electoralMode && electoralMode !== CAMINATA_MODE && electoralMode !== 'semaforo_cred' && electoralMode !== 'semaforo_mercado' && electoralMode !== 'semaforo_mov' && (() => {
                   if (!electoralStats) return (
                     <div className="space-y-2">
                       <div className="rounded-xl border border-dashed border-slate-200 p-4 text-center">

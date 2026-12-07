@@ -89,7 +89,7 @@ test.each([
     render(<MemoryRouter><ControlMGS /></MemoryRouter>);
     fireEvent.change(screen.getByLabelText('PIN de acceso'), { target: { value: '2027' } });
     const sm = await screen.findByRole('button', { name: /SM UNO/ });
-    expect(sm).toHaveTextContent('2/10');
+    expect(sm).toHaveTextContent('2/20');
     expect(screen.queryByText('MG DE PRUEBA')).not.toBeInTheDocument();
 
     fireEvent.click(sm);

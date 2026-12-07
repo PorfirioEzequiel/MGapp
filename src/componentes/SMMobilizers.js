@@ -2,6 +2,7 @@ import React, { useEffect, useId, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { FiArrowUpRight, FiUsers, FiX } from 'react-icons/fi';
 import { mobilizerStatus } from '../utils/mobilizerProgress';
+import { MGS_META } from '../utils/mgsGoals';
 import './smMobilizers.css';
 
 function MobilizerList({ id, sm, smName, rows, onClose, triggerRef }) {
@@ -73,7 +74,7 @@ export default function SMMobilizers({ sm, progress, onRetry }) {
   const triggerRef = useRef(null);
   const rows = progress.bySM?.[sm.usuario] || [];
   const count = rows.length;
-  const pct = Math.min(count / 10 * 100, 100);
+  const pct = Math.min(count / MGS_META * 100, 100);
   const status = mobilizerStatus(pct);
   const smName = [sm.nombre, sm.a_paterno, sm.a_materno].filter(Boolean).join(' ') || 'SM sin nombre';
   if (!progress.loaded) return <div className="sm-mobilizers-card sm-mobilizers-theme" role="status">
@@ -87,13 +88,13 @@ export default function SMMobilizers({ sm, progress, onRetry }) {
     <section aria-label={`Movilizadores de ${smName}`} className="sm-mobilizers-card sm-mobilizers-theme">
       <p className="sm-mobilizers-label">MOVILIZADORES</p>
       <div className="sm-mobilizers-summary">
-        <p className="sm-mobilizers-count"><strong>{count}</strong> de 10</p>
+        <p className="sm-mobilizers-count"><strong>{count}</strong> de {MGS_META}</p>
         <button ref={triggerRef} type="button" className="sm-mobilizers-link" aria-haspopup="dialog" aria-expanded={open}
           aria-controls={open ? dialogId : undefined} aria-label={`Ver listado de movilizadores de ${smName}`}
           onClick={() => setOpen(true)}>Ver listado <FiArrowUpRight aria-hidden="true" /></button>
       </div>
       <div role="progressbar" aria-label={`Avance de movilizadores de ${smName}`} aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100}
-        aria-valuetext={`${count} de 10 movilizadores`} className="sm-mobilizers-progress">
+        aria-valuetext={`${count} de ${MGS_META} movilizadores`} className="sm-mobilizers-progress">
         <div style={{ width: `${pct}%`, backgroundColor: status.color }} />
       </div>
       {open && <MobilizerList id={dialogId} sm={sm} smName={smName} rows={rows} onClose={() => setOpen(false)} triggerRef={triggerRef} />}

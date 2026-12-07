@@ -1,4 +1,6 @@
-export const MGS_META = 10;
+import { MGS_META } from './mgsGoals';
+
+export { MGS_META } from './mgsGoals';
 export const mgsName = person => [person?.nombre, person?.a_paterno, person?.a_materno].filter(Boolean).join(' ') || '—';
 export const mgsSearch = value => String(value ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim().replace(/\s+/g, ' ');
 export const smKey = sm => String(sm.id ?? sm.usuario);

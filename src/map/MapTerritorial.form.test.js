@@ -19,6 +19,7 @@ jest.mock('./territorialMapProvider', () => {
     },
     Autocomplete: passthrough,
     Polygon: ({ paths, options }) => <div data-testid="polygon" data-paths={JSON.stringify(paths)} data-interactive={options.clickable} />,
+    Polyline: ({ path, options }) => <div data-testid="walking-line" data-path={JSON.stringify(path)} data-interactive={options.clickable} />,
     Marker: ({ draggable, onDragEnd, position }) => draggable ? <button type="button" data-position={JSON.stringify(position)} onClick={() => onDragEnd(event)}>Arrastrar domicilio</button> : null,
     InfoWindow: () => null, OverlayView: passthrough,
     getMapRuntime: () => ({ maps: {
@@ -26,6 +27,35 @@ jest.mock('./territorialMapProvider', () => {
       SymbolPath: { CIRCLE: 1 }, ControlPosition: { RIGHT_CENTER: 1 },
     } }),
   };
+});
+
+test('caminata es una actividad opcional y no se muestra en el mapa de domicilio', async () => {
+  const { rerender } = render(<MapTerritorial secciones={[]} />);
+  expect(screen.queryByRole('button', { name: 'Caminata de regeneración' })).not.toBeInTheDocument();
+  rerender(<MapTerritorial secciones={[]} hasCaminata locationOnly electoralModeExternal="caminata_regeneracion" onElectoralModeChange={() => {}} />);
+  await act(async () => {});
+  expect(screen.queryByRole('button', { name: 'Caminata de regeneración' })).not.toBeInTheDocument();
+  expect(screen.queryAllByTestId('walking-line')).toHaveLength(0);
+});
+
+test('la caminata se monta y se retira sin alterar Mercado ni la interacción de los polígonos', async () => {
+  const selected = jest.fn();
+  const section = { seccion: 4251, pologono: 1, geometry: 'POLYGON((-98.98 19.80,-98.96 19.80,-98.96 19.82,-98.98 19.82,-98.98 19.80))' };
+  render(<MapTerritorial hasCaminata onCaminataPointChange={selected} hasMercado secciones={[section]}
+    mercadoBySec={{ 4251: { total: 300, deliveryRate: 75, estatus: 'ENTREGADO' } }} />);
+  await act(async () => {});
+  fireEvent.click(screen.getByRole('button', { name: 'Caminata de regeneración' }));
+  expect(screen.getByRole('button', { name: 'Caminata de regeneración' })).toHaveAttribute('aria-pressed', 'true');
+  expect(screen.getAllByTestId('walking-line').length).toBeGreaterThan(0);
+  screen.getAllByTestId('walking-line').forEach(node => expect(node).toHaveAttribute('data-interactive', 'false'));
+  expect(screen.queryByText(/Ayuntamiento 2021 —/)).not.toBeInTheDocument();
+  fireEvent.click(screen.getByRole('button', { name: /Punto 1.*San Juan Pueblo Nuevo/i }));
+  expect(selected).toHaveBeenCalledWith('1');
+  fireEvent.click(screen.getByRole('button', { name: /Mercado Solidario/ }));
+  expect(screen.queryAllByTestId('walking-line')).toHaveLength(0);
+  fireEvent.mouseMove(screen.getByTestId('map-surface'));
+  expect(screen.getByText('300 pzas')).toBeInTheDocument();
+  expect(screen.getAllByTestId('polygon').every(node => node.dataset.interactive === 'false')).toBe(true);
 });
 
 test('el tooltip de Mercado muestra el total vigente y conserva las otras capas al alternarlas', async () => {
@@ -57,6 +87,16 @@ test('los controles de capas y menú nunca envían el formulario de alta', async
     fireEvent.click(button);
   }
   expect(submit).not.toHaveBeenCalled();
+});
+
+test('la actividad y su leyenda anuncian la meta de 20 por fracción', async () => {
+  render(<MapTerritorial secciones={[]} />);
+  await act(async () => {});
+  const activity = screen.getByRole('button', { name: /Desdoble Movilizadores/ });
+  expect(activity).toHaveAttribute('title', 'Desdoble Movilizadores — meta 20 movilizadores por fracción');
+  fireEvent.click(activity);
+  expect(screen.getByText('Desdoble Movilizadores — meta 20 por fracción')).toBeInTheDocument();
+  expect(screen.queryByText(/meta 10 por SM/)).not.toBeInTheDocument();
 });
 
 test('puntear y arrastrar invocan solo el cambio de domicilio, nunca selección de sección', async () => {

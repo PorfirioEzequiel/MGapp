@@ -1,0 +1,34 @@
+.caminata-point-reference { min-width: 0; }
+.caminata-reference-draft { margin: 10px 0 0; padding: 5px 8px; border-left: 2px solid #a76616; background: #fff8ed; color: #805014; font-size: 11px; font-weight: 600; }
+.caminata-reference-sketch { overflow: hidden; margin: 12px 0 8px; border: 1px solid var(--caminata-line, #e6e8ec); border-radius: 8px; background: #f7f6f3; }
+.caminata-reference-sketch > svg { display: block; width: 100%; height: 122px; }
+.caminata-reference-sketch figcaption { padding: 5px 8px; border-top: 1px solid var(--caminata-line, #e6e8ec); color: var(--caminata-muted, #64748b); font-size: 10px; background: #fff; }
+.caminata-sketch-grid { stroke: #e9e6df; stroke-width: .6; fill: none; }
+.caminata-sketch-label { font: 700 9px system-ui, sans-serif; fill: var(--caminata-brand, #7b1528); }
+.caminata-sketch-north { stroke: #829092; stroke-width: 1.2; fill: none; }
+.caminata-sketch-north-label { fill: #64748b; font: 8px system-ui, sans-serif; }
+.caminata-sketch-draft { display: flex; min-height: 82px; flex-direction: column; align-items: center; justify-content: center; gap: 5px; color: #805014; font-size: 11px; }
+.caminata-sketch-draft > svg { font-size: 25px; }
+.caminata-reference-neighbors { display: grid; gap: 4px; margin: 8px 0; font-size: 10px; }
+.caminata-reference-neighbors > div { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 6px; }
+.caminata-reference-neighbors dt { color: var(--caminata-muted, #64748b); }
+.caminata-reference-neighbors dd { margin: 0; color: var(--caminata-ink, #273449); font-weight: 500; }
+.caminata-reference-coordinates { display: flex; flex-direction: column; gap: 2px; margin: 10px 0; color: var(--caminata-muted, #64748b); font-size: 10px; }
+.caminata-reference-coordinates code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; color: var(--caminata-ink, #273449); overflow-wrap: anywhere; }
+.caminata-reference-actions { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; }
+.caminata-reference-actions a, .caminata-reference-actions button { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 36px; padding: 6px 8px; border-radius: 6px; border: 1px solid var(--caminata-line, #e6e8ec); background: #fff; font-size: 11px; font-weight: 600; text-align: center; color: var(--caminata-brand, #7b1528); cursor: pointer; text-decoration: none; }
+.caminata-reference-actions .caminata-reference-open { background: var(--caminata-brand, #7b1528); color: #fff; border-color: var(--caminata-brand, #7b1528); }
+.caminata-reference-actions a:hover, .caminata-reference-actions button:hover:not(:disabled) { border-color: #b58c97; background: #f8f0f2; color: var(--caminata-brand, #7b1528); }
+.caminata-reference-actions .caminata-reference-open:hover { background: #651120; color: #fff; }
+.caminata-reference-actions button:disabled { cursor: progress; opacity: .65; }
+.caminata-reference-copy-message, .caminata-reference-invalid { margin: 6px 0; font-size: 10px; color: var(--caminata-muted, #64748b); }
+.caminata-reference-copy-input { display: block; width: 100%; min-width: 0; min-height: 36px; border: 1px solid var(--caminata-line, #e6e8ec); border-radius: 5px; padding: 6px; background: #fff; font-size: 11px; color: var(--caminata-ink, #273449); }
+.caminata-reference-explore { margin: 10px 0 12px; border-top: 1px solid var(--caminata-line, #e6e8ec); padding-top: 8px; font-size: 11px; }
+.caminata-reference-explore summary { cursor: pointer; color: var(--caminata-brand, #7b1528); font-weight: 600; padding: 4px 0; }
+.caminata-reference-explore a { display: inline-flex; align-items: center; gap: 5px; color: var(--caminata-brand, #7b1528); text-decoration: underline; margin-top: 8px; }
+.caminata-reference-explore p { font-size: 10px; color: var(--caminata-muted, #64748b); margin: 4px 0; }
+@media (max-width: 767px) {
+  .caminata-reference-actions a, .caminata-reference-actions button, .caminata-reference-explore summary { min-height: 44px; }
+  .caminata-reference-explore summary { display: flex; align-items: center; }
+  .caminata-reference-copy-input { font-size: 16px; min-height: 44px; }
+}

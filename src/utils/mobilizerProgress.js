@@ -1,7 +1,8 @@
 import { readTerritorialRows } from './territorialReport';
+import { MGS_META } from './mgsGoals';
 
 // Keep the SP report aligned with TableroBoard: own section first, then
-// the assigned active SM's section; ten mobilizers per catalog fraction.
+// the assigned active SM's section; the shared target applies per catalog fraction.
 export function buildSectorMobilizerProgress({ sections, fractions, sms, mobilizers, assignedMobilizers = [], smUsers = [] }) {
   const bySection = {};
   sections.forEach(section => {
@@ -9,7 +10,7 @@ export function buildSectorMobilizerProgress({ sections, fractions, sms, mobiliz
   });
   fractions.forEach(fraction => {
     const entry = bySection[Number(fraction.seccion)];
-    if (entry) entry.meta += 10;
+    if (entry) entry.meta += MGS_META;
   });
   const smSection = new Map();
   sms.forEach(sm => {
