@@ -36,6 +36,7 @@ const Login = () => {
         administrador: `/menu/${data.usuario}`,
         master: `/menu/${data.usuario}`,
         'sp': `/coordinador/${data.usuario}`,
+        'spa': `/alterno/${data.usuario}`,
         seccional: `/perfil/${data.usuario}`,
         'sm': `/reporte/${data.usuario}`,
         enlace: `/enlace/${data.usuario}`,

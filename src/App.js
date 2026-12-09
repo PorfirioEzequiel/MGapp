@@ -8,6 +8,7 @@ import WaterSurveyForm from './pages/WaterSurveyForm';
 import FichaCiudadano from './pages/FichaCiudadano';
 import AgregarCiudadano from './pages/AgregarCiudadano';
 import Coordinador from './pages/Coordinador';
+import CoordinadorAlterno from './pages/CoordinadorAlterno';
 import MeniAdmin from './pages/MenuAdmin';
 import Territorio from './admin/Territorio';
 import AgregarCiudadanoRS from './pages/AgregarCiudadanoRS';
@@ -120,6 +121,7 @@ function App() {
         <Route path="/perfil/:usuario" element={<PrivateRoute><Perfil /></PrivateRoute>} />
         <Route path="/enlace/:usuario" element={<PrivateRoute><Enlace /></PrivateRoute>} />
         <Route path="/coordinador/:usuario" element={<PrivateRoute><Coordinador /></PrivateRoute>} />
+        <Route path="/alterno/:usuario" element={<PrivateRoute><CoordinadorAlterno /></PrivateRoute>} />
         <Route path="/coordinador/agregar/:usuario" element={<PrivateRoute><AgregarCiudadanoCP /></PrivateRoute>} />
         <Route path="/reporte/:usuario" element={<PrivateRoute><WaterSurveyForm /></PrivateRoute>} />
         <Route path="/ciudadano/:id" element={<PrivateRoute><FichaCiudadano /></PrivateRoute>} />
