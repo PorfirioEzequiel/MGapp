@@ -12,6 +12,7 @@ import {
   LiaCommentDotsSolid,
   LiaRunningSolid,
   LiaChartPieSolid,
+  LiaVoteYeaSolid,
   LiaFlagSolid,
   LiaUserPlusSolid,
 } from "react-icons/lia";
@@ -59,6 +60,7 @@ const MenuAdmin = () => {
           <MenuItem icon={LiaDrawPolygonSolid} label="FRACCIONES" onClick={() => navigate('/admin/fracciones')} color="violet" />
           <MenuItem icon={LiaRunningSolid} label="MOVILIZADORES DE GESTIÓN" onClick={() => navigate('/admin/movilizadores')} color="sky" />
           <MenuItem icon={LiaChartPieSolid} label="CONTROL MGS" onClick={() => navigate('/admin/control-mgs')} color="emerald" />
+          <MenuItem icon={LiaVoteYeaSolid} label="DEFENSA DEL VOTO 2027" onClick={() => navigate('/admin/defensa-voto')} color="violet" />
           <MenuItem icon={LiaFlagSolid} label="BRIGADEO" onClick={() => navigate('/admin/brigadeo')} color="violet" />
         </div>
 

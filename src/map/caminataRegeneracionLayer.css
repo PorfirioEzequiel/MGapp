@@ -1,0 +1,92 @@
+.caminata-map-point {
+  --caminata-burgundy: #7b1528;
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: var(--caminata-burgundy);
+  color: #fff;
+  box-shadow: 0 1px 5px #29101745;
+  font: 700 11px/1 system-ui, -apple-system, sans-serif;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  pointer-events: auto;
+  user-select: none;
+  transition: background-color 140ms ease-out, box-shadow 140ms ease-out;
+  z-index: 1;
+}
+.caminata-map-point.is-passage { background: #fff; color: var(--caminata-burgundy); border-color: var(--caminata-burgundy); }
+.caminata-map-point.is-day-two { --caminata-burgundy: #0f766e; }
+.caminata-map-point.is-day-break { border-radius: 9px; border-right-color: #0f766e; border-bottom-color: #0f766e; }
+.caminata-map-point.is-endpoint { border-radius: 9px; }
+.caminata-map-point:hover { background: #5d1020; color: #fff; box-shadow: 0 0 0 3px #ffffffa6, 0 2px 6px #29101745; }
+.caminata-map-point.is-selected { background: #a76616; color: #fff; border-color: #fff; box-shadow: 0 0 0 3px #a7661655, 0 1px 6px #29101745; z-index: 3; }
+.caminata-map-point.is-day-two.is-selected { background: #115e59; box-shadow: 0 0 0 3px #0f766e44, 0 1px 6px #29101745; }
+.caminata-map-point.is-day-two .caminata-map-point-name { color: #115e59; }
+.caminata-map-point.is-car-arrival { background: #1d4ed8; box-shadow: 0 0 0 3px #2563eb44, 0 1px 6px #29101745; }
+.caminata-map-point.is-car-arrival .caminata-map-point-name { color: #1d4ed8; }
+.caminata-map-point-mode { display: block; font-size: 10px; font-weight: 500; margin-top: 3px; }
+.caminata-map-point-reference { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; margin-top: 5px; padding-top: 5px; border-top: 1px solid #e6d8cf; color: #475569; font-size: 10px; font-weight: 400; }
+.caminata-map-point:disabled { cursor: default; opacity: .65; }
+.caminata-day-break-label {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 3px 5px;
+  border: 1px solid #e6d8cf;
+  border-radius: 4px;
+  background: #fff;
+  color: #334155;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.caminata-edit-map-label {
+  position: absolute;
+  bottom: 28px;
+  left: 0;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 220px;
+  padding: 8px 10px;
+  border: 1px solid #e6d8cf;
+  border-radius: 7px;
+  background: #fffdf9;
+  color: #563918;
+  font: 12px/1.35 system-ui, -apple-system, sans-serif;
+  text-align: center;
+  pointer-events: none;
+}
+.caminata-edit-map-label strong, .caminata-edit-map-label span { display: block; }
+.caminata-edit-map-label span { margin-top: 3px; font-size: 11px; }
+.caminata-map-point:focus-visible { outline: 3px solid #1e293b; outline-offset: 3px; z-index: 4; }
+.caminata-map-point-name {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 200px;
+  padding: 7px 10px;
+  border: 1px solid #e6d8cf;
+  border-radius: 7px;
+  background: #fffdf9;
+  color: #563918;
+  font-size: 11px;
+  line-height: 1.35;
+  text-align: center;
+  pointer-events: none;
+  box-shadow: 0 1px 5px #29101720;
+}
+@media (pointer: coarse) {
+  .caminata-map-point { width: 44px; height: 44px; font-size: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .caminata-map-point { transition: none; }
+}

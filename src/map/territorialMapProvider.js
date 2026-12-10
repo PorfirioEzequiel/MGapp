@@ -7,6 +7,7 @@ import { IS_LEAFLET } from './territorialMapConfig';
 const provider = IS_LEAFLET ? Leaflet : Google;
 export const GoogleMap = provider.GoogleMap;
 export const Polygon = provider.Polygon;
+export const Polyline = provider.Polyline;
 export const Marker = provider.Marker;
 export const OverlayView = provider.OverlayView;
 export const InfoWindow = provider.InfoWindow;

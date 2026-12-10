@@ -51,8 +51,15 @@ jest.mock('../utils/loadMapJson', () => ({ loadMapJson: jest.fn(async () => []) 
 jest.mock('../utils/backendFetch', () => ({ backendFetch: jest.fn(async () => null) }));
 jest.mock('xlsx', () => ({ ...jest.requireActual('xlsx'), writeFile: jest.fn() }));
 jest.mock('../map/MapaEstadoMexico', () => () => null);
-jest.mock('../map/MapTerritorial', () => ({ ciudadanos, onSelectSeccion, focusCoords, fraccionesGeo, afiliacionBySec }) => (
+jest.mock('../map/MapTerritorial', () => ({ ciudadanos, onSelectSeccion, focusCoords, fraccionesGeo, afiliacionBySec, movilizadoresBySec, onElectoralModeChange, caminataPointId, caminataFocusRequest, caminataPlan, hasCaminata }) => (
   <div>
+    <button onClick={() => onElectoralModeChange('semaforo_cred')}>Evaluar credenciales</button>
+    <button onClick={() => onElectoralModeChange('semaforo_mov')}>Evaluar movilizadores</button>
+    <div data-testid="mobilizer-data">{JSON.stringify(movilizadoresBySec)}</div>
+    {hasCaminata && <button onClick={() => onElectoralModeChange('caminata_regeneracion')}>Abrir caminata</button>}
+    <div data-testid="walking-selection">{JSON.stringify({ caminataPointId, caminataFocusRequest })}</div>
+    <div data-testid="walking-plan">{caminataPlan?.summary.carLegCount}</div>
+    <div data-testid="walking-scope">{JSON.stringify({ day: caminataPlan?.activeDay, ids: caminataPlan?.points.map(point => point.id) })}</div>
     <div data-testid="credential-data">{JSON.stringify(afiliacionBySec)}</div>
     {mockSections.map(section => <button key={section.seccion} onClick={() => onSelectSeccion(section)}>Abrir {section.seccion}</button>)}
     <div data-testid="pins">{ciudadanos.map(c => c.nombre).join(',')}</div>
@@ -67,6 +74,7 @@ const deferred = () => {
   return { promise, resolve };
 };
 beforeEach(() => {
+  localStorage.removeItem('mgapp:caminata-planner:v1');
   mockSMRows = []; mockCatalog = []; mockSMError = null; mockQueries.length = 0;
   mockMovRows = []; mockCatalogError = null; XLSX.writeFile.mockClear();
   require('../utils/loadMapJson').loadMapJson.mockResolvedValue([]);
@@ -81,6 +89,76 @@ const finishSection = async (seccion = 4251) => {
   await screen.findByText('Fracciones y promotores SM');
 };
 afterEach(() => sessionStorage.clear());
+
+test('abre la caminata en el panel izquierdo, enfoca puntos y vuelve a credenciales', async () => {
+  render(<MemoryRouter><TableroBoard /></MemoryRouter>);
+  fireEvent.click(await screen.findByRole('button', { name: 'Abrir caminata' }));
+  expect(screen.getByRole('heading', { name: 'Caminata de regeneración' })).toBeInTheDocument();
+  expect(screen.getByTestId('walking-plan')).toHaveTextContent('6');
+  fireEvent.click(screen.getByRole('button', { name: 'Todo a pie' }));
+  expect(screen.getByTestId('walking-plan')).toHaveTextContent('0');
+  fireEvent.click(screen.getByRole('button', { name: 'Dos días' }));
+  expect(screen.getByRole('region', { name: 'Día 1 · Norte' })).toHaveTextContent('16:06');
+  fireEvent.change(screen.getByLabelText('Hora de salida del día 1'), { target: { value: '09:00' } });
+  expect(screen.getByRole('region', { name: 'Día 1 · Norte' })).toHaveTextContent('17:06');
+  expect(screen.getByRole('region', { name: 'Día 2 · Centro y sur' })).toHaveTextContent('16:22');
+  fireEvent.click(screen.getByRole('button', { name: 'Día 2', exact: true }));
+  expect(screen.queryByRole('region', { name: 'Día 1 · Norte' })).not.toBeInTheDocument();
+  expect(screen.getByRole('region', { name: 'Día 2 · Centro y sur' })).toHaveTextContent('16:22');
+  expect(JSON.parse(screen.getByTestId('walking-scope').textContent)).toMatchObject({ day: 2, ids: expect.arrayContaining(['12', '30']) });
+  expect(JSON.parse(screen.getByTestId('walking-scope').textContent).ids).not.toContain('1');
+  fireEvent.click(screen.getByRole('button', { name: 'Día 1', exact: true }));
+  expect(JSON.parse(screen.getByTestId('walking-scope').textContent).ids).not.toContain('30');
+  expect(screen.getByRole('region', { name: 'Día 1 · Norte' })).toHaveTextContent('17:06');
+  fireEvent.click(screen.getByRole('button', { name: 'Ambos días', exact: true }));
+  expect(JSON.parse(screen.getByTestId('walking-scope').textContent).ids).toHaveLength(33);
+  fireEvent.click(screen.getByRole('button', { name: 'Mixto sugerido' }));
+  expect(screen.getByTestId('walking-plan')).toHaveTextContent('6');
+  fireEvent.click(screen.getByRole('button', { name: /San Juan Pueblo Nuevo/ }));
+  expect(JSON.parse(screen.getByTestId('walking-selection').textContent).caminataPointId).toBe('1');
+  fireEvent.click(screen.getByRole('button', { name: 'Ver todo' }));
+  expect(JSON.parse(screen.getByTestId('walking-selection').textContent).caminataPointId).toBeNull();
+  fireEvent.click(screen.getByRole('button', { name: 'Evaluar credenciales' }));
+  expect(await screen.findByText('Total de credenciales vs Comprobadas')).toBeInTheDocument();
+  expect(screen.queryByRole('heading', { name: 'Caminata de regeneración' })).not.toBeInTheDocument();
+});
+
+test('edita una referencia de caminata localmente y conserva edición deshabilitada en consulta', async () => {
+  const view = render(<MemoryRouter><TableroBoard /></MemoryRouter>);
+  fireEvent.click(await screen.findByRole('button', { name: 'Abrir caminata' }));
+  fireEvent.click(screen.getByRole('button', { name: /Punto 18: Ozumbilla/ }));
+  fireEvent.click(screen.getByRole('button', { name: 'Editar o mover este punto' }));
+  const originalLink = screen.getByRole('link', { name: 'Abrir en Google Maps' }).href;
+  fireEvent.change(screen.getByLabelText('Latitud'), { target: { value: '19.665326' } });
+  expect(screen.getByRole('link', { name: 'Abrir en Google Maps' }).href).not.toBe(originalLink);
+  expect(new URL(screen.getByRole('link', { name: 'Abrir en Google Maps' }).href).searchParams.get('query')).toContain('19.665326');
+  fireEvent.click(screen.getByRole('button', { name: 'Cancelar', exact: true }));
+  expect(screen.getByRole('link', { name: 'Abrir en Google Maps' }).href).toBe(originalLink);
+  fireEvent.click(screen.getByRole('button', { name: 'Editar o mover este punto' }));
+  fireEvent.change(screen.getByLabelText('Nombre del punto'), { target: { value: 'Ozumbilla · referencia local' } });
+  fireEvent.click(screen.getByRole('button', { name: 'Guardar punto' }));
+  await waitFor(() => expect(screen.queryByRole('form', { name: 'Editar punto 18' })).not.toBeInTheDocument());
+  expect(screen.getByRole('heading', { name: 'Ozumbilla · referencia local' })).toBeInTheDocument();
+  await waitFor(() => expect(JSON.parse(localStorage.getItem('mgapp:caminata-planner:v1'))?.overrides.points['18'].name).toBe('Ozumbilla · referencia local'));
+  view.unmount();
+  render(<MemoryRouter><TableroBoard readOnly /></MemoryRouter>);
+  fireEvent.click(await screen.findByRole('button', { name: 'Abrir caminata' }));
+  fireEvent.click(screen.getByRole('button', { name: /Punto 18: Ozumbilla/ }));
+  expect(screen.queryByRole('button', { name: 'Editar o mover este punto' })).not.toBeInTheDocument();
+});
+
+test.each([100, 0])('evalúa comprobadas contra %i impresiones sin usar entregadas SP', async impresiones => {
+  require('../utils/backendFetch').backendFetch.mockImplementation(async path => path === '/api/afiliacion'
+    ? [{ seccion: 4251, sp: 1, impresiones, entregadas_sp: 20, comprobadas: 1 }]
+    : { bySec: [{ seccion: 4251, comprobadas: 10 }], bySp0: {} });
+  render(<MemoryRouter><TableroBoard /></MemoryRouter>);
+  await waitFor(() => expect(JSON.parse(screen.getByTestId('credential-data').textContent)[4251]?.comprobadas).toBe(10));
+  fireEvent.click(screen.getByRole('button', { name: 'Evaluar credenciales' }));
+  expect(await screen.findByText('Total de credenciales vs Comprobadas')).toBeInTheDocument();
+  if (impresiones) expect(screen.getByText('10.0%')).toBeInTheDocument();
+  else expect(screen.getByText('Sin impresiones')).toBeInTheDocument();
+  expect(screen.queryByText('50.0%')).not.toBeInTheDocument();
+});
 
 test('una respuesta de la sección anterior no reemplaza los pines de la sección actual', async () => {
   render(<MemoryRouter><TableroBoard /></MemoryRouter>);
@@ -203,7 +281,8 @@ test('reporte completo con datos paginados, comprobadas vivas y reparto document
   const rows = XLSX.utils.sheet_to_json(book.Sheets['Reporte general']);
   expect(rows.find(r => r.Sección === 4251)).toMatchObject({ SMs: 1, 'SMs con ubicación': 1, 'SMs sin ubicación': '',
     'Credenciales: entregadas SP (ajustadas)': 10, 'Credenciales: comprobadas (con reparto estimado)': 10,
-    'Credenciales: % de avance ajustado': 1, 'Número de movilizadores': 2 });
+    'Credenciales: % de avance ajustado': 1, 'Número de movilizadores': 2,
+    'Movilizadores: meta': 20, 'Movilizadores: % de avance': 0.1 });
   expect(rows.find(r => r.Sección === 4252)['Número de movilizadores']).toBe(1001);
   expect(rows.find(r => r.Sección === 4191).SMs).toBe(1);
   expect(rows.find(r => r.Sección === '')).toBeUndefined();
@@ -212,6 +291,35 @@ test('reporte completo con datos paginados, comprobadas vivas y reparto document
   expect(adjustments[0]).toMatchObject({ Sector: 1, Sección: 4251, 'Comprobadas originales': 8, 'Asignación estimada': 2, 'Comprobadas en reporte': 10 });
   expect(rows.reduce((sum, r) => sum + r['Número de movilizadores'], 0)).toBe(1003);
   expect(screen.queryByRole('button', { name: 'Avances', exact: true })).not.toBeInTheDocument();
+});
+
+test.each([false, true])('mapa y panel usan 20 MGS por fracción en admin/consulta (readOnly=%s)', async readOnly => {
+  mockCatalog = [
+    { seccion: 4251, fraccion: 'F4251-01' }, { seccion: 4251, fraccion: 'F4251-02' },
+    { seccion: 4252, fraccion: 'F4252-01' },
+  ];
+  mockSMRows = [
+    { id: 1, usuario: 'uno', nombre: 'SM UNO', seccion: 4251, poligono: 1, ubt: 'F4251-01', status: 'ACTIVO' },
+    { id: 2, usuario: 'dos', nombre: 'SM DOS', seccion: 4251, poligono: 1, ubt: 'F4251-01', status: 'ACTIVO' },
+    { id: 3, usuario: 'tres', nombre: 'SM TRES', seccion: 4252, poligono: 2, ubt: 'F4252-01', status: 'ACTIVO' },
+  ];
+  mockMovRows = Array.from({ length: 20 }, (_, i) => ({
+    id: i + 1, seccion: i < 10 ? 4251 : 4252, movilizador: i < 10 ? 'uno' : 'tres',
+  }));
+  render(<MemoryRouter><TableroBoard readOnly={readOnly} /></MemoryRouter>);
+  await waitFor(() => expect(JSON.parse(screen.getByTestId('mobilizer-data').textContent)).toEqual({
+    4251: { count: 10, meta: 40, pct: 25 }, 4252: { count: 10, meta: 20, pct: 50 },
+  }));
+  fireEvent.click(screen.getByRole('button', { name: 'Evaluar movilizadores' }));
+  expect(screen.getByText('Meta', { exact: true }).parentElement).toHaveTextContent('60');
+  expect(screen.getByText('33.3%')).toBeInTheDocument();
+  fireEvent.click(screen.getByRole('button', { name: 'Abrir 4251' }));
+  await act(async () => { mockPending[4251].resolve({ data: [], error: null }); });
+  expect(await screen.findByText('Avance por SM · meta: 20 por fracción')).toBeInTheDocument();
+  expect(screen.getByText('Meta', { exact: true }).parentElement).toHaveTextContent('40');
+  expect(screen.getByText('25.0%')).toBeInTheDocument();
+  expect(screen.getByText('10/20')).toBeInTheDocument();
+  expect(screen.queryByText('10/10')).not.toBeInTheDocument();
 });
 
 test('espera ambas fuentes de credenciales antes de habilitar el reporte', async () => {

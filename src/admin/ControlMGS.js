@@ -1,11 +1,11 @@
 import React, { useEffect, useState, useMemo, useRef, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { LiaArrowLeftSolid } from 'react-icons/lia';
-import { supabaseStorage as supabaseAdmin } from '../supabase/client';
+import supabase, { supabaseStorage as supabaseAdmin } from '../supabase/client';
 import * as XLSX from 'xlsx';
 import { readTerritorialRows } from '../utils/territorialReport';
-
-const META = 10;
+import MGEditDialog from './MGEditDialog';
+import { MGS_META as META, MG_COLUMNS, canEditMGS, mgsSearch, smKey, summarizeControlMGS, saveMGEdit } from '../utils/controlMGS';
 
 // ── Guinda palette ─────────────────────────────────────────────────────────
 const G = {
@@ -58,7 +58,7 @@ const BADGE_COLORS = [
 ];
 function badgeColor(str = '') {
   let h = 0;
-  for (const c of str) h = (h * 31 + c.charCodeAt(0)) & 0xffff;
+  for (const c of str ?? '') h = (h * 31 + c.charCodeAt(0)) & 0xffff;
   return BADGE_COLORS[h % BADGE_COLORS.length];
 }
 function initials(p) {
@@ -415,7 +415,7 @@ function SectorAnalysis({ tree, loading, movs, smByUsuario }) {
         meta: v.meta,
         fracs: v.meta / META,
         secs: Object.keys(v.secciones).length,
-        pct: v.meta > 0 ? (v.total / v.meta) * 100 : 0,
+        pct: v.meta > 0 ? (v.total / v.meta) * 100 : null,
       }))
       .sort((a, b) => sortBy === 'count' ? b.count - a.count : b.pct - a.pct);
   }, [tree, sortBy]);
@@ -431,7 +431,7 @@ function SectorAnalysis({ tree, loading, movs, smByUsuario }) {
 
   function handleExport() {
     const exportRows = movs
-      .filter(m => m.movilizador)
+      .slice()
       .sort((a, b) => {
         const sa = smByUsuario[a.movilizador];
         const sb = smByUsuario[b.movilizador];
@@ -439,7 +439,7 @@ function SectorAnalysis({ tree, loading, movs, smByUsuario }) {
         if (diff !== 0) return diff;
         const diffSec = (Number(sa?.seccion) || 0) - (Number(sb?.seccion) || 0);
         if (diffSec !== 0) return diffSec;
-        return (Number(sa?.ubt) || 0) - (Number(sb?.ubt) || 0);
+        return String(sa?.ubt ?? '').localeCompare(String(sb?.ubt ?? ''), 'es', { numeric: true });
       })
       .map(m => {
         const sm = smByUsuario[m.movilizador];
@@ -466,7 +466,7 @@ function SectorAnalysis({ tree, loading, movs, smByUsuario }) {
       });
 
     if (exportRows.length === 0) {
-      alert('No hay MGS registradas con SM asignada para exportar.');
+      alert('No hay MGS registradas para exportar.');
       return;
     }
 
@@ -586,7 +586,7 @@ function SectorAnalysis({ tree, loading, movs, smByUsuario }) {
           </div>
           <div>
             <p className="text-[9px] font-bold uppercase tracking-widest text-slate-400 leading-none mb-1">Pendientes</p>
-            <p className="text-lg font-bold tabular-nums text-slate-700 leading-none">{fmt(totalMeta - totalCount)}</p>
+            <p className="text-lg font-bold tabular-nums text-slate-700 leading-none">{fmt(Math.max(0, totalMeta - totalCount))}</p>
           </div>
         </div>
       </div>
@@ -614,7 +614,7 @@ function SectorAnalysis({ tree, loading, movs, smByUsuario }) {
       <div className="divide-y divide-slate-50 max-h-[380px] overflow-y-auto">
         {rows.map((row, idx) => {
           const color = row.count === 0 ? '#9CA3AF' : semaforoColor(row.pct);
-          const label = row.count === 0 ? 'Sin inicio' : semaforoLabel(row.pct);
+          const label = row.meta === 0 ? 'Sin meta' : row.count === 0 ? 'Sin inicio' : semaforoLabel(row.pct);
           return (
             <div key={row.key}
               className="grid items-center gap-2 px-4 py-2.5 transition-colors"
@@ -624,14 +624,14 @@ function SectorAnalysis({ tree, loading, movs, smByUsuario }) {
               <div>
                 <div className="flex items-center gap-1 mb-0.5">
                   <span className="text-[9px] text-slate-300 tabular-nums w-3">{idx + 1}.</span>
-                  <span className="text-xs font-bold text-slate-800">S{row.key}</span>
+                  <span className="text-xs font-bold text-slate-800">{row.key === 'Sin sector' ? row.key : `S${row.key}`}</span>
                 </div>
                 <p className="text-[9px] text-slate-400 pl-4">{row.fracs}f · {row.secs}s</p>
               </div>
               <div className="pl-2">
                 <div className="flex items-center gap-1.5 mb-1">
                   <span className="text-[10px] font-bold tabular-nums" style={{ color }}>
-                    {row.pct.toFixed(1)}%
+                    {row.pct == null ? '—' : `${row.pct.toFixed(1)}%`}
                   </span>
                   <span className="text-[9px] px-1.5 py-px rounded-full font-semibold"
                     style={{ backgroundColor: color + '18', color }}>
@@ -645,7 +645,7 @@ function SectorAnalysis({ tree, loading, movs, smByUsuario }) {
               </div>
               <div className="text-right">
                 <p className="text-xs font-bold tabular-nums text-slate-700">{fmt(row.count)}</p>
-                <p className="text-[10px] text-slate-400 tabular-nums">{fmt(row.meta)}</p>
+                <p className="text-[10px] text-slate-400 tabular-nums">{row.meta ? fmt(row.meta) : '—'}</p>
               </div>
             </div>
           );
@@ -679,7 +679,7 @@ export default function ControlMGS() {
   const [retryCount, setRetryCount]         = useState(0);
   const [catalog, setCatalog]               = useState([]);
   const [secsList, setSecsList]             = useState([]);
-  const [smsList, setSmsList]               = useState([]);
+  const [rawSms, setSmsList]                = useState([]);
   const [movs, setMovs]                     = useState([]);
   const [tab, setTab]                       = useState('sm');
   const [search, setSearch]                 = useState('');
@@ -687,115 +687,65 @@ export default function ControlMGS() {
   const [openSecciones, setOpenSecciones]   = useState({});
   const [openSms, setOpenSms]               = useState({});
   const [pinVerified, setPinVerified]       = useState(false);
+  const [editingMG, setEditingMG]           = useState(null);
+  const [saveMessage, setSaveMessage]       = useState('');
+  const canEdit = canEditMGS();
 
   useEffect(() => {
+    let cancelled = false;
     async function load() {
+      setLoading(true);
+      setLoadError(null);
       try {
         const [catRes, secRes, smRes, movRes] = await Promise.all([
-          readTerritorialRows(() => supabaseAdmin.from('ubt_catalogo').select('seccion, fraccion', { count: 'exact' }).order('seccion').order('fraccion', { ascending: true })),
+          readTerritorialRows(() => supabaseAdmin.from('ubt_catalogo').select('sector, seccion, fraccion', { count: 'exact' }).order('seccion').order('fraccion', { ascending: true })),
           readTerritorialRows(() => supabaseAdmin.from('secciones').select('seccion, pologono', { count: 'exact' }).order('seccion')),
-          readTerritorialRows(() => supabaseAdmin.from('ciudadania').select('usuario, nombre, a_paterno, a_materno, seccion, poligono, ubt, url_foto_perfil', { count: 'exact' }).ilike('puesto', 'sm').eq('status', 'ACTIVO').order('id')),
-          readTerritorialRows(() => supabaseAdmin.from('ciudadania').select('id, usuario, nombre, a_paterno, a_materno, curp, telefono_1, calle, col_loc, c_p, n_ext_mz, n_int_lt, movilizador, observaciones, ingreso_estructura, capturista', { count: 'exact' }).ilike('puesto', 'movilizador').eq('status', 'ACTIVO').order('a_paterno').order('id')),
+          readTerritorialRows(() => supabaseAdmin.from('ciudadania').select('id, usuario, nombre, a_paterno, a_materno, seccion, poligono, ubt, url_foto_perfil', { count: 'exact' }).ilike('puesto', 'sm').eq('status', 'ACTIVO').order('id')),
+          readTerritorialRows(() => supabaseAdmin.from('ciudadania').select(MG_COLUMNS, { count: 'exact' }).ilike('puesto', 'movilizador').eq('status', 'ACTIVO').order('a_paterno').order('id')),
         ]);
+        if (cancelled) return;
         setCatalog(catRes);
         setSecsList(secRes);
         setSmsList(smRes);
         setMovs(movRes);
       } catch (err) {
-        setLoadError(err?.message ?? 'Error al cargar los datos');
+        if (!cancelled) setLoadError(err?.message ?? 'Error al cargar los datos');
       } finally {
-        setLoading(false);
+        if (!cancelled) setLoading(false);
       }
     }
     load();
+    return () => { cancelled = true; };
   }, [retryCount]);
 
-  // ── Derived maps ──────────────────────────────────────────────────────────
-  const secToSector = useMemo(() => {
-    const m = {};
-    secsList.forEach(s => { m[s.seccion] = s.pologono; });
-    return m;
-  }, [secsList]);
+  // All views derive from the same relationship and the same arrays.
+  const { tree, smsList, smByUsuario, movsBySmUsuario, stats, unassigned } = useMemo(() =>
+    summarizeControlMGS({ catalog, sections: secsList, sms: rawSms, movs }),
+  [catalog, secsList, rawSms, movs]);
 
-  const smByUbt = useMemo(() => {
-    const m = {};
-    smsList.forEach(sm => { if (sm.ubt != null) m[String(sm.ubt)] = sm; });
-    return m;
-  }, [smsList]);
-
-  const smByUsuario = useMemo(() => {
-    const m = {};
-    smsList.forEach(sm => { m[sm.usuario] = sm; });
-    return m;
-  }, [smsList]);
-
-  const movsBySmUsuario = useMemo(() => {
-    const m = {};
-    movs.forEach(mov => {
-      if (mov.movilizador) {
-        if (!m[mov.movilizador]) m[mov.movilizador] = [];
-        m[mov.movilizador].push(mov);
-      }
-    });
-    return m;
-  }, [movs]);
-
-  // ── Complete catalog tree ─────────────────────────────────────────────────
-  const tree = useMemo(() => {
-    const sectors = {};
-    catalog.forEach(({ seccion, fraccion }) => {
-      const sector  = secToSector[seccion] ?? '?';
-      const sm      = smByUbt[String(fraccion)] ?? null;
-      const fracMovs = sm ? (movsBySmUsuario[sm.usuario] ?? []) : [];
-      const count   = fracMovs.length;
-
-      if (!sectors[sector]) sectors[sector] = { total: 0, meta: 0, secciones: {} };
-      sectors[sector].total += count;
-      sectors[sector].meta  += META;
-
-      const secs = sectors[sector].secciones;
-      if (!secs[seccion]) secs[seccion] = { total: 0, meta: 0, fracciones: {} };
-      secs[seccion].total += count;
-      secs[seccion].meta  += META;
-      secs[seccion].fracciones[fraccion] = { fraccion, sm, movs: fracMovs, count };
-    });
-    return sectors;
-  }, [catalog, secToSector, smByUbt, movsBySmUsuario]);
-
-  // ── Global stats ──────────────────────────────────────────────────────────
-  const stats = useMemo(() => {
-    const totalMeta  = catalog.length * META;
-    const totalMovs  = movs.length;
-    const pct        = totalMeta > 0 ? (totalMovs / totalMeta) * 100 : null;
-    let fracsOK = 0;
-    let fracsConAlMenos1 = 0;
-    let smsConMovs = 0;
-    smsList.forEach(sm => {
-      if ((movsBySmUsuario[sm.usuario] ?? []).length > 0) smsConMovs++;
-    });
-    Object.values(tree).forEach(sector =>
-      Object.values(sector.secciones).forEach(sec =>
-        Object.values(sec.fracciones).forEach(f => {
-          if (f.count >= META) fracsOK++;
-          if (f.count > 0) fracsConAlMenos1++;
-        })
-      )
-    );
-    return { totalMovs, totalMeta, totalFracs: catalog.length, fracsOK, fracsConAlMenos1, totalSMs: smsList.length, smsConMovs, pct };
-  }, [catalog, movs, smsList, movsBySmUsuario, tree]);
+  const handleSaveMG = async (draft, selectedSM) => {
+    const { mg, sm } = await saveMGEdit(supabase, editingMG, draft, selectedSM);
+    setMovs(rows => rows.map(row => row.id === mg.id ? mg : row));
+    setSmsList(rows => rows.map(row => row.usuario === sm.usuario ? { ...row, ...sm } : row));
+    setSaveMessage(`Se guardaron los cambios de ${fullName(mg)}. Los listados y totales están actualizados.`);
+    setEditingMG(null);
+  };
+  const editButton = mg => canEdit && (
+    <button type="button" onClick={() => { setSaveMessage(''); setEditingMG(mg); }}
+      aria-label={`Editar MG ${fullName(mg)}`}
+      className="min-h-[44px] flex-shrink-0 rounded-lg px-3 py-2 text-xs font-semibold text-rose-800 hover:bg-rose-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-rose-700">
+      Editar MG
+    </button>
+  );
 
   // ── Search filters ────────────────────────────────────────────────────────
-  const q = search.trim().toLowerCase();
+  const q = mgsSearch(search);
 
   const filteredMovs = useMemo(() => {
     if (!q) return movs;
     return movs.filter(m => {
       const sm = smByUsuario[m.movilizador];
-      return fullName(m).toLowerCase().includes(q) ||
-        (m.curp || '').toLowerCase().includes(q) ||
-        fullName(sm).toLowerCase().includes(q) ||
-        String(sm?.seccion ?? '').includes(q) ||
-        String(sm?.poligono ?? '').includes(q);
+      return q.split(' ').every(term => mgsSearch(`${fullName(m)} ${m.curp ?? ''} ${fullName(sm)} ${sm?.seccion ?? ''} ${sm?.poligono ?? ''} ${sm?.ubt ?? ''}`).includes(term));
     });
   }, [movs, q, smByUsuario]);
 
@@ -806,7 +756,8 @@ export default function ControlMGS() {
         if (String(sk).includes(q)) return true;
         return Object.keys(tree[sk].secciones).some(secK =>
           String(secK).includes(q) ||
-          Object.keys(tree[sk].secciones[secK].fracciones).some(fK => String(fK).includes(q))
+          Object.entries(tree[sk].secciones[secK].fracciones).some(([fK, f]) =>
+            mgsSearch(fK).includes(q) || f.sms.some(sm => mgsSearch(fullName(sm)).includes(q)))
         );
       })
       .sort((a, b) => Number(a) - Number(b) || a.localeCompare(b)),
@@ -816,9 +767,7 @@ export default function ControlMGS() {
     smsList
       .filter(sm => {
         if (!q) return true;
-        return fullName(sm).toLowerCase().includes(q) ||
-          String(sm.seccion ?? '').includes(q) ||
-          String(sm.poligono ?? '').includes(q);
+        return q.split(' ').every(term => mgsSearch(`${fullName(sm)} ${sm.seccion ?? ''} ${sm.poligono ?? ''} ${sm.ubt ?? ''}`).includes(term));
       })
       .sort((a, b) => {
         const ca = (movsBySmUsuario[a.usuario] ?? []).length;
@@ -838,7 +787,7 @@ export default function ControlMGS() {
   ];
 
   const globalColor = stats.totalMovs === 0 ? '#9CA3AF' : semaforoColor(stats.pct);
-  const globalLabel = stats.totalMovs === 0 ? 'Sin inicio' : semaforoLabel(stats.pct);
+  const globalLabel = stats.totalMeta === 0 ? 'Sin meta' : stats.totalMovs === 0 ? 'Sin inicio' : semaforoLabel(stats.pct);
 
   // ── Render ────────────────────────────────────────────────────────────────
   if (!pinVerified) return <PinGate onUnlock={() => setPinVerified(true)} />;
@@ -940,6 +889,16 @@ export default function ControlMGS() {
       </header>
 
       <div className="max-w-[1500px] mx-auto px-4 lg:px-8">
+        <div className="flex flex-wrap items-center justify-between gap-3 pt-4">
+          <p className="text-xs text-slate-500">MGs activas por SM responsable · Meta territorial: {META} por fracción del catálogo</p>
+          <button type="button" onClick={() => { setSaveMessage(''); setRetryCount(c => c + 1); }}
+            className="min-h-[44px] rounded-xl px-3 py-2 text-sm font-semibold text-rose-800 hover:bg-rose-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-rose-700">Actualizar datos</button>
+        </div>
+        {saveMessage && <p role="status" className="mt-3 rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-800">{saveMessage}</p>}
+        {unassigned.length > 0 && <p className="mt-3 rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm text-amber-800">
+          {unassigned.length} MGs sin una SM activa identificada. Se incluyen en el total y en «Sin sector»; puedes revisar su asignación en Lista MGS.
+        </p>}
+
 
         {/* ── KPI Strip ─────────────────────────────────────────────────── */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 py-5">
@@ -989,7 +948,7 @@ export default function ControlMGS() {
               )
             }
             <p className="text-xs text-slate-400 mt-2">
-              {loading ? '—' : `en meta (10/10) · ${stats.fracsConAlMenos1} iniciadas`}
+              {loading ? '—' : `en meta (${META}/${META}) · ${stats.fracsConAlMenos1} iniciadas`}
             </p>
           </div>
 
@@ -1140,6 +1099,7 @@ export default function ControlMGS() {
                                 style={{ color: G[700] }}>Fracción</th>
                               <th className="text-left px-4 py-3 text-[10px] font-bold uppercase tracking-widest"
                                 style={{ color: G[700] }}>Teléfono</th>
+                              {canEdit && <th className="px-3 py-3 text-left text-xs text-rose-800">Acciones</th>}
                             </tr>
                           </thead>
                           <tbody>
@@ -1169,7 +1129,7 @@ export default function ControlMGS() {
                                     </div>
                                   </td>
                                   <td className="px-4 py-3 text-slate-600 text-sm">
-                                    <p className="truncate max-w-[180px]">{fullName(sm)}</p>
+                                    <p className="truncate max-w-[180px]">{sm ? fullName(sm) : 'Sin SM activa'}</p>
                                   </td>
                                   <td className="px-3 py-3 text-center">
                                     {sm?.poligono
@@ -1188,6 +1148,7 @@ export default function ControlMGS() {
                                   <td className="px-4 py-3 text-sm text-slate-500 tabular-nums">
                                     {m.telefono_1 || '—'}
                                   </td>
+                                  {canEdit && <td className="px-2 py-2">{editButton(m)}</td>}
                                 </tr>
                               );
                             })}
@@ -1209,7 +1170,7 @@ export default function ControlMGS() {
                               </div>
                               <div className="flex-1 min-w-0">
                                 <p className="text-sm font-semibold text-slate-800 truncate leading-tight">{fullName(m)}</p>
-                                <p className="text-[11px] text-slate-400 mt-0.5 truncate">{fullName(sm) || '—'}</p>
+                                <p className="text-[11px] text-slate-400 mt-0.5 truncate">{sm ? fullName(sm) : 'Sin SM activa'}</p>
                               </div>
                               <div className="text-right flex-shrink-0">
                                 {sm?.poligono && (
@@ -1220,6 +1181,7 @@ export default function ControlMGS() {
                                 )}
                                 <p className="text-[11px] text-slate-400 mt-0.5">{sm?.seccion ? `Sec. ${sm.seccion}` : '—'}</p>
                               </div>
+                              {editButton(m)}
                             </div>
                           );
                         })}
@@ -1241,11 +1203,11 @@ export default function ControlMGS() {
                   ) : sectorKeys.map(sk => {
                     const sector = tree[sk];
                     const isOpen = !!openSectors[sk];
-                    const pct    = sector.meta > 0 ? (sector.total / sector.meta) * 100 : 0;
+                    const pct    = sector.meta > 0 ? (sector.total / sector.meta) * 100 : null;
                     const color  = sector.total === 0 ? '#9CA3AF' : semaforoColor(pct);
                     return (
                       <div key={sk} className="border-b border-slate-50 last:border-0">
-                        <button type="button" onClick={() => toggleSector(sk)}
+                        <button type="button" onClick={() => toggleSector(sk)} aria-expanded={isOpen}
                           className="w-full flex items-center gap-3 px-4 py-4 transition-colors cursor-pointer text-left"
                           style={{ backgroundColor: isOpen ? G[50] : '' }}
                           onMouseEnter={e => { if (!isOpen) e.currentTarget.style.backgroundColor = '#f8fafc'; }}
@@ -1253,7 +1215,7 @@ export default function ControlMGS() {
                           <Chevron open={isOpen} />
                           <SemaforoDot pct={pct} zero={sector.total === 0} />
                           <div className="flex-1 min-w-0">
-                            <span className="text-sm font-bold text-slate-800">Sector {sk}</span>
+                            <span className="text-sm font-bold text-slate-800">{sk === 'Sin sector' ? sk : `Sector ${sk}`}</span>
                             <span className="text-[11px] text-slate-400 ml-2">
                               {Object.keys(sector.secciones).length} secc. · {sector.meta / META} fracc.
                             </span>
@@ -1265,12 +1227,12 @@ export default function ControlMGS() {
                                 style={{ width: `${Math.min(pct, 100)}%`, backgroundColor: color }} />
                             </div>
                             <span className="text-[10px] font-bold tabular-nums w-8 text-right" style={{ color }}>
-                              {pct.toFixed(0)}%
+                              {pct == null ? '—' : `${pct.toFixed(0)}%`}
                             </span>
                           </div>
                           <div className="text-right flex-shrink-0 min-w-[56px]">
                             <p className="text-sm font-bold tabular-nums" style={{ color }}>
-                              {sector.total}/{sector.meta}
+                              {sector.meta ? `${sector.total}/${sector.meta}` : `${sector.total} MGS`}
                             </p>
                           </div>
                         </button>
@@ -1281,16 +1243,16 @@ export default function ControlMGS() {
                             const sec       = sector.secciones[secK];
                             const secOpenKey = `${sk}_${secK}`;
                             const isSecOpen  = !!openSecciones[secOpenKey];
-                            const secPct     = sec.meta > 0 ? (sec.total / sec.meta) * 100 : 0;
+                            const secPct     = sec.meta > 0 ? (sec.total / sec.meta) * 100 : null;
                             const secColor   = sec.total === 0 ? '#9CA3AF' : semaforoColor(secPct);
                             return (
                               <div key={secK} className="bg-slate-50/50">
-                                <button type="button" onClick={() => toggleSeccion(secOpenKey)}
+                                <button type="button" onClick={() => toggleSeccion(secOpenKey)} aria-expanded={isSecOpen}
                                   className="w-full flex items-center gap-3 pl-10 pr-4 py-3 hover:bg-slate-100/50 transition-colors cursor-pointer text-left">
                                   <Chevron open={isSecOpen} />
                                   <SemaforoDot pct={secPct} zero={sec.total === 0} />
                                   <div className="flex-1 min-w-0">
-                                    <span className="text-sm font-semibold text-slate-700">Sección {secK}</span>
+                                    <span className="text-sm font-semibold text-slate-700">{secK.startsWith('Sin ') ? secK : `Sección ${secK}`}</span>
                                     <span className="text-[11px] text-slate-400 ml-2">
                                       {Object.keys(sec.fracciones).length} fracc.
                                     </span>
@@ -1301,12 +1263,12 @@ export default function ControlMGS() {
                                         style={{ width: `${Math.min(secPct, 100)}%`, backgroundColor: secColor }} />
                                     </div>
                                     <span className="text-[10px] font-bold tabular-nums w-8 text-right" style={{ color: secColor }}>
-                                      {secPct.toFixed(0)}%
+                                      {secPct == null ? '—' : `${secPct.toFixed(0)}%`}
                                     </span>
                                   </div>
                                   <div className="text-right flex-shrink-0 min-w-[56px]">
                                     <p className="text-sm font-semibold tabular-nums" style={{ color: secColor }}>
-                                      {sec.total}/{sec.meta}
+                                      {sec.meta ? `${sec.total}/${sec.meta}` : `${sec.total} MGS`}
                                     </p>
                                   </div>
                                 </button>
@@ -1317,7 +1279,7 @@ export default function ControlMGS() {
                                       .sort((a, b) => Number(a) - Number(b))
                                       .map(fracK => {
                                         const frac      = sec.fracciones[fracK];
-                                        const fracPct   = (frac.count / META) * 100;
+                                        const fracPct   = frac.meta > 0 ? (frac.count / frac.meta) * 100 : null;
                                         const fracColor = frac.count === 0 ? '#9CA3AF' : semaforoColor(fracPct);
                                         return (
                                           <div key={fracK}
@@ -1327,19 +1289,20 @@ export default function ControlMGS() {
                                             <div className="flex items-center justify-between mb-1.5">
                                               <div className="min-w-0 flex-1">
                                                 <span className="text-[11px] font-bold text-slate-700">
-                                                  Fracc. {fracK}
+                                                  {fracK.startsWith('Sin ') ? fracK : `Fracc. ${fracK}`}
                                                 </span>
-                                                {frac.sm
-                                                  ? <p className="text-[10px] text-slate-400 truncate mt-px">{fullName(frac.sm)}</p>
-                                                  : <p className="text-[10px] text-slate-300 italic mt-px">Sin SM</p>
+                                                {frac.sms.length
+                                                  ? frac.sms.map(sm => <p key={smKey(sm)} className="text-xs text-slate-500 mt-1">{fullName(sm)} · {(movsBySmUsuario[sm.usuario] || []).length} MGS</p>)
+                                                  : <p className="text-xs text-slate-400 italic mt-px">Sin SM</p>
                                                 }
+                                                {!frac.inCatalog && <p className="mt-1 text-xs text-amber-700">{fracK.startsWith('Sin ') ? 'Sin fracción asignada' : 'Fuera del catálogo'}</p>}
                                               </div>
                                               <span className="text-xs font-bold tabular-nums ml-2 flex-shrink-0"
                                                 style={{ color: fracColor }}>
-                                                {frac.count}/{META}
+                                                {frac.meta ? `${frac.count}/${frac.meta}` : `${frac.count} MGS`}
                                               </span>
                                             </div>
-                                            <MiniBar count={frac.count} />
+                                            <MiniBar count={frac.count} meta={frac.meta} />
                                           </div>
                                         );
                                       })}
@@ -1370,16 +1333,16 @@ export default function ControlMGS() {
                           {filteredSMs.length} SM{filteredSMs.length !== 1 ? 's' : ''}
                         </span>
                       </div>
-                      <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 p-4">
+                      <div className="grid grid-cols-1 lg:grid-cols-2 items-start gap-3 p-4">
                         {filteredSMs.map(sm => {
                           const smMovs = movsBySmUsuario[sm.usuario] ?? [];
                           const count  = smMovs.length;
                           const smPct  = (count / META) * 100;
                           const color  = count === 0 ? '#9CA3AF' : semaforoColor(smPct);
                           const label  = count === 0 ? 'Sin inicio' : semaforoLabel(smPct);
-                          const isOpen = !!openSms[sm.usuario];
+                          const isOpen = !!openSms[smKey(sm)];
                           return (
-                            <div key={sm.usuario}
+                            <div key={smKey(sm)}
                               className="border rounded-xl overflow-hidden transition-all duration-150"
                               style={{
                                 borderColor: isOpen ? G[200] : '#e2e8f0',
@@ -1389,7 +1352,8 @@ export default function ControlMGS() {
                               {/* SM row */}
                               <button
                                 type="button"
-                                onClick={() => toggleSm(sm.usuario)}
+                                onClick={() => toggleSm(smKey(sm))}
+                                aria-expanded={isOpen}
                                 className="w-full flex items-center gap-3 p-4 text-left transition-colors cursor-pointer"
                                 onMouseEnter={e => e.currentTarget.style.backgroundColor = G[50]}
                                 onMouseLeave={e => e.currentTarget.style.backgroundColor = ''}>
@@ -1458,13 +1422,15 @@ export default function ControlMGS() {
                                           </div>
                                           <div className="flex-1 min-w-0">
                                             <p className="text-xs font-medium text-slate-700 truncate">{fullName(m)}</p>
+                                            {m.telefono_1 && <p className="sm:hidden text-[10px] text-slate-400 tabular-nums">{m.telefono_1}</p>}
                                             {m.observaciones && (
                                               <p className="text-[10px] text-slate-400 truncate">{m.observaciones}</p>
                                             )}
                                           </div>
                                           {m.telefono_1 && (
-                                            <p className="text-[10px] text-slate-400 tabular-nums flex-shrink-0">{m.telefono_1}</p>
+                                            <p className="hidden sm:block text-[10px] text-slate-400 tabular-nums flex-shrink-0">{m.telefono_1}</p>
                                           )}
+                                          {editButton(m)}
                                         </div>
                                       ))}
                                     </div>
@@ -1489,6 +1455,9 @@ export default function ControlMGS() {
           </div>
         </div>
       </div>
+      {editingMG && canEdit && <MGEditDialog key={editingMG.id} mg={editingMG}
+        sms={Object.values(smByUsuario)} currentSM={smByUsuario[editingMG.movilizador]}
+        onSave={handleSaveMG} onClose={() => setEditingMG(null)} />}
     </div>
   );
 }

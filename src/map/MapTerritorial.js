@@ -6,6 +6,9 @@ import TerritorialLoading from '../componentes/TerritorialLoading';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { GoogleMap, useJsApiLoader, Polygon, Marker, InfoWindow, OverlayView, Autocomplete } from './territorialMapProvider';
 import './locationPicker.css';
+import CaminataRegeneracionLayer from './CaminataRegeneracionLayer';
+import { CAMINATA_MODE } from '../utils/caminataRegeneracion';
+import { MGS_META } from '../utils/mgsGoals';
 
 import { GOOGLE_MAPS_API_KEY as GOOGLE_API_KEY, GOOGLE_MAPS_LIBRARIES as GOOGLE_LIBRARIES } from '../utils/googleMapsConfig';
 const DEFAULT_CENTER = { lat: 19.66, lng: -98.99 };
@@ -189,7 +192,7 @@ const buildSectorOutlines = (rings) => {
   return chains;
 };
 
-// Semáforo: comprobadas / entregadas_sp → rojo a verde
+// Semáforo: comprobadas / impresiones → rojo a verde
 const getSemaforoColor = (pct) => {
   if (pct === null || pct === undefined || isNaN(pct)) return { fill: '#9CA3AF', stroke: '#6B7280' };
   if (pct >= 90) return { fill: '#16A34A', stroke: '#14532D' };
@@ -850,6 +853,16 @@ const MapTerritorial = ({
   mercadoBySec = {},
   movilizadoresBySec = {},
   hasMercado = false,
+  hasCaminata = false,
+  caminataPointId = null,
+  onCaminataPointChange = null,
+  caminataFocusRequest = 0,
+  caminataPlan,
+  caminataEditingPoint = null,
+  onCaminataEditPosition = null,
+  caminataEditBusy = false,
+  caminataBottomInsetRatio = 0,
+  caminataBottomInsetPx = 0,
   printContext = null,
   editableLocation = null,
   onEditableLocationChange = null,
@@ -866,6 +879,7 @@ const MapTerritorial = ({
   controlsLeftOffset = 0,
 }) => {
   const mapRef           = useRef(null);
+  const [mapInstance, setMapInstance] = useState(null);
   const containerRef     = useRef(null);
   const zoomTimerRef     = useRef(null);
   const panFixOverlayRef = useRef(null);
@@ -891,7 +905,10 @@ const MapTerritorial = ({
   const [electoralDataGub2023,   setElectoralDataGub2023]   = useState({});
   const [electoralDataPres2024,  setElectoralDataPres2024]  = useState({});
   // Controlled from parent if onElectoralModeChange is provided, uncontrolled otherwise
-  const electoralMode = onElectoralModeChange ? electoralModeExternal : localElectoralMode;
+  const activeLayerMode = onElectoralModeChange ? electoralModeExternal : localElectoralMode;
+  const isCaminata = hasCaminata && !locationOnly && activeLayerMode === CAMINATA_MODE;
+  // The walking route uses the territorial polygons, never electoral fallback data.
+  const electoralMode = activeLayerMode === CAMINATA_MODE ? null : activeLayerMode;
   const handleSetElectoralMode = (mode) => {
     if (onElectoralModeChange) onElectoralModeChange(mode);
     else setLocalElectoralMode(mode);
@@ -1275,21 +1292,21 @@ const MapTerritorial = ({
   // Auto-fit al cambiar secciones visibles
   useEffect(() => {
     if (!mapRef.current || !secciones.length || !getMapRuntime()) return;
-    if (locationOnly) return;
+    if (locationOnly || isCaminata) return;
     const bounds = new (getMapRuntime().maps.LatLngBounds)();
     let has = false;
     secciones.forEach(sec => {
       parseWKT(sec.geometry).flat().forEach(p => { bounds.extend(p); has = true; });
     });
     if (has) mapRef.current.fitBounds(bounds, 32);
-  }, [secciones, locationOnly]);
+  }, [secciones, locationOnly, isCaminata]);
 
   // Centrar en la sección seleccionada (o en todo el sector si es null)
   useEffect(() => {
     setActiveMarker(null);
     hoveredRef.current = null;
     setHovered(null);
-    if (locationOnly) return;
+    if (locationOnly || isCaminata) return;
     if (!mapRef.current || !getMapRuntime() || !secciones.length) return;
     const bounds = new (getMapRuntime().maps.LatLngBounds)();
     let has = false;
@@ -1302,7 +1319,7 @@ const MapTerritorial = ({
       bounds,
       selectedSeccion != null ? { top: 80, bottom: 160, left: 60, right: 60 } : 32
     );
-  }, [selectedSeccion, locationOnly]);
+  }, [selectedSeccion, locationOnly, isCaminata]);
 
   useEffect(() => {
     if (locationOnly) fitLocationReference(mapRef.current);
@@ -1310,6 +1327,7 @@ const MapTerritorial = ({
 
   // Scope preciso a la fracción: fitBounds en el polígono, fallback panTo+zoom
   useEffect(() => {
+    if (isCaminata) return;
     if (!focusCoords || !mapRef.current || !getMapRuntime()) return;
     const rings = focusCoords.ubt ? (fraccionPathMap.get(focusCoords.ubt) ?? []) : [];
     if (rings.length) {
@@ -1320,7 +1338,7 @@ const MapTerritorial = ({
       mapRef.current.panTo({ lat: focusCoords.lat, lng: focusCoords.lng });
       mapRef.current.setZoom(17);
     }
-  }, [focusCoords, fraccionPathMap]);
+  }, [focusCoords, fraccionPathMap, isCaminata]);
 
   // Pan al marcador editable cuando se coloca o se actualiza (p.ej. escribiendo lat/lng a mano)
   useEffect(() => {
@@ -1333,6 +1351,7 @@ const MapTerritorial = ({
 
   const onLoad = useCallback((map) => {
     mapRef.current = map;
+    setMapInstance(map);
     setCurrentZoom(map.getZoom());
 
     panFixOverlayRef.current?.cleanup();
@@ -1900,11 +1919,24 @@ const MapTerritorial = ({
                     electoralMode === 'semaforo_mov' ? 'text-white shadow-sm' : 'text-gray-600 hover:bg-gray-100'
                   }`}
                   style={electoralMode === 'semaforo_mov' ? { background: 'linear-gradient(90deg,#DC2626 0%,#CA8A04 50%,#16A34A 100%)' } : {}}
-                  title="Desdoble Movilizadores — meta 10 movilizadores por SM"
+                  title={`Desdoble Movilizadores — meta ${MGS_META} movilizadores por fracción`}
                 >
                   <span style={{ fontSize: 10 }}>▣</span> Desdoble Movilizadores
                 </button>
               </>
+
+              {hasCaminata && (
+                <button type="button"
+                  onClick={() => handleSetElectoralMode(isCaminata ? null : CAMINATA_MODE)}
+                  aria-pressed={isCaminata}
+                  className={`w-full px-2.5 py-2 md:py-1 rounded-md text-xs font-medium transition-colors text-left leading-tight flex items-center gap-1 ${
+                    isCaminata ? 'bg-rose-900 text-white shadow-sm' : 'text-gray-600 hover:bg-gray-100'
+                  }`}
+                >
+                  <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="6" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="M6 8v5a3 3 0 0 0 3 3h6M18 16V8a3 3 0 0 0-3-3h-2"/></svg>
+                  Caminata de regeneración
+                </button>
+              )}
 
               </section>
               <section className="territorial-layer-group" aria-label="Ubicaciones">
@@ -2020,8 +2052,8 @@ const MapTerritorial = ({
           zoom={11}
           onLoad={onLoad}
           onZoomChanged={onZoomChanged}
-          onClick={handleMapClick}
-          onMouseMove={isMobileMap || locationOnly ? undefined : handleMapMouseMove}
+          onClick={isCaminata ? undefined : handleMapClick}
+          onMouseMove={isMobileMap || locationOnly || isCaminata ? undefined : handleMapMouseMove}
           options={{
             mapTypeId: styleDef.mapTypeId,
             styles: styleDef.styles,
@@ -2039,6 +2071,12 @@ const MapTerritorial = ({
             maxZoom: 19,
           }}
         >
+          {isCaminata && mapInstance && (
+            <CaminataRegeneracionLayer map={mapInstance} selectedPointId={caminataPointId}
+              onSelectPoint={onCaminataPointChange} focusRequest={caminataFocusRequest}
+              plan={caminataPlan} bottomInsetRatio={caminataBottomInsetRatio} bottomInsetPx={caminataBottomInsetPx}
+              editingPoint={caminataEditingPoint} onEditPosition={onCaminataEditPosition} editBusy={caminataEditBusy} />
+          )}
           {locationOnly && locationReference.map(reference => (
             <React.Fragment key={reference.key}>
               {reference.paths.map((ring, index) => (
@@ -2097,8 +2135,8 @@ const MapTerritorial = ({
               const color      = isSemaforo
                 ? (() => {
                     const af = afiliacionBySec[sec.seccion];
-                    const pct = af && af.entregadas_sp > 0
-                      ? (af.comprobadas / af.entregadas_sp) * 100
+                    const pct = af && af.impresiones > 0
+                      ? (af.comprobadas / af.impresiones) * 100
                       : af ? 0 : null;
                     return getSemaforoColor(pct);
                   })()
@@ -2163,7 +2201,7 @@ const MapTerritorial = ({
                       options={{
                         fillColor:    isSelected && !electoralMode ? '#FBBF24' : color.fill,
                         strokeColor:  isSelected ? '#7B1528' : isHovered ? '#1e1e1e' : showFadedBorder ? color.fill : color.stroke,
-                        fillOpacity:  isBg ? 0.05 : isDipNeutral ? 0.12 : isSelected ? 0.75 : isHovered ? 0.65 : electoralMode ? 0.60 : isDark ? 0.50 : 0.38,
+                        fillOpacity:  isCaminata ? 0.08 : isBg ? 0.05 : isDipNeutral ? 0.12 : isSelected ? 0.75 : isHovered ? 0.65 : electoralMode ? 0.60 : isDark ? 0.50 : 0.38,
                         strokeWeight: isBg ? 3 : isSelected ? 4 : isHovered ? 2.5 : isDipNeutral ? 0.8 : showFadedBorder ? 1 : 1.5,
                         strokeOpacity: showFadedBorder ? 0.15 : isDipNeutral ? 0.35 : 0.85,
                         zIndex:       isBg ? 1 : isSelected ? 20 : isHovered ? 10 : isDipNeutral ? 1 : showFadedBorder ? 5 : 2,
@@ -2873,13 +2911,21 @@ const MapTerritorial = ({
           </div>
         )}
 
+        {isCaminata && (
+          <span className={`flex items-center gap-2 text-xs font-semibold ${isDark ? 'text-gray-200' : 'text-slate-700'}`}>
+            {caminataPlan?.activeDay !== 2 && <><span className="w-6 border-t-4 border-rose-900" aria-hidden="true" />
+              {caminataPlan?.id === 'two_days' ? 'Día 1 · norte' : 'Caminata · a pie'}</>}
+            {caminataPlan?.id === 'two_days' && caminataPlan?.activeDay !== 1 && <><span className="w-6 border-t-4 border-teal-700" aria-hidden="true" /> Día 2 · centro y sur</>}
+            {caminataPlan?.summary.carLegCount > 0 && <><span className="w-6 border-t-4 border-dashed border-blue-600" aria-hidden="true" /> Auto sugerido</>}
+          </span>
+        )}
         {electoralMode ? (
           <div className="flex flex-wrap gap-3 items-center">
             {(electoralMode === 'semaforo_cred' || electoralMode === 'semaforo_mercado' || electoralMode === 'semaforo_mov') ? (
               <>
                 <span className={`text-xs font-semibold mr-1 ${isDark ? 'text-gray-400' : 'text-gray-500'}`}>
                   {electoralMode === 'semaforo_mercado' ? 'Mercado Solidario — cobertura por sección'
-                   : electoralMode === 'semaforo_mov' ? 'Desdoble Movilizadores — meta 10 por SM'
+                   : electoralMode === 'semaforo_mov' ? `Desdoble Movilizadores — meta ${MGS_META} por fracción`
                    : 'Credenciales — avance de comprobación'}
                 </span>
                 {[

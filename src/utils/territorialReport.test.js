@@ -21,7 +21,7 @@ const fixture = () => ({
 test('conserva todas las secciones y SM; coordenadas no cambian asignación, sin alias históricos', () => {
   const data = fixture();
   const rows = buildTerritorialReport(data);
-  expect(rows.find(r => r[1] === 7001)).toEqual([2, 7001, 2, 4, 1, 3, 10, 12, 1.2, 20, 25, 1]);
+  expect(rows.find(r => r[1] === 7001)).toEqual([2, 7001, 2, 4, 1, 3, 10, 12, 1.2, 40, 25, 0.625]);
   expect(rows.find(r => r[1] === 7002)[5]).toBe('');
   expect(rows.find(r => r[1] === 4191)).toEqual([2, 4191, 0, 1, 0, 1, 4, 2, 0.5, 0, 3, '']);
   expect(rows.find(r => r[1] === '')).toEqual([2, '', 0, 1, 0, 1, '', 5, '', 0, 0, '']);
@@ -48,7 +48,9 @@ test('serializa el reporte ajustado y su aclaración con filtros, anchos y porce
   const row = rows.findIndex(r => r[1] === 7001) + 1;
   expect(sheet[`G${row}`]).toMatchObject({ t: 'n', v: 12, z: '#,##0' });
   expect(sheet[`I${row}`]).toMatchObject({ t: 'n', v: 1, z: '0.0%' });
-  expect(sheet[`L${row}`]).toMatchObject({ t: 'n', v: 1, z: '0.0%' });
+  expect(sheet[`J${row}`]).toMatchObject({ t: 'n', v: 40, z: '#,##0' });
+  expect(sheet[`K${row}`]).toMatchObject({ t: 'n', v: 25, z: '#,##0' });
+  expect(sheet[`L${row}`]).toMatchObject({ t: 'n', v: 0.625, z: '0.0%' });
   const annex = read.Sheets['Ajustes credenciales'];
   const detail = XLSX.utils.sheet_to_json(annex, { header: 1, defval: '' });
   expect(detail[0]).toEqual(CREDENTIAL_ADJUSTMENT_COLUMNS);
@@ -57,6 +59,15 @@ test('serializa el reporte ajustado y su aclaración con filtros, anchos y porce
   expect(detail.find(r => r[1] === 'Sin sección').slice(5, 9)).toEqual([5, '', 3, 3]);
   expect(annex['!merges']).toBeUndefined();
   expect(annex['!autofilter'].ref).toBe(annex['!ref']);
+});
+
+test.each([[10, 0.5], [20, 1], [25, 1]])('exporta meta de 20 y avance de %i movilizadores sin cambiar las otras columnas', (count, progress) => {
+  const input = { sections: [{ seccion: 1, pologono: 1 }], fractions: { 1: 1 }, sms: [],
+    affiliation: { 1: { sp: 1, entregadas_sp: 8, comprobadas: 4 } }, mobilizers: { 1: count } };
+  const book = createTerritorialReportWorkbook(input);
+  const rows = XLSX.utils.sheet_to_json(book.Sheets['Reporte general'], { header: 1, defval: '' });
+  expect(rows[1].slice(0, 9)).toEqual([1, 1, 1, 0, 0, '', 8, 4, 0.5]);
+  expect(rows[1].slice(9)).toEqual([20, count, progress]);
 });
 
 const credentialRow = (sector, section, delivered, checked) => [sector, section, 0, 0, 0, '', delivered, checked, '', 0, 0, ''];

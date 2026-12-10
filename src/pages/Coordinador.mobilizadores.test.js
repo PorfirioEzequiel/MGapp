@@ -76,13 +76,15 @@ test.each([1024, 390])('Inicio y mapa muestran el mismo avance MGS del sector en
   window.innerWidth = width;
   open();
   const card = await screen.findByRole('region', { name: 'Avance de movilizadores' });
-  await waitFor(() => expect(within(card).getByText('10.0%')).toBeInTheDocument());
-  expect(within(card).getByText('30')).toBeInTheDocument();
+  await waitFor(() => expect(within(card).getByText('5.0%')).toBeInTheDocument());
+  expect(within(card).getByText('60')).toBeInTheDocument();
+  expect(within(card).getByText('57')).toBeInTheDocument();
+  expect(within(card).getByText('Meta: 20 movilizadores por fracción del catálogo · solo registros activos.')).toBeInTheDocument();
   expect(within(card).getByText('3')).toBeInTheDocument();
   const smCard = screen.getByRole('region', { name: 'Movilizadores de SM uno' });
   expect(within(smCard).getByText('MOVILIZADORES')).toBeInTheDocument();
-  expect(within(smCard).getByRole('progressbar')).toHaveAttribute('aria-valuetext', '1 de 10 movilizadores');
-  expect(within(smCard).getByRole('progressbar')).toHaveAttribute('aria-valuenow', '10');
+  expect(within(smCard).getByRole('progressbar')).toHaveAttribute('aria-valuetext', '1 de 20 movilizadores');
+  expect(within(smCard).getByRole('progressbar')).toHaveAttribute('aria-valuenow', '5');
   expect(within(smCard).queryByText('ANA LÓPEZ')).not.toBeInTheDocument();
   fireEvent.click(within(smCard).getByRole('button'));
   const dialog = screen.getByRole('dialog', { name: 'MOVILIZADORES' });
@@ -93,15 +95,18 @@ test.each([1024, 390])('Inicio y mapa muestran el mismo avance MGS del sector en
   expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   fireEvent.click(within(card).getByRole('button', { name: 'Ver avance en el mapa' }));
   const report = await screen.findByRole('region', { name: 'Reporte de movilizadores' });
-  expect(within(report).getByText('10.0%')).toBeInTheDocument();
+  expect(within(report).getByText('5.0%')).toBeInTheDocument();
   expect(screen.getByTestId('active-layer')).toHaveTextContent('semaforo_mov');
   expect(JSON.parse(screen.getByTestId('mobilizer-layer').textContent)).toEqual({
-    4251: { count: 2, meta: 20, pct: 10 }, 4252: { count: 1, meta: 10, pct: 10 },
+    4251: { count: 2, meta: 40, pct: 5 }, 4252: { count: 1, meta: 20, pct: 5 },
   });
   await act(async () => { fireEvent.click(within(report).getByRole('button', { name: /Sección 4252/ })); });
   expect(screen.getByTestId('selected-section')).toHaveTextContent('4252');
   expect(within(report).getByText('Sector 1 · Sección 4252')).toBeInTheDocument();
   expect(within(report).getByText('1')).toBeInTheDocument();
+  expect(within(report).getByText('20')).toBeInTheDocument();
+  expect(within(report).getByText('19')).toBeInTheDocument();
+  expect(within(report).getByText('5.0%')).toBeInTheDocument();
   fireEvent.click(within(report).getByRole('button', { name: 'Todo el sector' }));
   expect(screen.getByTestId('selected-section')).toBeEmptyDOMElement();
   fireEvent.click(screen.getByRole('button', { name: 'Vista territorial' }));
@@ -118,6 +123,6 @@ test('un error no aparece como cero y reintentar recupera la tarjeta y la capa',
   expect(within(card).queryByText('0.0%')).not.toBeInTheDocument();
   mockMobilizerError = false;
   fireEvent.click(within(card).getByRole('button', { name: 'Reintentar' }));
-  expect(await within(card).findByText('10.0%')).toBeInTheDocument();
+  expect(await within(card).findByText('5.0%')).toBeInTheDocument();
   expect(mockQueries.filter(query => query.filters.puesto === 'MOVILIZADOR').every(query => query.filters.status === 'ACTIVO')).toBe(true);
 });

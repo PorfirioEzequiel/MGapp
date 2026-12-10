@@ -1,0 +1,6390 @@
+{
+  "scope": "30 puntos originales, 33 referencias por circuito Centro, sin estancias programadas",
+  "points": [
+    {
+      "name": "San Juan Pueblo Nuevo",
+      "lat": 19.775357,
+      "lon": -99.018317,
+      "id": "1",
+      "reference": "Plaza / exterior del auditorio, Benito Juárez junto a Porfirio Díaz",
+      "quality": "Referencia cartográfica; acceso exacto por verificar",
+      "stop_min": 0,
+      "snap_m": 5.933365608053423,
+      "snapped": [
+        19.7753912,
+        -99.0183605
+      ]
+    },
+    {
+      "name": "San Lucas Xolox",
+      "lat": 19.775429,
+      "lon": -98.997579,
+      "id": "2",
+      "reference": "Plaza exterior junto a la iglesia; Hidalgo y Morelos",
+      "quality": "Referencia cartográfica; acceso exacto por verificar",
+      "stop_min": 0,
+      "snap_m": 31.734244008321845,
+      "snapped": [
+        19.7757122,
+        -98.9975415
+      ]
+    },
+    {
+      "name": "Reyes Acozac",
+      "lat": 19.775619,
+      "lon": -98.982874,
+      "id": "3",
+      "reference": "Plaza Benito Juárez, centro de Reyes Acozac",
+      "quality": "Referencia cartográfica; acceso exacto por verificar",
+      "stop_min": 0,
+      "snap_m": 7.880691896979603,
+      "snapped": [
+        19.7756277,
+        -98.9829487
+      ]
+    },
+    {
+      "name": "Santa María Ajoloapan",
+      "lat": 19.760842,
+      "lon": -98.960777,
+      "id": "4",
+      "reference": "Plaza de la iglesia / kiosco, avenida Reforma",
+      "quality": "Referencia cartográfica; acceso exacto por verificar",
+      "stop_min": 0,
+      "snap_m": 35.63498451557356,
+      "snapped": [
+        19.7605829,
+        -98.9605767
+      ]
+    },
+    {
+      "name": "Santo Domingo Ajoloapan",
+      "lat": 19.763,
+      "lon": -98.9551,
+      "id": "5",
+      "reference": "Plaza principal junto a la iglesia de Santo Domingo",
+      "quality": "Referencia cartográfica; acceso exacto por verificar",
+      "stop_min": 0,
+      "snap_m": 6.413924501327322,
+      "snapped": [
+        19.7630535,
+        -98.9550771
+      ]
+    },
+    {
+      "name": "San Jerónimo Xonacahuacan",
+      "lat": 19.744096,
+      "lon": -98.951904,
+      "id": "6",
+      "reference": "Plaza junto a la iglesia de San Jerónimo",
+      "quality": "Referencia cartográfica; acceso exacto por verificar",
+      "stop_min": 0,
+      "snap_m": 26.492068911641834,
+      "snapped": [
+        19.744271,
+        -98.9517323
+      ]
+    },
+    {
+      "name": "San Pedro Pozohuacán",
+      "lat": 19.75861,
+      "lon": -98.96416,
+      "id": "7",
+      "reference": "Plaza junto a iglesia / Casa de Cultura, 16 de Septiembre",
+      "quality": "Referencia cartográfica; acceso exacto por verificar",
+      "stop_min": 0,
+      "snap_m": 36.75700417966165,
+      "snapped": [
+        19.7582822,
+        -98.9641147
+      ]
+    },
+    {
+      "id": "8",
+      "name": "Haciendas del Bosque",
+      "lat": 19.72843,
+      "lon": -98.96409,
+      "reference": "Parque/arcotecho Moras × Fresnos",
+      "quality": "Coordenada del conjunto urbano, NO del arcotecho; pin de reunión pendiente",
+      "stop_min": 0,
+      "snap_m": 5.054744807195725,
+      "snapped": [
+        19.7284162,
+        -98.964044
+      ]
+    },
+    {
+      "name": "Rancho La Luz",
+      "lat": 19.733773,
+      "lon": -98.9695672,
+      "id": "9",
+      "reference": "Parque central de Rancho La Luz",
+      "quality": "Referencia cartográfica; acceso exacto por verificar",
+      "stop_min": 0,
+      "snap_m": 3.4823356567034343,
+      "snapped": [
+        19.7337567,
+        -98.9695956
+      ]
+    },
+    {
+      "id": "10a",
+      "name": "Centro: La Legua",
+      "lat": 19.7148798,
+      "lon": -98.9714567,
+      "reference": "La Legua × 5 de Febrero",
+      "quality": "Punto de reunión propuesto; coordenada aproximada",
+      "stop_min": 0,
+      "snap_m": 0.0,
+      "snapped": [
+        19.7148798,
+        -98.9714567
+      ]
+    },
+    {
+      "id": "10b",
+      "name": "Centro: La Principal",
+      "lat": 19.712267,
+      "lon": -98.971931,
+      "reference": "Avenida 5 de Mayo, referencia Coppel 28",
+      "quality": "Punto de reunión propuesto; coordenada aproximada",
+      "stop_min": 0,
+      "snap_m": 57.482054387331836,
+      "snapped": [
+        19.7121939,
+        -98.9713875
+      ]
+    },
+    {
+      "name": "Centro: kiosco",
+      "lat": 19.710936,
+      "lon": -98.967197,
+      "id": "10c",
+      "reference": "Kiosco y explanada de Tecámac Centro",
+      "quality": "Referencia cartográfica; acceso exacto por verificar",
+      "stop_min": 0,
+      "snap_m": 11.645775507645249,
+      "snapped": [
+        19.7108321,
+        -98.967183
+      ]
+    },
+    {
+      "id": "10d",
+      "name": "Centro: La Nopalera",
+      "lat": 19.7011963,
+      "lon": -98.9660111,
+      "reference": "Nicolás Bravo × Allende, canchas frente a OXXO",
+      "quality": "Cruce identificado; punto de reunión propuesto",
+      "stop_min": 0,
+      "snap_m": 0.0,
+      "snapped": [
+        19.7011963,
+        -98.9660111
+      ]
+    },
+    {
+      "name": "San Pablo Tecalco",
+      "lat": 19.672647,
+      "lon": -98.958987,
+      "id": "11",
+      "reference": "Plaza exterior de la iglesia de San Pablo Tecalco",
+      "quality": "Referencia cartográfica; acceso exacto por verificar",
+      "stop_min": 0,
+      "snap_m": 53.82483339779884,
+      "snapped": [
+        19.6725589,
+        -98.9594925
+      ]
+    },
+    {
+      "name": "San Mateo Tecalco",
+      "lat": 19.682638,
+      "lon": -98.970214,
+      "id": "12",
+      "reference": "Plaza exterior de la iglesia de San Mateo Tecalco",
+      "quality": "Referencia cartográfica; acceso exacto por verificar",
+      "stop_min": 0,
+      "snap_m": 21.788779525612906,
+      "snapped": [
+        19.6827864,
+        -98.9700781
+      ]
+    },
+    {
+      "id": "13",
+      "name": "Ejidos de Tecámac",
+      "lat": 19.68892,
+      "lon": -98.97003,
+      "reference": "Arcotecho Lázaro Cárdenas, junto a Prepa 73",
+      "quality": "Punto de reunión propuesto; coordenada aproximada",
+      "stop_min": 0,
+      "snap_m": 27.513477261833792,
+      "snapped": [
+        19.6888149,
+        -98.9697921
+      ]
+    },
+    {
+      "id": "14",
+      "name": "San Martín Azcatepec",
+      "lat": 19.685478,
+      "lon": -98.970644,
+      "reference": "Auditorio, calle Jorge Jiménez Cantú",
+      "quality": "Punto de reunión propuesto; coordenada aproximada",
+      "stop_min": 0,
+      "snap_m": 58.46094889910496,
+      "snapped": [
+        19.6850515,
+        -98.9703175
+      ]
+    },
+    {
+      "id": "15",
+      "name": "5 de Mayo",
+      "lat": 19.6912426,
+      "lon": -98.9808901,
+      "reference": "Parque frente a Cristo Rey; Vicente Guerrero × 5 de Mayo",
+      "quality": "Punto de reunión propuesto; coordenada aproximada",
+      "stop_min": 0,
+      "snap_m": 0.0,
+      "snapped": [
+        19.6912426,
+        -98.9808901
+      ]
+    },
+    {
+      "name": "Villa del Real: mercado 5a",
+      "lat": 19.674235,
+      "lon": -98.977001,
+      "id": "16",
+      "reference": "Exterior del mercado de Villa del Real, quinta sección",
+      "quality": "Referencia cartográfica; acceso exacto por verificar",
+      "stop_min": 0,
+      "snap_m": 37.290309604248456,
+      "snapped": [
+        19.6743877,
+        -98.9773181
+      ]
+    },
+    {
+      "name": "San Francisco Cuautliquixca",
+      "lat": 19.684355,
+      "lon": -98.98856,
+      "id": "17",
+      "reference": "Plaza exterior de la iglesia de San Francisco",
+      "quality": "Referencia cartográfica; acceso exacto por verificar",
+      "stop_min": 0,
+      "snap_m": 31.43784051421975,
+      "snapped": [
+        19.6841097,
+        -98.9887093
+      ]
+    },
+    {
+      "name": "Ozumbilla",
+      "lat": 19.665226,
+      "lon": -99.000031,
+      "id": "18",
+      "reference": "Exterior del auditorio de Ozumbilla",
+      "quality": "Referencia cartográfica; acceso exacto por verificar",
+      "stop_min": 0,
+      "snap_m": 22.859487814154818,
+      "snapped": [
+        19.6650468,
+        -99.000138
+      ]
+    },
+    {
+      "name": "San Pedro Atzompa",
+      "lat": 19.681383,
+      "lon": -99.009813,
+      "id": "19",
+      "reference": "Plaza de San Pedro Atzompa",
+      "quality": "Referencia cartográfica; acceso exacto por verificar",
+      "stop_min": 0,
+      "snap_m": 20.898602696286353,
+      "snapped": [
+        19.681198,
+        -99.0097778
+      ]
+    },
+    {
+      "id": "20",
+      "name": "Loma Bonita",
+      "lat": 19.672501,
+      "lon": -99.009054,
+      "reference": "Arcotecho / Delegación 19, Paseo de los Jardines 19",
+      "quality": "Aproximación a la calle, no puerta verificada",
+      "stop_min": 0,
+      "snap_m": 87.51088247405806,
+      "snapped": [
+        19.671722,
+        -99.0091729
+      ]
+    },
+    {
+      "name": "Ojo de Agua: plaza cívica",
+      "lat": 19.672532,
+      "lon": -99.032597,
+      "id": "21",
+      "reference": "Plaza cívica de Ojo de Agua, avenida Misiones",
+      "quality": "Referencia cartográfica; acceso exacto por verificar",
+      "stop_min": 0,
+      "snap_m": 36.608461670569305,
+      "snapped": [
+        19.6728085,
+        -99.0327868
+      ]
+    },
+    {
+      "id": "22",
+      "name": "Urbi",
+      "lat": 19.65938,
+      "lon": -99.03874,
+      "reference": "Parque Malawi; Valle San Pedro × Valle San Gabriel",
+      "quality": "Punto de reunión propuesto; coordenada aproximada",
+      "stop_min": 0,
+      "snap_m": 4.648892775917064,
+      "snapped": [
+        19.6593804,
+        -99.0386956
+      ]
+    },
+    {
+      "name": "Jardines: mercado",
+      "lat": 19.636878,
+      "lon": -99.034991,
+      "id": "23",
+      "reference": "Explanada del mercado Jardines",
+      "quality": "Referencia cartográfica; acceso exacto por verificar",
+      "stop_min": 0,
+      "snap_m": 21.509623355650504,
+      "snapped": [
+        19.6368389,
+        -99.0351922
+      ]
+    },
+    {
+      "id": "24",
+      "name": "Flores",
+      "lat": 19.63596,
+      "lon": -99.02336,
+      "reference": "Arcotecho Orquídeas; parque San Lucas Xolox",
+      "quality": "Punto de reunión propuesto; coordenada aproximada",
+      "stop_min": 0,
+      "snap_m": 17.949861872163257,
+      "snapped": [
+        19.6358659,
+        -99.0232207
+      ]
+    },
+    {
+      "id": "25",
+      "name": "Sexta",
+      "lat": 19.6310188,
+      "lon": -99.0209605,
+      "reference": "Arcotecho frente a Plaza Bella Mexiquense",
+      "quality": "Referencia confirmada por el usuario; coordenada aproximada del parque",
+      "sources": [
+        "https://tecamac.gob.mx/pdfs/carousel/6aff9a0546fa7.pdf",
+        "https://www.waze.com/es/live-map/directions/mx/mex./ojo-de-agua/arco-techo-plaza-bella-mexiquense?to=place.ChIJ8_GmUgLy0YURNbIICDTXNcI",
+        "https://atisbos.com.mx/2022/08/16/se-adelanta-tecamac-al-mes-de-lucha-contra-el-cancer-de-mama-realiza-mastografias-en-heroes-sexta-seccion/",
+        "https://www.openstreetmap.org/way/727926657"
+      ],
+      "stop_min": 0,
+      "snap_m": 22.03251068672052,
+      "snapped": [
+        19.6308466,
+        -99.0210646
+      ]
+    },
+    {
+      "id": "26",
+      "name": "Felipe Villanueva",
+      "lat": 19.6279,
+      "lon": -99.02164,
+      "reference": "Parque del sector 34; Felipe Villanueva × Plan de San Luis",
+      "quality": "Punto de reunión propuesto; coordenada aproximada",
+      "stop_min": 0,
+      "snap_m": 4.147745181638772,
+      "snapped": [
+        19.6278815,
+        -99.0216056
+      ]
+    },
+    {
+      "name": "Puente Plan de San Luis",
+      "lat": 19.629118,
+      "lon": -99.024103,
+      "id": "27",
+      "reference": "Acceso al puente de Plan de San Luis; reunión fuera del paso",
+      "quality": "Referencia cartográfica; acceso exacto por verificar",
+      "stop_min": 0,
+      "snap_m": 27.12758014814835,
+      "snapped": [
+        19.6290064,
+        -99.0238726
+      ]
+    },
+    {
+      "id": "28",
+      "name": "Bosques",
+      "lat": 19.6268819,
+      "lon": -99.0401236,
+      "reference": "Escuela del Deporte; Bosques de Cedros × Cipreses",
+      "quality": "Punto de reunión propuesto; coordenada aproximada",
+      "stop_min": 0,
+      "snap_m": 0.0,
+      "snapped": [
+        19.6268819,
+        -99.0401236
+      ]
+    },
+    {
+      "id": "29",
+      "name": "Portugal",
+      "lat": 19.629397,
+      "lon": -99.02767,
+      "reference": "Parque y arcotecho Bosques de Portugal",
+      "quality": "Referencia confirmada por el usuario; coordenada aproximada del parque",
+      "sources": [
+        "https://tecamac.gob.mx/docs/2025/Gacetas/GACETA%20No.%2025.pdf",
+        "https://tecamac.gob.mx/docs/2025/Homepage/UBICACIONES%20CASILLAS.pdf",
+        "https://www.openstreetmap.org/way/728234608"
+      ],
+      "stop_min": 0,
+      "snap_m": 4.8985776467631394,
+      "snapped": [
+        19.6293574,
+        -99.0276495
+      ]
+    },
+    {
+      "id": "30",
+      "name": "Parque Lineal",
+      "lat": 19.62156,
+      "lon": -99.03735,
+      "reference": "Acceso propuesto en avenida Ozumbilla a la altura de Cipreses",
+      "quality": "Propuesta de acceso al parque, no punto elegido por el usuario",
+      "stop_min": 0,
+      "snap_m": 19.531434170495444,
+      "snapped": [
+        19.6214063,
+        -99.0372597
+      ]
+    }
+  ],
+  "order": [
+    "1",
+    "2",
+    "3",
+    "7",
+    "4",
+    "5",
+    "6",
+    "9",
+    "8",
+    "10a",
+    "10b",
+    "10c",
+    "10d",
+    "13",
+    "14",
+    "11",
+    "12",
+    "15",
+    "17",
+    "16",
+    "18",
+    "20",
+    "19",
+    "21",
+    "22",
+    "23",
+    "24",
+    "25",
+    "26",
+    "27",
+    "29",
+    "28",
+    "30"
+  ],
+  "legs": [
+    {
+      "from_id": "1",
+      "to_id": "2",
+      "km": 3.039769911823845,
+      "walk_min": 52.110341345551625,
+      "walk_fast_min": 45.596548677357674,
+      "walk_slow_min": 60.7953982364769,
+      "arrival_elapsed_min": 52.110341345551625,
+      "stop_min": 0,
+      "coords": [
+        [
+          19.7753912,
+          -99.0183605
+        ],
+        [
+          19.7759467,
+          -99.018161
+        ],
+        [
+          19.7763191,
+          -99.0180359
+        ],
+        [
+          19.7766838,
+          -99.0178992
+        ],
+        [
+          19.7770001,
+          -99.0177981
+        ],
+        [
+          19.7770767,
+          -99.0177608
+        ],
+        [
+          19.7774995,
+          -99.0190191
+        ],
+        [
+          19.777567,
+          -99.0189978
+        ],
+        [
+          19.7779696,
+          -99.0188707
+        ],
+        [
+          19.77827,
+          -99.0187618
+        ],
+        [
+          19.778925,
+          -99.0185362
+        ],
+        [
+          19.7812546,
+          -99.0177506
+        ],
+        [
+          19.7813187,
+          -99.0176791
+        ],
+        [
+          19.7813152,
+          -99.0175784
+        ],
+        [
+          19.7810536,
+          -99.0165769
+        ],
+        [
+          19.780881,
+          -99.0159027
+        ],
+        [
+          19.7805082,
+          -99.0145272
+        ],
+        [
+          19.780254,
+          -99.01366
+        ],
+        [
+          19.7800108,
+          -99.0127879
+        ],
+        [
+          19.7799216,
+          -99.0124637
+        ],
+        [
+          19.7791858,
+          -99.0097419
+        ],
+        [
+          19.7784553,
+          -99.0068686
+        ],
+        [
+          19.7781383,
+          -99.0056869
+        ],
+        [
+          19.7778442,
+          -99.0047268
+        ],
+        [
+          19.7777888,
+          -99.0045496
+        ],
+        [
+          19.7775326,
+          -99.0037306
+        ],
+        [
+          19.7774452,
+          -99.0035162
+        ],
+        [
+          19.7773798,
+          -99.003482
+        ],
+        [
+          19.7771396,
+          -99.0027664
+        ],
+        [
+          19.7768391,
+          -99.0022727
+        ],
+        [
+          19.7765395,
+          -99.0015668
+        ],
+        [
+          19.7764617,
+          -99.0013835
+        ],
+        [
+          19.7761485,
+          -99.0003536
+        ],
+        [
+          19.7759953,
+          -98.99982
+        ],
+        [
+          19.7759018,
+          -98.9994946
+        ],
+        [
+          19.7756774,
+          -98.9987077
+        ],
+        [
+          19.7756382,
+          -98.9984763
+        ],
+        [
+          19.7757761,
+          -98.9981686
+        ],
+        [
+          19.7757122,
+          -98.9975415
+        ]
+      ],
+      "streets": [
+        "Calle Porfirio Díaz",
+        "Sin nombre en OSM",
+        "Calle Reyes Zumpango",
+        "Sin nombre en OSM",
+        "Avenida San Juan",
+        "Avenida Hidalgo"
+      ],
+      "classes_km": {
+        "residential": 2.862221175996434,
+        "secondary": 0.13988112621103702
+      }
+    },
+    {
+      "from_id": "2",
+      "to_id": "3",
+      "km": 1.676820158075281,
+      "walk_min": 28.745488424147673,
+      "walk_fast_min": 25.152302371129217,
+      "walk_slow_min": 33.536403161505625,
+      "arrival_elapsed_min": 80.8558297696993,
+      "stop_min": 0,
+      "coords": [
+        [
+          19.7757122,
+          -98.9975415
+        ],
+        [
+          19.7757863,
+          -98.9972058
+        ],
+        [
+          19.7757668,
+          -98.9968893
+        ],
+        [
+          19.7756612,
+          -98.995818
+        ],
+        [
+          19.7756192,
+          -98.9954781
+        ],
+        [
+          19.775553,
+          -98.9949424
+        ],
+        [
+          19.7754005,
+          -98.9938271
+        ],
+        [
+          19.7752314,
+          -98.9925554
+        ],
+        [
+          19.7751586,
+          -98.9921798
+        ],
+        [
+          19.7750293,
+          -98.9914429
+        ],
+        [
+          19.7749249,
+          -98.9907903
+        ],
+        [
+          19.7748416,
+          -98.990216
+        ],
+        [
+          19.7747405,
+          -98.9895433
+        ],
+        [
+          19.7747505,
+          -98.9894585
+        ],
+        [
+          19.7747499,
+          -98.9893904
+        ],
+        [
+          19.7747228,
+          -98.9893241
+        ],
+        [
+          19.7746924,
+          -98.98917
+        ],
+        [
+          19.7746812,
+          -98.9889586
+        ],
+        [
+          19.7746172,
+          -98.988569
+        ],
+        [
+          19.7745383,
+          -98.9880893
+        ],
+        [
+          19.7743827,
+          -98.9872103
+        ],
+        [
+          19.7743296,
+          -98.9868882
+        ],
+        [
+          19.7743126,
+          -98.9868233
+        ],
+        [
+          19.7741952,
+          -98.9861835
+        ],
+        [
+          19.7739023,
+          -98.984955
+        ],
+        [
+          19.773972,
+          -98.9847955
+        ],
+        [
+          19.7741913,
+          -98.9842857
+        ],
+        [
+          19.7745353,
+          -98.9838895
+        ],
+        [
+          19.7746752,
+          -98.9837373
+        ],
+        [
+          19.7747416,
+          -98.983591
+        ],
+        [
+          19.7747451,
+          -98.9834643
+        ],
+        [
+          19.7755494,
+          -98.9830499
+        ],
+        [
+          19.7755891,
+          -98.9830215
+        ],
+        [
+          19.7756277,
+          -98.9829487
+        ]
+      ],
+      "streets": [
+        "Avenida Hidalgo",
+        "Cerrada Bravo",
+        "Avenida San Juan",
+        "Avenida Santa Cruz",
+        "Avenida 5 de Mayo",
+        "Calle San Ángel",
+        "Calle Felipe Villanueva"
+      ],
+      "classes_km": {
+        "residential": 1.6372052221699795
+      }
+    },
+    {
+      "from_id": "3",
+      "to_id": "7",
+      "km": 3.4042761487808346,
+      "walk_min": 58.35901969338573,
+      "walk_fast_min": 51.064142231712516,
+      "walk_slow_min": 68.08552297561668,
+      "arrival_elapsed_min": 139.21484946308505,
+      "stop_min": 0,
+      "coords": [
+        [
+          19.7756277,
+          -98.9829487
+        ],
+        [
+          19.7755891,
+          -98.9830215
+        ],
+        [
+          19.7755494,
+          -98.9830499
+        ],
+        [
+          19.7753834,
+          -98.9827212
+        ],
+        [
+          19.7751964,
+          -98.9824474
+        ],
+        [
+          19.7751781,
+          -98.9824281
+        ],
+        [
+          19.7751503,
+          -98.9824268
+        ],
+        [
+          19.7749277,
+          -98.9824783
+        ],
+        [
+          19.7746574,
+          -98.9825405
+        ],
+        [
+          19.7736953,
+          -98.9827207
+        ],
+        [
+          19.7736271,
+          -98.9824857
+        ],
+        [
+          19.7735187,
+          -98.9822808
+        ],
+        [
+          19.7734492,
+          -98.9822848
+        ],
+        [
+          19.7732565,
+          -98.9819428
+        ],
+        [
+          19.7732375,
+          -98.9819163
+        ],
+        [
+          19.7731589,
+          -98.9818753
+        ],
+        [
+          19.7729926,
+          -98.9821046
+        ],
+        [
+          19.7723361,
+          -98.9822597
+        ],
+        [
+          19.7722415,
+          -98.9820515
+        ],
+        [
+          19.7721506,
+          -98.9819375
+        ],
+        [
+          19.7720277,
+          -98.9818385
+        ],
+        [
+          19.7706617,
+          -98.9822795
+        ],
+        [
+          19.7702718,
+          -98.9824574
+        ],
+        [
+          19.7698559,
+          -98.982647
+        ],
+        [
+          19.7693305,
+          -98.9828867
+        ],
+        [
+          19.7687994,
+          -98.9816837
+        ],
+        [
+          19.7681803,
+          -98.9802758
+        ],
+        [
+          19.7678281,
+          -98.9794779
+        ],
+        [
+          19.7669836,
+          -98.9775814
+        ],
+        [
+          19.7667829,
+          -98.9771102
+        ],
+        [
+          19.7662858,
+          -98.9759921
+        ],
+        [
+          19.7657011,
+          -98.974499
+        ],
+        [
+          19.7653702,
+          -98.9737208
+        ],
+        [
+          19.7652786,
+          -98.9734876
+        ],
+        [
+          19.7652603,
+          -98.9734208
+        ],
+        [
+          19.7651985,
+          -98.9734221
+        ],
+        [
+          19.7650969,
+          -98.9734268
+        ],
+        [
+          19.7644255,
+          -98.9716499
+        ],
+        [
+          19.7634158,
+          -98.9691366
+        ],
+        [
+          19.7630738,
+          -98.9683279
+        ],
+        [
+          19.7629387,
+          -98.9681429
+        ],
+        [
+          19.7627292,
+          -98.967935
+        ],
+        [
+          19.7624106,
+          -98.9675702
+        ],
+        [
+          19.7623725,
+          -98.9675213
+        ],
+        [
+          19.7616704,
+          -98.9666195
+        ],
+        [
+          19.7607936,
+          -98.965863
+        ],
+        [
+          19.7606663,
+          -98.9655034
+        ],
+        [
+          19.760494,
+          -98.9648868
+        ],
+        [
+          19.7603931,
+          -98.9646208
+        ],
+        [
+          19.7597923,
+          -98.9647205
+        ],
+        [
+          19.7595233,
+          -98.9648177
+        ],
+        [
+          19.7586362,
+          -98.9651359
+        ],
+        [
+          19.7582822,
+          -98.9641147
+        ]
+      ],
+      "streets": [
+        "Calle Felipe Villanueva",
+        "Calle San Ángel",
+        "Calle San Lucas",
+        "Calle Hidalgo",
+        "Calle Sánchez Colín",
+        "Calle Industria",
+        "Calle Sánchez Colín",
+        "Libramiento a Zumpango",
+        "Carretera México - Pachuca (Libre)",
+        "Calle Libramiento A Zumpango",
+        "Sin nombre en OSM",
+        "Calle Velázquez",
+        "Calle 5 de Mayo",
+        "Sin nombre en OSM",
+        "Calle San Pedro",
+        "Calle 16 de Septiembre"
+      ],
+      "classes_km": {
+        "residential": 2.1074499231115746,
+        "secondary": 0.14423902060168042,
+        "tertiary": 1.0897681860736181,
+        "primary": 0.01818132291732165
+      }
+    },
+    {
+      "from_id": "7",
+      "to_id": "4",
+      "km": 0.7143257878402307,
+      "walk_min": 12.245584934403956,
+      "walk_fast_min": 10.71488681760346,
+      "walk_slow_min": 14.286515756804615,
+      "arrival_elapsed_min": 151.460434397489,
+      "stop_min": 0,
+      "coords": [
+        [
+          19.7582822,
+          -98.9641147
+        ],
+        [
+          19.7581937,
+          -98.9638595
+        ],
+        [
+          19.7581239,
+          -98.9637127
+        ],
+        [
+          19.7579107,
+          -98.9632673
+        ],
+        [
+          19.7578878,
+          -98.9632171
+        ],
+        [
+          19.7578671,
+          -98.9631718
+        ],
+        [
+          19.757783,
+          -98.9629878
+        ],
+        [
+          19.75907,
+          -98.9624205
+        ],
+        [
+          19.759315,
+          -98.9623125
+        ],
+        [
+          19.7596207,
+          -98.9621777
+        ],
+        [
+          19.7602581,
+          -98.9618762
+        ],
+        [
+          19.7610635,
+          -98.9614952
+        ],
+        [
+          19.7609929,
+          -98.9613169
+        ],
+        [
+          19.7608436,
+          -98.9612504
+        ],
+        [
+          19.7608183,
+          -98.961195
+        ],
+        [
+          19.7605829,
+          -98.9605767
+        ]
+      ],
+      "streets": [
+        "Calle 16 de Septiembre",
+        "Sin nombre en OSM",
+        "Calle Chapultepec",
+        "Calle Centenario",
+        "Cerrada De Ciprés"
+      ],
+      "classes_km": {
+        "secondary": 0.1305325359172925,
+        "residential": 0.511401263227703
+      }
+    },
+    {
+      "from_id": "4",
+      "to_id": "5",
+      "km": 0.8055666646855485,
+      "walk_min": 13.80971425175226,
+      "walk_fast_min": 12.083499970283228,
+      "walk_slow_min": 16.11133329371097,
+      "arrival_elapsed_min": 165.27014864924126,
+      "stop_min": 0,
+      "coords": [
+        [
+          19.7605829,
+          -98.9605767
+        ],
+        [
+          19.7605492,
+          -98.9604579
+        ],
+        [
+          19.760943,
+          -98.9602848
+        ],
+        [
+          19.7607693,
+          -98.9597909
+        ],
+        [
+          19.7614986,
+          -98.9593828
+        ],
+        [
+          19.7616794,
+          -98.9592888
+        ],
+        [
+          19.762613,
+          -98.9587892
+        ],
+        [
+          19.7627713,
+          -98.9587033
+        ],
+        [
+          19.762747,
+          -98.9579707
+        ],
+        [
+          19.762713,
+          -98.9565486
+        ],
+        [
+          19.7627066,
+          -98.9562815
+        ],
+        [
+          19.7626992,
+          -98.9554583
+        ],
+        [
+          19.762838,
+          -98.9553668
+        ],
+        [
+          19.7630067,
+          -98.9552123
+        ],
+        [
+          19.7630535,
+          -98.9550771
+        ]
+      ],
+      "streets": [
+        "Cerrada De Ciprés",
+        "Calle San Miguel",
+        "Calle De La Cruz",
+        "Avenida Santo Domingo",
+        "Calle Plaza Juárez"
+      ],
+      "classes_km": {
+        "residential": 0.45544226449241154,
+        "unclassified": 0.2651400987100635,
+        "service": 0.04293539246617267
+      }
+    },
+    {
+      "from_id": "5",
+      "to_id": "6",
+      "km": 2.3323039393293095,
+      "walk_min": 39.98235324564531,
+      "walk_fast_min": 34.984559089939644,
+      "walk_slow_min": 46.64607878658619,
+      "arrival_elapsed_min": 205.25250189488656,
+      "stop_min": 0,
+      "coords": [
+        [
+          19.7630535,
+          -98.9550771
+        ],
+        [
+          19.7630596,
+          -98.9549845
+        ],
+        [
+          19.7627861,
+          -98.9542082
+        ],
+        [
+          19.7627604,
+          -98.9541377
+        ],
+        [
+          19.7626261,
+          -98.9541483
+        ],
+        [
+          19.7625343,
+          -98.9541874
+        ],
+        [
+          19.7624106,
+          -98.9542774
+        ],
+        [
+          19.7623614,
+          -98.9542382
+        ],
+        [
+          19.7621238,
+          -98.9540932
+        ],
+        [
+          19.7616473,
+          -98.9538632
+        ],
+        [
+          19.7601021,
+          -98.9538649
+        ],
+        [
+          19.7597975,
+          -98.9538252
+        ],
+        [
+          19.7583584,
+          -98.9538257
+        ],
+        [
+          19.7574425,
+          -98.9537521
+        ],
+        [
+          19.7569065,
+          -98.9537171
+        ],
+        [
+          19.7565679,
+          -98.9536822
+        ],
+        [
+          19.7563862,
+          -98.9537111
+        ],
+        [
+          19.7556477,
+          -98.953748
+        ],
+        [
+          19.7554465,
+          -98.9537507
+        ],
+        [
+          19.7547138,
+          -98.9537708
+        ],
+        [
+          19.7543914,
+          -98.9537923
+        ],
+        [
+          19.7540172,
+          -98.9538506
+        ],
+        [
+          19.7537894,
+          -98.9538963
+        ],
+        [
+          19.7525319,
+          -98.9543328
+        ],
+        [
+          19.7525097,
+          -98.9542779
+        ],
+        [
+          19.7516503,
+          -98.9543688
+        ],
+        [
+          19.7508737,
+          -98.9544448
+        ],
+        [
+          19.7506836,
+          -98.9544349
+        ],
+        [
+          19.7494033,
+          -98.9539029
+        ],
+        [
+          19.7492001,
+          -98.9538364
+        ],
+        [
+          19.7475615,
+          -98.9533471
+        ],
+        [
+          19.7467669,
+          -98.9531831
+        ],
+        [
+          19.7466522,
+          -98.9531857
+        ],
+        [
+          19.7465423,
+          -98.9530639
+        ],
+        [
+          19.7463419,
+          -98.9527596
+        ],
+        [
+          19.7452301,
+          -98.952428
+        ],
+        [
+          19.7451332,
+          -98.9524292
+        ],
+        [
+          19.744897,
+          -98.9520223
+        ],
+        [
+          19.7445151,
+          -98.95225
+        ],
+        [
+          19.744271,
+          -98.9517323
+        ]
+      ],
+      "streets": [
+        "Calle Plaza Juárez",
+        "Calle Peñón",
+        "Calle Lago Chapala",
+        "Calle Lago De Chapala",
+        "Prolongación Juárez",
+        "Avenida San Juan",
+        "Avenida Juárez",
+        "Sin nombre en OSM",
+        "Calle San Pedro",
+        "Calle Pozo Grande",
+        "Calle Nuevo México",
+        "Calle Empedradillo"
+      ],
+      "classes_km": {
+        "unclassified": 0.10441601102212049,
+        "residential": 2.1400265425979454,
+        "secondary": 0.006255676167756813,
+        "tertiary": 0.04869971612851571
+      }
+    },
+    {
+      "from_id": "6",
+      "to_id": "9",
+      "km": 3.695357049640419,
+      "walk_min": 63.348977993835746,
+      "walk_fast_min": 55.43035574460628,
+      "walk_slow_min": 73.90714099280838,
+      "arrival_elapsed_min": 268.60147988872234,
+      "stop_min": 0,
+      "coords": [
+        [
+          19.744271,
+          -98.9517323
+        ],
+        [
+          19.7445151,
+          -98.95225
+        ],
+        [
+          19.744311,
+          -98.9523851
+        ],
+        [
+          19.7441937,
+          -98.9525322
+        ],
+        [
+          19.7441313,
+          -98.9526369
+        ],
+        [
+          19.7438007,
+          -98.952965
+        ],
+        [
+          19.7432742,
+          -98.9534832
+        ],
+        [
+          19.7427148,
+          -98.9540542
+        ],
+        [
+          19.7426188,
+          -98.9540489
+        ],
+        [
+          19.7420698,
+          -98.9541
+        ],
+        [
+          19.7419364,
+          -98.954131
+        ],
+        [
+          19.7416911,
+          -98.9542112
+        ],
+        [
+          19.7415203,
+          -98.9543317
+        ],
+        [
+          19.741385,
+          -98.9544877
+        ],
+        [
+          19.7413029,
+          -98.9546039
+        ],
+        [
+          19.741244,
+          -98.954761
+        ],
+        [
+          19.7411809,
+          -98.9548663
+        ],
+        [
+          19.7411144,
+          -98.9549385
+        ],
+        [
+          19.7410547,
+          -98.9549612
+        ],
+        [
+          19.7402961,
+          -98.9552763
+        ],
+        [
+          19.7380356,
+          -98.9562922
+        ],
+        [
+          19.7379781,
+          -98.956318
+        ],
+        [
+          19.7363827,
+          -98.957035
+        ],
+        [
+          19.7347496,
+          -98.9577366
+        ],
+        [
+          19.7331206,
+          -98.9584124
+        ],
+        [
+          19.732316,
+          -98.9587017
+        ],
+        [
+          19.731211,
+          -98.9592493
+        ],
+        [
+          19.731526,
+          -98.9598602
+        ],
+        [
+          19.7317104,
+          -98.9601854
+        ],
+        [
+          19.7319165,
+          -98.960757
+        ],
+        [
+          19.7319165,
+          -98.9608145
+        ],
+        [
+          19.7318925,
+          -98.9608549
+        ],
+        [
+          19.7313374,
+          -98.9611317
+        ],
+        [
+          19.7313113,
+          -98.9611807
+        ],
+        [
+          19.7313173,
+          -98.9612296
+        ],
+        [
+          19.7314736,
+          -98.9616277
+        ],
+        [
+          19.7314897,
+          -98.9617086
+        ],
+        [
+          19.731462,
+          -98.9617511
+        ],
+        [
+          19.7315734,
+          -98.9618457
+        ],
+        [
+          19.7316561,
+          -98.961991
+        ],
+        [
+          19.7322271,
+          -98.9635378
+        ],
+        [
+          19.7322561,
+          -98.9636025
+        ],
+        [
+          19.7341224,
+          -98.9684287
+        ],
+        [
+          19.735309,
+          -98.9714972
+        ],
+        [
+          19.7354039,
+          -98.9717196
+        ],
+        [
+          19.7352475,
+          -98.9716978
+        ],
+        [
+          19.7336479,
+          -98.9714744
+        ],
+        [
+          19.7336518,
+          -98.9713503
+        ],
+        [
+          19.7336569,
+          -98.9712289
+        ],
+        [
+          19.7336699,
+          -98.9711374
+        ],
+        [
+          19.7336448,
+          -98.9710171
+        ],
+        [
+          19.7335747,
+          -98.9707457
+        ],
+        [
+          19.7334482,
+          -98.9703471
+        ],
+        [
+          19.7331946,
+          -98.969922
+        ],
+        [
+          19.7335683,
+          -98.9699519
+        ],
+        [
+          19.7335761,
+          -98.9698473
+        ],
+        [
+          19.7337142,
+          -98.9696629
+        ],
+        [
+          19.7337072,
+          -98.9696506
+        ],
+        [
+          19.7337045,
+          -98.9696365
+        ],
+        [
+          19.7337065,
+          -98.9696223
+        ],
+        [
+          19.7337122,
+          -98.9696106
+        ],
+        [
+          19.733721,
+          -98.9696013
+        ],
+        [
+          19.7337321,
+          -98.9695954
+        ],
+        [
+          19.7337444,
+          -98.9695934
+        ],
+        [
+          19.7337567,
+          -98.9695956
+        ]
+      ],
+      "streets": [
+        "Calle Empedradillo",
+        "Calle Nuevo México",
+        "Sin nombre en OSM",
+        "Carretera México - Pachuca (Libre)",
+        "Boulevard Maya",
+        "Urlilde",
+        "Sin nombre en OSM"
+      ],
+      "classes_km": {
+        "residential": 1.1731810018749604,
+        "tertiary": 0.4935619550652454,
+        "unclassified": 1.754620948351054,
+        "primary": 0.19693888635419649,
+        "footway": 0.04707985342661828
+      }
+    },
+    {
+      "from_id": "9",
+      "to_id": "8",
+      "km": 1.9019331243521016,
+      "walk_min": 32.604567846036026,
+      "walk_fast_min": 28.528996865281524,
+      "walk_slow_min": 38.03866248704203,
+      "arrival_elapsed_min": 301.2060477347584,
+      "stop_min": 0,
+      "coords": [
+        [
+          19.7337567,
+          -98.9695956
+        ],
+        [
+          19.7337444,
+          -98.9695934
+        ],
+        [
+          19.7337321,
+          -98.9695954
+        ],
+        [
+          19.733721,
+          -98.9696013
+        ],
+        [
+          19.7337122,
+          -98.9696106
+        ],
+        [
+          19.7337065,
+          -98.9696223
+        ],
+        [
+          19.7337045,
+          -98.9696365
+        ],
+        [
+          19.7337072,
+          -98.9696506
+        ],
+        [
+          19.7337142,
+          -98.9696629
+        ],
+        [
+          19.7335761,
+          -98.9698473
+        ],
+        [
+          19.7335683,
+          -98.9699519
+        ],
+        [
+          19.7331946,
+          -98.969922
+        ],
+        [
+          19.7334482,
+          -98.9703471
+        ],
+        [
+          19.7335747,
+          -98.9707457
+        ],
+        [
+          19.7336448,
+          -98.9710171
+        ],
+        [
+          19.7336699,
+          -98.9711374
+        ],
+        [
+          19.7336569,
+          -98.9712289
+        ],
+        [
+          19.7336518,
+          -98.9713503
+        ],
+        [
+          19.7336479,
+          -98.9714744
+        ],
+        [
+          19.7352475,
+          -98.9716978
+        ],
+        [
+          19.7354039,
+          -98.9717196
+        ],
+        [
+          19.735309,
+          -98.9714972
+        ],
+        [
+          19.7341224,
+          -98.9684287
+        ],
+        [
+          19.7322561,
+          -98.9636025
+        ],
+        [
+          19.7321427,
+          -98.9636354
+        ],
+        [
+          19.7320468,
+          -98.9636529
+        ],
+        [
+          19.7320009,
+          -98.9636391
+        ],
+        [
+          19.731913,
+          -98.9636277
+        ],
+        [
+          19.7315965,
+          -98.9635814
+        ],
+        [
+          19.7312989,
+          -98.9635504
+        ],
+        [
+          19.7306849,
+          -98.9634898
+        ],
+        [
+          19.7302631,
+          -98.9634477
+        ],
+        [
+          19.7301789,
+          -98.9634378
+        ],
+        [
+          19.7294425,
+          -98.9633637
+        ],
+        [
+          19.728447,
+          -98.963249
+        ],
+        [
+          19.7284174,
+          -98.9633324
+        ],
+        [
+          19.7283529,
+          -98.9633895
+        ],
+        [
+          19.7284162,
+          -98.964044
+        ]
+      ],
+      "streets": [
+        "Sin nombre en OSM",
+        "Urlilde",
+        "Boulevard Maya",
+        "Carretera México - Pachuca (Libre)",
+        "Sin nombre en OSM"
+      ],
+      "classes_km": {
+        "footway": 0.04707985342661828,
+        "residential": 0.7302441976303123,
+        "primary": 0.19693888635419649,
+        "unclassified": 0.9191331064770751
+      }
+    },
+    {
+      "from_id": "8",
+      "to_id": "10a",
+      "km": 1.9445482683261612,
+      "walk_min": 33.33511317130562,
+      "walk_fast_min": 29.168224024892417,
+      "walk_slow_min": 38.890965366523226,
+      "arrival_elapsed_min": 334.541160906064,
+      "stop_min": 0,
+      "coords": [
+        [
+          19.7284162,
+          -98.964044
+        ],
+        [
+          19.7284083,
+          -98.96449
+        ],
+        [
+          19.7283453,
+          -98.96492
+        ],
+        [
+          19.7283374,
+          -98.9649456
+        ],
+        [
+          19.7282635,
+          -98.964932
+        ],
+        [
+          19.7270447,
+          -98.9646353
+        ],
+        [
+          19.7263219,
+          -98.964431
+        ],
+        [
+          19.7263246,
+          -98.9643724
+        ],
+        [
+          19.7263097,
+          -98.964316
+        ],
+        [
+          19.7262787,
+          -98.9642676
+        ],
+        [
+          19.7262348,
+          -98.9642321
+        ],
+        [
+          19.7261895,
+          -98.9642147
+        ],
+        [
+          19.7261414,
+          -98.9642114
+        ],
+        [
+          19.7260943,
+          -98.9642224
+        ],
+        [
+          19.7260521,
+          -98.964247
+        ],
+        [
+          19.7260179,
+          -98.964283
+        ],
+        [
+          19.7256923,
+          -98.963984
+        ],
+        [
+          19.7255535,
+          -98.9641312
+        ],
+        [
+          19.7255247,
+          -98.964146
+        ],
+        [
+          19.725505,
+          -98.9641463
+        ],
+        [
+          19.7254855,
+          -98.9641303
+        ],
+        [
+          19.7254654,
+          -98.9641021
+        ],
+        [
+          19.7254224,
+          -98.9641229
+        ],
+        [
+          19.7253445,
+          -98.9641484
+        ],
+        [
+          19.7251734,
+          -98.9642154
+        ],
+        [
+          19.7250815,
+          -98.9642411
+        ],
+        [
+          19.7250838,
+          -98.9642594
+        ],
+        [
+          19.7250743,
+          -98.9642741
+        ],
+        [
+          19.7250357,
+          -98.9642959
+        ],
+        [
+          19.7248777,
+          -98.9643857
+        ],
+        [
+          19.7247723,
+          -98.9644478
+        ],
+        [
+          19.7245566,
+          -98.9645892
+        ],
+        [
+          19.7237079,
+          -98.9651396
+        ],
+        [
+          19.7236979,
+          -98.9651806
+        ],
+        [
+          19.7236719,
+          -98.9652127
+        ],
+        [
+          19.7236301,
+          -98.9652302
+        ],
+        [
+          19.7235856,
+          -98.9652236
+        ],
+        [
+          19.7230554,
+          -98.9655031
+        ],
+        [
+          19.7230082,
+          -98.9655289
+        ],
+        [
+          19.7229086,
+          -98.9655438
+        ],
+        [
+          19.7227561,
+          -98.9656522
+        ],
+        [
+          19.7223369,
+          -98.965874
+        ],
+        [
+          19.7218515,
+          -98.9661468
+        ],
+        [
+          19.7214143,
+          -98.9664416
+        ],
+        [
+          19.7210287,
+          -98.9667038
+        ],
+        [
+          19.7200402,
+          -98.9673727
+        ],
+        [
+          19.7196564,
+          -98.96763
+        ],
+        [
+          19.7194352,
+          -98.9677957
+        ],
+        [
+          19.7190088,
+          -98.9680892
+        ],
+        [
+          19.718494,
+          -98.9684498
+        ],
+        [
+          19.7181741,
+          -98.9686739
+        ],
+        [
+          19.7178745,
+          -98.968926
+        ],
+        [
+          19.7181784,
+          -98.9695187
+        ],
+        [
+          19.7178388,
+          -98.9697111
+        ],
+        [
+          19.7171871,
+          -98.9701084
+        ],
+        [
+          19.7164005,
+          -98.9705775
+        ],
+        [
+          19.7157377,
+          -98.9709604
+        ],
+        [
+          19.7148798,
+          -98.9714567
+        ]
+      ],
+      "streets": [
+        "Sin nombre en OSM",
+        "Calle Soledad",
+        "Sin nombre en OSM",
+        "Calle Soledad",
+        "Calle Insurgentes",
+        "Calle 5 de Febrero"
+      ],
+      "classes_km": {
+        "residential": 1.8943306833441136,
+        "path": 0.04516284017485238
+      }
+    },
+    {
+      "from_id": "10a",
+      "to_id": "10b",
+      "km": 0.4972716619687338,
+      "walk_min": 8.52465706232115,
+      "walk_fast_min": 7.459074929531007,
+      "walk_slow_min": 9.945433239374676,
+      "arrival_elapsed_min": 343.06581796838515,
+      "stop_min": 0,
+      "coords": [
+        [
+          19.7148798,
+          -98.9714567
+        ],
+        [
+          19.7141018,
+          -98.9719098
+        ],
+        [
+          19.713787,
+          -98.9720916
+        ],
+        [
+          19.7126762,
+          -98.972733
+        ],
+        [
+          19.7122597,
+          -98.9713476
+        ],
+        [
+          19.7121939,
+          -98.9713875
+        ]
+      ],
+      "streets": [
+        "Calle 5 de Febrero",
+        "Calle 5 de Mayo",
+        "Sin nombre en OSM"
+      ],
+      "classes_km": {
+        "residential": 0.43136435707489074,
+        "service": 0.008425250506511156
+      }
+    },
+    {
+      "from_id": "10b",
+      "to_id": "10c",
+      "km": 0.6163791432575386,
+      "walk_min": 10.566499598700661,
+      "walk_fast_min": 9.245687148863079,
+      "walk_slow_min": 12.327582865150772,
+      "arrival_elapsed_min": 353.6323175670858,
+      "stop_min": 0,
+      "coords": [
+        [
+          19.7121939,
+          -98.9713875
+        ],
+        [
+          19.7122597,
+          -98.9713476
+        ],
+        [
+          19.7121985,
+          -98.971144
+        ],
+        [
+          19.7118141,
+          -98.9698343
+        ],
+        [
+          19.7115113,
+          -98.968793
+        ],
+        [
+          19.7111015,
+          -98.968934
+        ],
+        [
+          19.7105159,
+          -98.967572
+        ],
+        [
+          19.7107951,
+          -98.9672558
+        ],
+        [
+          19.7108321,
+          -98.967183
+        ]
+      ],
+      "streets": [
+        "Sin nombre en OSM",
+        "Calle 5 de Mayo",
+        "Calle Pozo Grande",
+        "Miguel Hidalgo",
+        "Calle Miguel Hidalgo"
+      ],
+      "classes_km": {
+        "service": 0.008425250506511156,
+        "residential": 0.5388260628560506
+      }
+    },
+    {
+      "from_id": "10c",
+      "to_id": "10d",
+      "km": 1.1641868741665067,
+      "walk_min": 19.95748927142583,
+      "walk_fast_min": 17.4628031124976,
+      "walk_slow_min": 23.283737483330135,
+      "arrival_elapsed_min": 373.58980683851166,
+      "stop_min": 0,
+      "coords": [
+        [
+          19.7108321,
+          -98.967183
+        ],
+        [
+          19.7108539,
+          -98.9670656
+        ],
+        [
+          19.7103622,
+          -98.9669276
+        ],
+        [
+          19.7101451,
+          -98.9668341
+        ],
+        [
+          19.7100801,
+          -98.9668052
+        ],
+        [
+          19.7099717,
+          -98.966757
+        ],
+        [
+          19.7098439,
+          -98.9666985
+        ],
+        [
+          19.7094509,
+          -98.9665011
+        ],
+        [
+          19.7093414,
+          -98.9664497
+        ],
+        [
+          19.7087905,
+          -98.9662099
+        ],
+        [
+          19.7080195,
+          -98.9659083
+        ],
+        [
+          19.7079134,
+          -98.9658668
+        ],
+        [
+          19.7078391,
+          -98.9658656
+        ],
+        [
+          19.7075008,
+          -98.9657546
+        ],
+        [
+          19.7054751,
+          -98.9649977
+        ],
+        [
+          19.7050886,
+          -98.9648496
+        ],
+        [
+          19.7049515,
+          -98.9647904
+        ],
+        [
+          19.7048647,
+          -98.9648295
+        ],
+        [
+          19.7041504,
+          -98.9651198
+        ],
+        [
+          19.7033878,
+          -98.9654285
+        ],
+        [
+          19.7029516,
+          -98.9656466
+        ],
+        [
+          19.702712,
+          -98.9657405
+        ],
+        [
+          19.7025942,
+          -98.9657728
+        ],
+        [
+          19.7023421,
+          -98.9658376
+        ],
+        [
+          19.7020069,
+          -98.9659235
+        ],
+        [
+          19.7019505,
+          -98.9659361
+        ],
+        [
+          19.7016571,
+          -98.96602
+        ],
+        [
+          19.7015083,
+          -98.9660395
+        ],
+        [
+          19.7011963,
+          -98.9660111
+        ]
+      ],
+      "streets": [
+        "Calle Miguel Hidalgo",
+        "Calle Texcoco",
+        "Calle Nicolás Bravo"
+      ],
+      "classes_km": {
+        "residential": 0.012528522611955294,
+        "tertiary": 1.1400125760469055
+      }
+    },
+    {
+      "from_id": "10d",
+      "to_id": "13",
+      "km": 1.7184836698162096,
+      "walk_min": 29.459720053992164,
+      "walk_fast_min": 25.777255047243145,
+      "walk_slow_min": 34.369673396324195,
+      "arrival_elapsed_min": 403.0495268925038,
+      "stop_min": 0,
+      "coords": [
+        [
+          19.7011963,
+          -98.9660111
+        ],
+        [
+          19.7006289,
+          -98.9659746
+        ],
+        [
+          19.700467,
+          -98.9659499
+        ],
+        [
+          19.6998111,
+          -98.9658042
+        ],
+        [
+          19.6996666,
+          -98.9657717
+        ],
+        [
+          19.6988539,
+          -98.9656137
+        ],
+        [
+          19.6984317,
+          -98.9655447
+        ],
+        [
+          19.6973108,
+          -98.9652753
+        ],
+        [
+          19.6968755,
+          -98.9651772
+        ],
+        [
+          19.6961766,
+          -98.9652673
+        ],
+        [
+          19.6961338,
+          -98.965286
+        ],
+        [
+          19.6961225,
+          -98.9653315
+        ],
+        [
+          19.6961273,
+          -98.9656576
+        ],
+        [
+          19.6961171,
+          -98.9657219
+        ],
+        [
+          19.6960716,
+          -98.9657539
+        ],
+        [
+          19.6952486,
+          -98.9660661
+        ],
+        [
+          19.6938525,
+          -98.9665986
+        ],
+        [
+          19.6937603,
+          -98.9666178
+        ],
+        [
+          19.6935178,
+          -98.9665582
+        ],
+        [
+          19.6934175,
+          -98.9665646
+        ],
+        [
+          19.6917943,
+          -98.967225
+        ],
+        [
+          19.6903572,
+          -98.9676815
+        ],
+        [
+          19.6902987,
+          -98.9677014
+        ],
+        [
+          19.6894115,
+          -98.9681364
+        ],
+        [
+          19.6882268,
+          -98.9686311
+        ],
+        [
+          19.6883428,
+          -98.9688556
+        ],
+        [
+          19.6885427,
+          -98.9692305
+        ],
+        [
+          19.6885828,
+          -98.9693233
+        ],
+        [
+          19.6888149,
+          -98.9697921
+        ]
+      ],
+      "streets": [
+        "Calle Nicolás Bravo",
+        "Calle Juventino Rosas",
+        "Sin nombre en OSM",
+        "Calle Guerrero",
+        "Avenida Lázaro Cárdenas"
+      ],
+      "classes_km": {
+        "tertiary": 1.5529043780062983,
+        "residential": 0.1380658145480778
+      }
+    },
+    {
+      "from_id": "13",
+      "to_id": "14",
+      "km": 0.618500227738698,
+      "walk_min": 10.602861046949107,
+      "walk_fast_min": 9.277503416080469,
+      "walk_slow_min": 12.37000455477396,
+      "arrival_elapsed_min": 413.6523879394529,
+      "stop_min": 0,
+      "coords": [
+        [
+          19.6888149,
+          -98.9697921
+        ],
+        [
+          19.6881409,
+          -98.9702452
+        ],
+        [
+          19.6879023,
+          -98.97039
+        ],
+        [
+          19.6876805,
+          -98.9705295
+        ],
+        [
+          19.6872129,
+          -98.9708438
+        ],
+        [
+          19.6869209,
+          -98.9710066
+        ],
+        [
+          19.6866527,
+          -98.9706116
+        ],
+        [
+          19.6859338,
+          -98.9697488
+        ],
+        [
+          19.6855465,
+          -98.9699856
+        ],
+        [
+          19.6854503,
+          -98.970047
+        ],
+        [
+          19.6850515,
+          -98.9703175
+        ]
+      ],
+      "streets": [
+        "Calle Estado de Tlaxcala",
+        "Calle Hugo Cervantes del Río",
+        "Calle Estado De Morelos"
+      ],
+      "classes_km": {
+        "residential": 0.41773622753132567,
+        "tertiary": 0.11478957404643347
+      }
+    },
+    {
+      "from_id": "14",
+      "to_id": "11",
+      "km": 2.287033725590123,
+      "walk_min": 39.206292438687825,
+      "walk_fast_min": 34.30550588385185,
+      "walk_slow_min": 45.74067451180247,
+      "arrival_elapsed_min": 452.8586803781408,
+      "stop_min": 0,
+      "coords": [
+        [
+          19.6850515,
+          -98.9703175
+        ],
+        [
+          19.6843207,
+          -98.9691103
+        ],
+        [
+          19.6834737,
+          -98.9676599
+        ],
+        [
+          19.6829524,
+          -98.9667701
+        ],
+        [
+          19.6822824,
+          -98.9656688
+        ],
+        [
+          19.682216,
+          -98.9656941
+        ],
+        [
+          19.6816461,
+          -98.9643969
+        ],
+        [
+          19.6812065,
+          -98.9645363
+        ],
+        [
+          19.6808855,
+          -98.9636049
+        ],
+        [
+          19.680496,
+          -98.9623846
+        ],
+        [
+          19.6798635,
+          -98.9605207
+        ],
+        [
+          19.6795709,
+          -98.9604483
+        ],
+        [
+          19.6792161,
+          -98.9603185
+        ],
+        [
+          19.6789545,
+          -98.9602546
+        ],
+        [
+          19.6771154,
+          -98.9600654
+        ],
+        [
+          19.6770377,
+          -98.9599769
+        ],
+        [
+          19.676947,
+          -98.9597488
+        ],
+        [
+          19.6769223,
+          -98.9596966
+        ],
+        [
+          19.6767573,
+          -98.9592982
+        ],
+        [
+          19.6766585,
+          -98.9590661
+        ],
+        [
+          19.6765928,
+          -98.9589014
+        ],
+        [
+          19.6764207,
+          -98.9584327
+        ],
+        [
+          19.6760243,
+          -98.9585677
+        ],
+        [
+          19.6756711,
+          -98.958686
+        ],
+        [
+          19.6753551,
+          -98.9587143
+        ],
+        [
+          19.6752074,
+          -98.9587194
+        ],
+        [
+          19.6740423,
+          -98.9589855
+        ],
+        [
+          19.6738439,
+          -98.9590309
+        ],
+        [
+          19.6730954,
+          -98.9593017
+        ],
+        [
+          19.6725589,
+          -98.9594925
+        ]
+      ],
+      "streets": [
+        "Calle Benito Juárez",
+        "Calle Aguascalientes",
+        "Calle Benito Juárez",
+        "Calle Estado De Oaxaca",
+        "Sin nombre en OSM",
+        "Camino Nacional",
+        "Avenida Francisco I. Madero"
+      ],
+      "classes_km": {
+        "residential": 2.02390968692653,
+        "unclassified": 0.15083825636668924
+      }
+    },
+    {
+      "from_id": "11",
+      "to_id": "12",
+      "km": 1.9384594253415985,
+      "walk_min": 33.230733005855974,
+      "walk_fast_min": 29.07689138012398,
+      "walk_slow_min": 38.76918850683197,
+      "arrival_elapsed_min": 486.08941338399677,
+      "stop_min": 0,
+      "coords": [
+        [
+          19.6725589,
+          -98.9594925
+        ],
+        [
+          19.6730954,
+          -98.9593017
+        ],
+        [
+          19.6738439,
+          -98.9590309
+        ],
+        [
+          19.6740423,
+          -98.9589855
+        ],
+        [
+          19.6752074,
+          -98.9587194
+        ],
+        [
+          19.6753551,
+          -98.9587143
+        ],
+        [
+          19.6756711,
+          -98.958686
+        ],
+        [
+          19.6760243,
+          -98.9585677
+        ],
+        [
+          19.6764207,
+          -98.9584327
+        ],
+        [
+          19.6765928,
+          -98.9589014
+        ],
+        [
+          19.6766585,
+          -98.9590661
+        ],
+        [
+          19.6767573,
+          -98.9592982
+        ],
+        [
+          19.6769223,
+          -98.9596966
+        ],
+        [
+          19.676947,
+          -98.9597488
+        ],
+        [
+          19.6770377,
+          -98.9599769
+        ],
+        [
+          19.6771154,
+          -98.9600654
+        ],
+        [
+          19.6771985,
+          -98.9601536
+        ],
+        [
+          19.6772609,
+          -98.9602357
+        ],
+        [
+          19.6774483,
+          -98.9607046
+        ],
+        [
+          19.677606,
+          -98.9610914
+        ],
+        [
+          19.6776209,
+          -98.961128
+        ],
+        [
+          19.6780099,
+          -98.9620443
+        ],
+        [
+          19.6784809,
+          -98.9631231
+        ],
+        [
+          19.6786402,
+          -98.9633376
+        ],
+        [
+          19.6789367,
+          -98.9636155
+        ],
+        [
+          19.6790027,
+          -98.9636773
+        ],
+        [
+          19.679052,
+          -98.9637601
+        ],
+        [
+          19.6792425,
+          -98.9640931
+        ],
+        [
+          19.6793109,
+          -98.9642126
+        ],
+        [
+          19.6793797,
+          -98.9643329
+        ],
+        [
+          19.6795289,
+          -98.9646583
+        ],
+        [
+          19.6797639,
+          -98.9650635
+        ],
+        [
+          19.6798062,
+          -98.9651433
+        ],
+        [
+          19.6802969,
+          -98.9659403
+        ],
+        [
+          19.6805109,
+          -98.9662983
+        ],
+        [
+          19.6813382,
+          -98.9676548
+        ],
+        [
+          19.6818602,
+          -98.9685401
+        ],
+        [
+          19.6827864,
+          -98.9700781
+        ]
+      ],
+      "streets": [
+        "Avenida Francisco I. Madero",
+        "Camino Nacional",
+        "Privada Cerrada 20 De Noviembre",
+        "Calle Emiliano Zapata"
+      ],
+      "classes_km": {
+        "unclassified": 0.15083825636668924,
+        "residential": 1.0885938518063856,
+        "tertiary": 0.623413704245112
+      }
+    },
+    {
+      "from_id": "12",
+      "to_id": "15",
+      "km": 1.7105447297488132,
+      "walk_min": 29.323623938551084,
+      "walk_fast_min": 25.658170946232197,
+      "walk_slow_min": 34.21089459497627,
+      "arrival_elapsed_min": 515.4130373225479,
+      "stop_min": 0,
+      "coords": [
+        [
+          19.6827864,
+          -98.9700781
+        ],
+        [
+          19.6830939,
+          -98.9705528
+        ],
+        [
+          19.6831236,
+          -98.9706688
+        ],
+        [
+          19.683512,
+          -98.9712894
+        ],
+        [
+          19.6838597,
+          -98.9718953
+        ],
+        [
+          19.6843315,
+          -98.9726636
+        ],
+        [
+          19.6849606,
+          -98.9737461
+        ],
+        [
+          19.68509,
+          -98.9739531
+        ],
+        [
+          19.6852033,
+          -98.9741468
+        ],
+        [
+          19.6852402,
+          -98.9742082
+        ],
+        [
+          19.6852454,
+          -98.9742157
+        ],
+        [
+          19.6858171,
+          -98.9751478
+        ],
+        [
+          19.6858819,
+          -98.9752601
+        ],
+        [
+          19.6866227,
+          -98.9765406
+        ],
+        [
+          19.6867368,
+          -98.9767393
+        ],
+        [
+          19.6870896,
+          -98.9773005
+        ],
+        [
+          19.6873869,
+          -98.9779503
+        ],
+        [
+          19.6875585,
+          -98.9783212
+        ],
+        [
+          19.6880974,
+          -98.9793698
+        ],
+        [
+          19.6883439,
+          -98.9797987
+        ],
+        [
+          19.6885986,
+          -98.9803526
+        ],
+        [
+          19.6895251,
+          -98.9797597
+        ],
+        [
+          19.6897484,
+          -98.9801819
+        ],
+        [
+          19.69059,
+          -98.9796265
+        ],
+        [
+          19.6908065,
+          -98.9800379
+        ],
+        [
+          19.6910195,
+          -98.9804503
+        ],
+        [
+          19.6912426,
+          -98.9808901
+        ]
+      ],
+      "streets": [
+        "Calle Emiliano Zapata",
+        "Sin nombre en OSM",
+        "Calle 16 de Septiembre",
+        "Calle Miguel Hidalgo",
+        "Calle 24 de Febrero",
+        "Calle Morelos",
+        "Calle 5 de Mayo"
+      ],
+      "classes_km": {
+        "tertiary": 1.2567026982071805,
+        "residential": 0.43205325201602
+      }
+    },
+    {
+      "from_id": "15",
+      "to_id": "17",
+      "km": 1.3972114115091703,
+      "walk_min": 23.952195625871493,
+      "walk_fast_min": 20.958171172637556,
+      "walk_slow_min": 27.944228230183406,
+      "arrival_elapsed_min": 539.3652329484194,
+      "stop_min": 0,
+      "coords": [
+        [
+          19.6912426,
+          -98.9808901
+        ],
+        [
+          19.6904128,
+          -98.981453
+        ],
+        [
+          19.6894783,
+          -98.9820478
+        ],
+        [
+          19.6896729,
+          -98.9824248
+        ],
+        [
+          19.6896054,
+          -98.9824674
+        ],
+        [
+          19.6894682,
+          -98.9825533
+        ],
+        [
+          19.6892,
+          -98.9827077
+        ],
+        [
+          19.6890571,
+          -98.9827899
+        ],
+        [
+          19.6889222,
+          -98.9828676
+        ],
+        [
+          19.6886489,
+          -98.9830248
+        ],
+        [
+          19.6883689,
+          -98.9831929
+        ],
+        [
+          19.6882454,
+          -98.9832659
+        ],
+        [
+          19.688135,
+          -98.9833311
+        ],
+        [
+          19.6881197,
+          -98.9833436
+        ],
+        [
+          19.6880156,
+          -98.9834042
+        ],
+        [
+          19.6881041,
+          -98.9839963
+        ],
+        [
+          19.6881206,
+          -98.9840855
+        ],
+        [
+          19.6881884,
+          -98.9842657
+        ],
+        [
+          19.6883328,
+          -98.9845567
+        ],
+        [
+          19.6884762,
+          -98.9848456
+        ],
+        [
+          19.6886121,
+          -98.9851184
+        ],
+        [
+          19.6886969,
+          -98.985358
+        ],
+        [
+          19.6882394,
+          -98.9856061
+        ],
+        [
+          19.6879547,
+          -98.9857649
+        ],
+        [
+          19.6875994,
+          -98.9859615
+        ],
+        [
+          19.6869601,
+          -98.9863037
+        ],
+        [
+          19.6869337,
+          -98.9863184
+        ],
+        [
+          19.6869015,
+          -98.9862535
+        ],
+        [
+          19.6863802,
+          -98.9865332
+        ],
+        [
+          19.6861364,
+          -98.9866872
+        ],
+        [
+          19.685545,
+          -98.9870909
+        ],
+        [
+          19.6851604,
+          -98.9874041
+        ],
+        [
+          19.6848445,
+          -98.9876781
+        ],
+        [
+          19.6845769,
+          -98.987947
+        ],
+        [
+          19.6844156,
+          -98.9881107
+        ],
+        [
+          19.6840347,
+          -98.9884287
+        ],
+        [
+          19.6839758,
+          -98.9885803
+        ],
+        [
+          19.6841097,
+          -98.9887093
+        ]
+      ],
+      "streets": [
+        "Calle Vicente Guerrero",
+        "Calle 16 de Septiembre",
+        "Calle Monarcas",
+        "Calle Paseo Villa del Real",
+        "Arqueros",
+        "Avenida Camino a San Pablo Tecalco",
+        "Calle Hidalgo",
+        "Calle del Panteón"
+      ],
+      "classes_km": {
+        "residential": 1.0726262503597024,
+        "tertiary": 0.2854666785678513,
+        "secondary": 0.007680642067397051
+      }
+    },
+    {
+      "from_id": "17",
+      "to_id": "16",
+      "km": 2.175676123142481,
+      "walk_min": 37.297304968156816,
+      "walk_fast_min": 32.63514184713721,
+      "walk_slow_min": 43.513522462849615,
+      "arrival_elapsed_min": 576.6625379165762,
+      "stop_min": 0,
+      "coords": [
+        [
+          19.6841097,
+          -98.9887093
+        ],
+        [
+          19.6839758,
+          -98.9885803
+        ],
+        [
+          19.6838876,
+          -98.988493
+        ],
+        [
+          19.683072,
+          -98.9874324
+        ],
+        [
+          19.6828964,
+          -98.987204
+        ],
+        [
+          19.6826658,
+          -98.9869384
+        ],
+        [
+          19.6821434,
+          -98.9862905
+        ],
+        [
+          19.6820145,
+          -98.9861307
+        ],
+        [
+          19.6818472,
+          -98.9859222
+        ],
+        [
+          19.6817399,
+          -98.9857966
+        ],
+        [
+          19.6815634,
+          -98.9855392
+        ],
+        [
+          19.6815268,
+          -98.9854522
+        ],
+        [
+          19.6816495,
+          -98.9849533
+        ],
+        [
+          19.6816566,
+          -98.9848228
+        ],
+        [
+          19.6816305,
+          -98.9847334
+        ],
+        [
+          19.6815634,
+          -98.9846429
+        ],
+        [
+          19.6814651,
+          -98.9845195
+        ],
+        [
+          19.681247,
+          -98.9843309
+        ],
+        [
+          19.6811972,
+          -98.984259
+        ],
+        [
+          19.680943,
+          -98.983909
+        ],
+        [
+          19.6808609,
+          -98.9837675
+        ],
+        [
+          19.6807769,
+          -98.9835692
+        ],
+        [
+          19.6806398,
+          -98.9832142
+        ],
+        [
+          19.680582,
+          -98.9830784
+        ],
+        [
+          19.6804902,
+          -98.9828627
+        ],
+        [
+          19.6804135,
+          -98.9826925
+        ],
+        [
+          19.6803768,
+          -98.9826147
+        ],
+        [
+          19.6803237,
+          -98.9825022
+        ],
+        [
+          19.6801787,
+          -98.982191
+        ],
+        [
+          19.6800243,
+          -98.9818753
+        ],
+        [
+          19.6798716,
+          -98.9815417
+        ],
+        [
+          19.6796789,
+          -98.9811559
+        ],
+        [
+          19.6795873,
+          -98.9809612
+        ],
+        [
+          19.6794251,
+          -98.9806525
+        ],
+        [
+          19.67925,
+          -98.980334
+        ],
+        [
+          19.6790997,
+          -98.9800266
+        ],
+        [
+          19.6789992,
+          -98.9797968
+        ],
+        [
+          19.678806,
+          -98.9798993
+        ],
+        [
+          19.6786055,
+          -98.9799698
+        ],
+        [
+          19.6784176,
+          -98.9799814
+        ],
+        [
+          19.678198,
+          -98.9799132
+        ],
+        [
+          19.6779808,
+          -98.9798481
+        ],
+        [
+          19.677748,
+          -98.9797761
+        ],
+        [
+          19.6776506,
+          -98.9797215
+        ],
+        [
+          19.6775949,
+          -98.9797165
+        ],
+        [
+          19.6774304,
+          -98.9797665
+        ],
+        [
+          19.6772734,
+          -98.9798462
+        ],
+        [
+          19.6770064,
+          -98.980035
+        ],
+        [
+          19.6767304,
+          -98.9802487
+        ],
+        [
+          19.6764532,
+          -98.980455
+        ],
+        [
+          19.6761817,
+          -98.9806593
+        ],
+        [
+          19.6759147,
+          -98.9808595
+        ],
+        [
+          19.6757284,
+          -98.9809974
+        ],
+        [
+          19.6751522,
+          -98.9802624
+        ],
+        [
+          19.6751388,
+          -98.9802408
+        ],
+        [
+          19.674726,
+          -98.9794662
+        ],
+        [
+          19.6747954,
+          -98.9794211
+        ],
+        [
+          19.6750374,
+          -98.9792852
+        ],
+        [
+          19.6750776,
+          -98.9792607
+        ],
+        [
+          19.6753079,
+          -98.9791291
+        ],
+        [
+          19.6753587,
+          -98.9791009
+        ],
+        [
+          19.6755819,
+          -98.9789736
+        ],
+        [
+          19.6756642,
+          -98.9789182
+        ],
+        [
+          19.6754657,
+          -98.978552
+        ],
+        [
+          19.6753006,
+          -98.9782436
+        ],
+        [
+          19.6751397,
+          -98.9779352
+        ],
+        [
+          19.6749712,
+          -98.9776301
+        ],
+        [
+          19.6748236,
+          -98.9773411
+        ],
+        [
+          19.6747111,
+          -98.977124
+        ],
+        [
+          19.6743877,
+          -98.9773181
+        ]
+      ],
+      "streets": [
+        "Calle del Panteón",
+        "Avenida del Panteón",
+        "Calle Iztlacíhuatl",
+        "Calle Ahuehuete",
+        "Prolongación Ahuehuete",
+        "Calle Ficus",
+        "Calle Abedul",
+        "Calle Tule",
+        "Calle del Álamo"
+      ],
+      "classes_km": {
+        "tertiary": 0.7607556991874828,
+        "residential": 1.3461922738365297
+      }
+    },
+    {
+      "from_id": "16",
+      "to_id": "18",
+      "km": 4.403374355931096,
+      "walk_min": 75.48641753024735,
+      "walk_fast_min": 66.05061533896644,
+      "walk_slow_min": 88.06748711862191,
+      "arrival_elapsed_min": 652.1489554468235,
+      "stop_min": 0,
+      "coords": [
+        [
+          19.6743877,
+          -98.9773181
+        ],
+        [
+          19.6747111,
+          -98.977124
+        ],
+        [
+          19.6748236,
+          -98.9773411
+        ],
+        [
+          19.6749712,
+          -98.9776301
+        ],
+        [
+          19.6751397,
+          -98.9779352
+        ],
+        [
+          19.6753006,
+          -98.9782436
+        ],
+        [
+          19.6754657,
+          -98.978552
+        ],
+        [
+          19.6756642,
+          -98.9789182
+        ],
+        [
+          19.6755819,
+          -98.9789736
+        ],
+        [
+          19.6753587,
+          -98.9791009
+        ],
+        [
+          19.6753079,
+          -98.9791291
+        ],
+        [
+          19.6750776,
+          -98.9792607
+        ],
+        [
+          19.6750374,
+          -98.9792852
+        ],
+        [
+          19.6747954,
+          -98.9794211
+        ],
+        [
+          19.674726,
+          -98.9794662
+        ],
+        [
+          19.6751388,
+          -98.9802408
+        ],
+        [
+          19.6751522,
+          -98.9802624
+        ],
+        [
+          19.6757284,
+          -98.9809974
+        ],
+        [
+          19.6757767,
+          -98.981066
+        ],
+        [
+          19.6758837,
+          -98.980983
+        ],
+        [
+          19.6759838,
+          -98.9809069
+        ],
+        [
+          19.6762723,
+          -98.9807051
+        ],
+        [
+          19.6765437,
+          -98.9804981
+        ],
+        [
+          19.676816,
+          -98.9802968
+        ],
+        [
+          19.6770861,
+          -98.9800923
+        ],
+        [
+          19.6772555,
+          -98.9799573
+        ],
+        [
+          19.6774262,
+          -98.9798466
+        ],
+        [
+          19.6775966,
+          -98.9797881
+        ],
+        [
+          19.6776082,
+          -98.9799605
+        ],
+        [
+          19.677633,
+          -98.9802059
+        ],
+        [
+          19.6777479,
+          -98.9813816
+        ],
+        [
+          19.6777668,
+          -98.9819116
+        ],
+        [
+          19.6777377,
+          -98.9823578
+        ],
+        [
+          19.6776843,
+          -98.9827596
+        ],
+        [
+          19.6775484,
+          -98.9833342
+        ],
+        [
+          19.6774682,
+          -98.9835123
+        ],
+        [
+          19.6775363,
+          -98.983618
+        ],
+        [
+          19.677636,
+          -98.9837738
+        ],
+        [
+          19.6776941,
+          -98.9838686
+        ],
+        [
+          19.6774981,
+          -98.9840877
+        ],
+        [
+          19.6773955,
+          -98.9842169
+        ],
+        [
+          19.6772904,
+          -98.9843091
+        ],
+        [
+          19.6769374,
+          -98.9845864
+        ],
+        [
+          19.67622,
+          -98.9851498
+        ],
+        [
+          19.6761341,
+          -98.9852563
+        ],
+        [
+          19.6757491,
+          -98.9855334
+        ],
+        [
+          19.6756488,
+          -98.9856838
+        ],
+        [
+          19.6754229,
+          -98.9859474
+        ],
+        [
+          19.6753959,
+          -98.9860369
+        ],
+        [
+          19.6753481,
+          -98.9863089
+        ],
+        [
+          19.6753529,
+          -98.9863546
+        ],
+        [
+          19.67538,
+          -98.9864036
+        ],
+        [
+          19.6755117,
+          -98.9866611
+        ],
+        [
+          19.6747179,
+          -98.9872018
+        ],
+        [
+          19.6746207,
+          -98.9872477
+        ],
+        [
+          19.6745348,
+          -98.9872938
+        ],
+        [
+          19.6744897,
+          -98.9872897
+        ],
+        [
+          19.6744452,
+          -98.9872623
+        ],
+        [
+          19.674408,
+          -98.9872123
+        ],
+        [
+          19.6742712,
+          -98.9870611
+        ],
+        [
+          19.6742208,
+          -98.9870256
+        ],
+        [
+          19.6741423,
+          -98.9870133
+        ],
+        [
+          19.6740433,
+          -98.9870458
+        ],
+        [
+          19.6732084,
+          -98.9876745
+        ],
+        [
+          19.6731302,
+          -98.9877639
+        ],
+        [
+          19.6730139,
+          -98.9880023
+        ],
+        [
+          19.6729518,
+          -98.9880789
+        ],
+        [
+          19.6727654,
+          -98.9881449
+        ],
+        [
+          19.6725159,
+          -98.9888184
+        ],
+        [
+          19.6724817,
+          -98.9888402
+        ],
+        [
+          19.672371,
+          -98.988928
+        ],
+        [
+          19.6722615,
+          -98.9891062
+        ],
+        [
+          19.6713525,
+          -98.9897092
+        ],
+        [
+          19.6715712,
+          -98.9901392
+        ],
+        [
+          19.6718582,
+          -98.9907259
+        ],
+        [
+          19.6702089,
+          -98.9915668
+        ],
+        [
+          19.6703926,
+          -98.9919177
+        ],
+        [
+          19.6701045,
+          -98.9920371
+        ],
+        [
+          19.669717,
+          -98.9921882
+        ],
+        [
+          19.6693713,
+          -98.9923229
+        ],
+        [
+          19.6690077,
+          -98.9924647
+        ],
+        [
+          19.6686889,
+          -98.9925889
+        ],
+        [
+          19.6685281,
+          -98.9922683
+        ],
+        [
+          19.6667832,
+          -98.993078
+        ],
+        [
+          19.6666299,
+          -98.9928248
+        ],
+        [
+          19.6643915,
+          -98.993722
+        ],
+        [
+          19.6644201,
+          -98.9938368
+        ],
+        [
+          19.6645964,
+          -98.9945443
+        ],
+        [
+          19.6637885,
+          -98.9947785
+        ],
+        [
+          19.6638847,
+          -98.9951596
+        ],
+        [
+          19.6630113,
+          -98.9954018
+        ],
+        [
+          19.663092,
+          -98.9957931
+        ],
+        [
+          19.6632442,
+          -98.996587
+        ],
+        [
+          19.6634504,
+          -98.9973929
+        ],
+        [
+          19.6636755,
+          -98.9982839
+        ],
+        [
+          19.6638866,
+          -98.9990521
+        ],
+        [
+          19.6640443,
+          -98.9997235
+        ],
+        [
+          19.664166,
+          -98.999742
+        ],
+        [
+          19.6645574,
+          -98.999698
+        ],
+        [
+          19.6647568,
+          -98.9997366
+        ],
+        [
+          19.6647334,
+          -98.9998142
+        ],
+        [
+          19.6647689,
+          -98.9998864
+        ],
+        [
+          19.6648422,
+          -98.9999103
+        ],
+        [
+          19.6650468,
+          -99.000138
+        ]
+      ],
+      "streets": [
+        "Calle del Álamo",
+        "Calle Tule",
+        "Calle Abedul",
+        "Calle Ficus",
+        "Prolongación Ahuehuete",
+        "Prolongación Boulevard de los Olivos",
+        "Prolongación Olivos",
+        "Camino del Cerrito",
+        "Sin nombre en OSM",
+        "Avenida De Las Minas",
+        "Sin nombre en OSM",
+        "Calle Granjas Del Bosque",
+        "Cerrada Bosques De Venezuela",
+        "Sin nombre en OSM",
+        "Segunda Cerrada De Bosques De Francia",
+        "Calle Carmen Serdán",
+        "Sin nombre en OSM"
+      ],
+      "classes_km": {
+        "residential": 3.426669924560329,
+        "tertiary": 0.6527446398997653,
+        "service": 0.20326695488895186,
+        "unclassified": 0.060543039163651724
+      }
+    },
+    {
+      "from_id": "18",
+      "to_id": "20",
+      "km": 1.9024685818697982,
+      "walk_min": 32.61374711776797,
+      "walk_fast_min": 28.537028728046973,
+      "walk_slow_min": 38.049371637395964,
+      "arrival_elapsed_min": 684.7627025645915,
+      "stop_min": 0,
+      "coords": [
+        [
+          19.6650468,
+          -99.000138
+        ],
+        [
+          19.6651652,
+          -99.0002697
+        ],
+        [
+          19.665508,
+          -99.0006512
+        ],
+        [
+          19.6655357,
+          -99.0007344
+        ],
+        [
+          19.6655165,
+          -99.0008458
+        ],
+        [
+          19.6649462,
+          -99.0014759
+        ],
+        [
+          19.6647029,
+          -99.0017435
+        ],
+        [
+          19.6643562,
+          -99.0020889
+        ],
+        [
+          19.6642501,
+          -99.0021426
+        ],
+        [
+          19.6641365,
+          -99.0021613
+        ],
+        [
+          19.6629235,
+          -99.0022297
+        ],
+        [
+          19.6629386,
+          -99.0023171
+        ],
+        [
+          19.6633577,
+          -99.0022957
+        ],
+        [
+          19.6637953,
+          -99.0023075
+        ],
+        [
+          19.6643427,
+          -99.0022945
+        ],
+        [
+          19.6644148,
+          -99.002311
+        ],
+        [
+          19.6649705,
+          -99.0025638
+        ],
+        [
+          19.6650144,
+          -99.0025818
+        ],
+        [
+          19.6657479,
+          -99.0028279
+        ],
+        [
+          19.666887,
+          -99.0031484
+        ],
+        [
+          19.6669994,
+          -99.0031819
+        ],
+        [
+          19.6671393,
+          -99.003198
+        ],
+        [
+          19.6674646,
+          -99.0032284
+        ],
+        [
+          19.6675822,
+          -99.0038846
+        ],
+        [
+          19.667598,
+          -99.0039135
+        ],
+        [
+          19.6676327,
+          -99.0039376
+        ],
+        [
+          19.6676816,
+          -99.0039671
+        ],
+        [
+          19.6677356,
+          -99.0039994
+        ],
+        [
+          19.6678217,
+          -99.0040654
+        ],
+        [
+          19.6678566,
+          -99.0040987
+        ],
+        [
+          19.6685693,
+          -99.0048558
+        ],
+        [
+          19.6688467,
+          -99.0051424
+        ],
+        [
+          19.6690636,
+          -99.005383
+        ],
+        [
+          19.6699114,
+          -99.0062872
+        ],
+        [
+          19.6702029,
+          -99.0065981
+        ],
+        [
+          19.6711264,
+          -99.007566
+        ],
+        [
+          19.6712189,
+          -99.0076625
+        ],
+        [
+          19.6712816,
+          -99.0077278
+        ],
+        [
+          19.6717806,
+          -99.0082778
+        ],
+        [
+          19.6717929,
+          -99.0084819
+        ],
+        [
+          19.6717968,
+          -99.0085459
+        ],
+        [
+          19.6716846,
+          -99.0086818
+        ],
+        [
+          19.671722,
+          -99.0091729
+        ]
+      ],
+      "streets": [
+        "Sin nombre en OSM",
+        "Calle Antonio Díaz Soto y Gama",
+        "Bronce",
+        "Sin nombre en OSM",
+        "Calle Frontera",
+        "Calle De Los Urbanos",
+        "Entrada A Ojo De Agua",
+        "Calle Las Palmas"
+      ],
+      "classes_km": {
+        "residential": 0.5944183009339978,
+        "tertiary": 0.6793046488425277,
+        "secondary": 0.5183752618050598
+      }
+    },
+    {
+      "from_id": "20",
+      "to_id": "19",
+      "km": 1.5515533961593702,
+      "walk_min": 26.598058219874915,
+      "walk_fast_min": 23.273300942390552,
+      "walk_slow_min": 31.0310679231874,
+      "arrival_elapsed_min": 711.3607607844664,
+      "stop_min": 0,
+      "coords": [
+        [
+          19.671722,
+          -99.0091729
+        ],
+        [
+          19.6716846,
+          -99.0086818
+        ],
+        [
+          19.6717968,
+          -99.0085459
+        ],
+        [
+          19.6717929,
+          -99.0084819
+        ],
+        [
+          19.6717806,
+          -99.0082778
+        ],
+        [
+          19.6717976,
+          -99.0082121
+        ],
+        [
+          19.6717552,
+          -99.0076925
+        ],
+        [
+          19.6720934,
+          -99.0076251
+        ],
+        [
+          19.6722382,
+          -99.0076039
+        ],
+        [
+          19.67313,
+          -99.0074264
+        ],
+        [
+          19.6743118,
+          -99.0071852
+        ],
+        [
+          19.6744103,
+          -99.0071642
+        ],
+        [
+          19.6744495,
+          -99.0072085
+        ],
+        [
+          19.6751599,
+          -99.00746
+        ],
+        [
+          19.6758696,
+          -99.0077256
+        ],
+        [
+          19.6765868,
+          -99.0079765
+        ],
+        [
+          19.6768318,
+          -99.0080622
+        ],
+        [
+          19.6769063,
+          -99.0080166
+        ],
+        [
+          19.6774358,
+          -99.0084998
+        ],
+        [
+          19.6789659,
+          -99.009937
+        ],
+        [
+          19.6792147,
+          -99.0107887
+        ],
+        [
+          19.679908,
+          -99.0103622
+        ],
+        [
+          19.6799247,
+          -99.0103983
+        ],
+        [
+          19.6802906,
+          -99.0101945
+        ],
+        [
+          19.6803158,
+          -99.0101302
+        ],
+        [
+          19.6803015,
+          -99.0100379
+        ],
+        [
+          19.680773,
+          -99.0097909
+        ],
+        [
+          19.680855,
+          -99.0099129
+        ],
+        [
+          19.6808816,
+          -99.0099277
+        ],
+        [
+          19.6810291,
+          -99.0100424
+        ],
+        [
+          19.68105,
+          -99.0099412
+        ],
+        [
+          19.681198,
+          -99.0097778
+        ]
+      ],
+      "streets": [
+        "Calle Las Palmas",
+        "Entrada A Ojo De Agua",
+        "Calle Paseo Acueducto",
+        "Calle Paseo del Reloj",
+        "Calle Bellavista",
+        "Calle Paseo del Reloj",
+        "Calle Paseo Acueducto",
+        "Calle Bolívar",
+        "Calle Reforma",
+        "Sin nombre en OSM",
+        "Privada Centenario",
+        "Calle Primera Del Centenario",
+        "Calle Centenario"
+      ],
+      "classes_km": {
+        "residential": 0.8316307550376156,
+        "tertiary": 0.6115131559514103
+      }
+    },
+    {
+      "from_id": "19",
+      "to_id": "21",
+      "km": 3.2782592784228948,
+      "walk_min": 56.19873048724962,
+      "walk_fast_min": 49.17388917634342,
+      "walk_slow_min": 65.5651855684579,
+      "arrival_elapsed_min": 767.559491271716,
+      "stop_min": 0,
+      "coords": [
+        [
+          19.681198,
+          -99.0097778
+        ],
+        [
+          19.68105,
+          -99.0099412
+        ],
+        [
+          19.6810291,
+          -99.0100424
+        ],
+        [
+          19.6809687,
+          -99.0102857
+        ],
+        [
+          19.6807439,
+          -99.0107068
+        ],
+        [
+          19.6807275,
+          -99.0108152
+        ],
+        [
+          19.6803223,
+          -99.0111982
+        ],
+        [
+          19.6796467,
+          -99.0119183
+        ],
+        [
+          19.6793435,
+          -99.012229
+        ],
+        [
+          19.6793309,
+          -99.0122759
+        ],
+        [
+          19.6793249,
+          -99.012393
+        ],
+        [
+          19.679394,
+          -99.0135022
+        ],
+        [
+          19.6794688,
+          -99.0144413
+        ],
+        [
+          19.6794792,
+          -99.014631
+        ],
+        [
+          19.6794927,
+          -99.0147886
+        ],
+        [
+          19.6795646,
+          -99.015934
+        ],
+        [
+          19.679303,
+          -99.0163191
+        ],
+        [
+          19.6790154,
+          -99.0167655
+        ],
+        [
+          19.6788155,
+          -99.0169345
+        ],
+        [
+          19.6782222,
+          -99.017367
+        ],
+        [
+          19.677611,
+          -99.0178659
+        ],
+        [
+          19.6774975,
+          -99.0179455
+        ],
+        [
+          19.6770182,
+          -99.0182816
+        ],
+        [
+          19.6766703,
+          -99.0185853
+        ],
+        [
+          19.6764937,
+          -99.0187543
+        ],
+        [
+          19.676465,
+          -99.0188996
+        ],
+        [
+          19.6764444,
+          -99.0190348
+        ],
+        [
+          19.6763409,
+          -99.0197343
+        ],
+        [
+          19.6763107,
+          -99.0199996
+        ],
+        [
+          19.6762121,
+          -99.0206096
+        ],
+        [
+          19.6764278,
+          -99.0210224
+        ],
+        [
+          19.6765067,
+          -99.0211734
+        ],
+        [
+          19.6768756,
+          -99.0218562
+        ],
+        [
+          19.6772537,
+          -99.0225448
+        ],
+        [
+          19.6773352,
+          -99.0226971
+        ],
+        [
+          19.6776152,
+          -99.0232082
+        ],
+        [
+          19.6777356,
+          -99.0234274
+        ],
+        [
+          19.6779855,
+          -99.0238823
+        ],
+        [
+          19.6781223,
+          -99.0241295
+        ],
+        [
+          19.6784265,
+          -99.0246777
+        ],
+        [
+          19.6784384,
+          -99.0246992
+        ],
+        [
+          19.6784475,
+          -99.0247157
+        ],
+        [
+          19.6787377,
+          -99.0252416
+        ],
+        [
+          19.6788346,
+          -99.0254284
+        ],
+        [
+          19.6790076,
+          -99.0257621
+        ],
+        [
+          19.6792882,
+          -99.0262751
+        ],
+        [
+          19.679558,
+          -99.0267803
+        ],
+        [
+          19.6774842,
+          -99.0281996
+        ],
+        [
+          19.6751429,
+          -99.0297727
+        ],
+        [
+          19.6749659,
+          -99.029891
+        ],
+        [
+          19.6749205,
+          -99.0299213
+        ],
+        [
+          19.6725956,
+          -99.0315047
+        ],
+        [
+          19.6728979,
+          -99.0319947
+        ],
+        [
+          19.6732034,
+          -99.0325151
+        ],
+        [
+          19.6728085,
+          -99.0327868
+        ]
+      ],
+      "streets": [
+        "Calle Centenario",
+        "Calle Primera Del Centenario",
+        "Avenida Insurgentes",
+        "Paseo del Acueducto",
+        "Calle Paseo del Acueducto",
+        "Paseo del Acueducto",
+        "Calle Fresas",
+        "Calzada de Misiones",
+        "Sin nombre en OSM"
+      ],
+      "classes_km": {
+        "tertiary": 2.249712346990246,
+        "residential": 0.9187197097468145,
+        "service": 0.05232015731897863
+      }
+    },
+    {
+      "from_id": "21",
+      "to_id": "22",
+      "km": 2.465559738298893,
+      "walk_min": 42.26673837083817,
+      "walk_fast_min": 36.983396074483395,
+      "walk_slow_min": 49.31119476597786,
+      "arrival_elapsed_min": 809.8262296425542,
+      "stop_min": 0,
+      "coords": [
+        [
+          19.6728085,
+          -99.0327868
+        ],
+        [
+          19.6732034,
+          -99.0325151
+        ],
+        [
+          19.6728979,
+          -99.0319947
+        ],
+        [
+          19.6725956,
+          -99.0315047
+        ],
+        [
+          19.6722774,
+          -99.0310265
+        ],
+        [
+          19.6719788,
+          -99.0305262
+        ],
+        [
+          19.671679,
+          -99.0300327
+        ],
+        [
+          19.6713814,
+          -99.029537
+        ],
+        [
+          19.6701001,
+          -99.0304109
+        ],
+        [
+          19.6700574,
+          -99.0304452
+        ],
+        [
+          19.6700012,
+          -99.0305284
+        ],
+        [
+          19.6699156,
+          -99.0307541
+        ],
+        [
+          19.6699089,
+          -99.0308459
+        ],
+        [
+          19.6698974,
+          -99.0309224
+        ],
+        [
+          19.6698661,
+          -99.0309978
+        ],
+        [
+          19.669839,
+          -99.0310366
+        ],
+        [
+          19.6698046,
+          -99.0310582
+        ],
+        [
+          19.6697031,
+          -99.0310945
+        ],
+        [
+          19.6695789,
+          -99.0311177
+        ],
+        [
+          19.6685961,
+          -99.0313709
+        ],
+        [
+          19.6673894,
+          -99.0316818
+        ],
+        [
+          19.6667325,
+          -99.0318511
+        ],
+        [
+          19.6662071,
+          -99.0319839
+        ],
+        [
+          19.6660067,
+          -99.0320314
+        ],
+        [
+          19.6657941,
+          -99.0320822
+        ],
+        [
+          19.6654004,
+          -99.0321817
+        ],
+        [
+          19.6649962,
+          -99.032288
+        ],
+        [
+          19.6643297,
+          -99.0324634
+        ],
+        [
+          19.6645264,
+          -99.033477
+        ],
+        [
+          19.6645766,
+          -99.0337354
+        ],
+        [
+          19.6646147,
+          -99.0339318
+        ],
+        [
+          19.6646562,
+          -99.0341456
+        ],
+        [
+          19.6646974,
+          -99.0343576
+        ],
+        [
+          19.6647345,
+          -99.034549
+        ],
+        [
+          19.6647847,
+          -99.0348079
+        ],
+        [
+          19.6648196,
+          -99.0349879
+        ],
+        [
+          19.664864,
+          -99.0352162
+        ],
+        [
+          19.6649409,
+          -99.0356128
+        ],
+        [
+          19.6650297,
+          -99.0360703
+        ],
+        [
+          19.6650603,
+          -99.036228
+        ],
+        [
+          19.6651091,
+          -99.0364793
+        ],
+        [
+          19.6650129,
+          -99.0367137
+        ],
+        [
+          19.6649195,
+          -99.0368853
+        ],
+        [
+          19.6647957,
+          -99.0370141
+        ],
+        [
+          19.6646292,
+          -99.0371379
+        ],
+        [
+          19.6644255,
+          -99.0372541
+        ],
+        [
+          19.6641447,
+          -99.0373981
+        ],
+        [
+          19.6637609,
+          -99.037545
+        ],
+        [
+          19.6633719,
+          -99.0376695
+        ],
+        [
+          19.662971,
+          -99.037765
+        ],
+        [
+          19.6625843,
+          -99.0378714
+        ],
+        [
+          19.6621993,
+          -99.0379728
+        ],
+        [
+          19.6618206,
+          -99.0380691
+        ],
+        [
+          19.6614162,
+          -99.0381728
+        ],
+        [
+          19.6602278,
+          -99.0384983
+        ],
+        [
+          19.6594542,
+          -99.0386766
+        ],
+        [
+          19.6593804,
+          -99.0386956
+        ]
+      ],
+      "streets": [
+        "Sin nombre en OSM",
+        "Calzada de Misiones",
+        "Calle Huertas",
+        "Calle Valle de San Miguel",
+        "Calle Valle San Rafael",
+        "Calle Valle San Gabriel"
+      ],
+      "classes_km": {
+        "service": 0.05232015731897863,
+        "tertiary": 1.2456547775827354,
+        "residential": 1.126327448950692
+      }
+    },
+    {
+      "from_id": "22",
+      "to_id": "23",
+      "km": 3.2183176292334332,
+      "walk_min": 55.171159358287426,
+      "walk_fast_min": 48.2747644385015,
+      "walk_slow_min": 64.36635258466866,
+      "arrival_elapsed_min": 864.9973890008416,
+      "stop_min": 0,
+      "coords": [
+        [
+          19.6593804,
+          -99.0386956
+        ],
+        [
+          19.6593145,
+          -99.0387123
+        ],
+        [
+          19.6592465,
+          -99.0387295
+        ],
+        [
+          19.6584634,
+          -99.0389344
+        ],
+        [
+          19.6580405,
+          -99.0390549
+        ],
+        [
+          19.6572592,
+          -99.0392542
+        ],
+        [
+          19.6568458,
+          -99.0393583
+        ],
+        [
+          19.6564657,
+          -99.0394541
+        ],
+        [
+          19.6552972,
+          -99.0397589
+        ],
+        [
+          19.6549073,
+          -99.0398616
+        ],
+        [
+          19.6545986,
+          -99.0399148
+        ],
+        [
+          19.6541916,
+          -99.0399851
+        ],
+        [
+          19.6536824,
+          -99.0400362
+        ],
+        [
+          19.6529681,
+          -99.0400529
+        ],
+        [
+          19.6528433,
+          -99.0400447
+        ],
+        [
+          19.6527561,
+          -99.040008
+        ],
+        [
+          19.652693,
+          -99.0399677
+        ],
+        [
+          19.6526134,
+          -99.0398946
+        ],
+        [
+          19.6525033,
+          -99.0397572
+        ],
+        [
+          19.6524764,
+          -99.0396377
+        ],
+        [
+          19.6524467,
+          -99.039506
+        ],
+        [
+          19.6523496,
+          -99.0390931
+        ],
+        [
+          19.6522549,
+          -99.0386899
+        ],
+        [
+          19.6521541,
+          -99.0382611
+        ],
+        [
+          19.6520223,
+          -99.0377476
+        ],
+        [
+          19.6517959,
+          -99.0367748
+        ],
+        [
+          19.650402,
+          -99.0371313
+        ],
+        [
+          19.6499803,
+          -99.0372445
+        ],
+        [
+          19.6493453,
+          -99.0374169
+        ],
+        [
+          19.6489676,
+          -99.0375193
+        ],
+        [
+          19.6489307,
+          -99.0375293
+        ],
+        [
+          19.6488724,
+          -99.0375363
+        ],
+        [
+          19.6488131,
+          -99.037537
+        ],
+        [
+          19.6487246,
+          -99.0375102
+        ],
+        [
+          19.6486489,
+          -99.0375048
+        ],
+        [
+          19.6485454,
+          -99.0375518
+        ],
+        [
+          19.6483411,
+          -99.0376258
+        ],
+        [
+          19.6468048,
+          -99.0381344
+        ],
+        [
+          19.6467583,
+          -99.0381478
+        ],
+        [
+          19.6465938,
+          -99.0381954
+        ],
+        [
+          19.6465472,
+          -99.0382089
+        ],
+        [
+          19.6465007,
+          -99.0382653
+        ],
+        [
+          19.6453389,
+          -99.0385617
+        ],
+        [
+          19.6438491,
+          -99.0389417
+        ],
+        [
+          19.6437644,
+          -99.0389285
+        ],
+        [
+          19.6437293,
+          -99.0389382
+        ],
+        [
+          19.6433213,
+          -99.039033
+        ],
+        [
+          19.6429604,
+          -99.0391182
+        ],
+        [
+          19.6423877,
+          -99.0392534
+        ],
+        [
+          19.6423794,
+          -99.0393127
+        ],
+        [
+          19.6423562,
+          -99.0393474
+        ],
+        [
+          19.6423211,
+          -99.0393682
+        ],
+        [
+          19.6422772,
+          -99.0393705
+        ],
+        [
+          19.6422373,
+          -99.0393507
+        ],
+        [
+          19.6419814,
+          -99.0393412
+        ],
+        [
+          19.641769,
+          -99.0393212
+        ],
+        [
+          19.6415917,
+          -99.0392861
+        ],
+        [
+          19.6410572,
+          -99.0391085
+        ],
+        [
+          19.6404744,
+          -99.038877
+        ],
+        [
+          19.6403691,
+          -99.038827
+        ],
+        [
+          19.6403216,
+          -99.0388097
+        ],
+        [
+          19.6402663,
+          -99.0387945
+        ],
+        [
+          19.6400821,
+          -99.0387768
+        ],
+        [
+          19.639936,
+          -99.0387678
+        ],
+        [
+          19.6398116,
+          -99.0387629
+        ],
+        [
+          19.6388995,
+          -99.0388492
+        ],
+        [
+          19.6386811,
+          -99.0388685
+        ],
+        [
+          19.6380004,
+          -99.0389434
+        ],
+        [
+          19.6376224,
+          -99.0389752
+        ],
+        [
+          19.6376047,
+          -99.0389265
+        ],
+        [
+          19.6375694,
+          -99.0388902
+        ],
+        [
+          19.6375078,
+          -99.0388747
+        ],
+        [
+          19.6374156,
+          -99.0379263
+        ],
+        [
+          19.6373981,
+          -99.0377462
+        ],
+        [
+          19.6373314,
+          -99.0370601
+        ],
+        [
+          19.6373109,
+          -99.0368488
+        ],
+        [
+          19.6372949,
+          -99.0366851
+        ],
+        [
+          19.6372805,
+          -99.0365367
+        ],
+        [
+          19.6372778,
+          -99.0365093
+        ],
+        [
+          19.637228,
+          -99.035997
+        ],
+        [
+          19.6371698,
+          -99.0353984
+        ],
+        [
+          19.6371513,
+          -99.0352075
+        ],
+        [
+          19.6371437,
+          -99.0351292
+        ],
+        [
+          19.6368389,
+          -99.0351922
+        ]
+      ],
+      "streets": [
+        "Calle Valle San Gabriel",
+        "Sin nombre en OSM",
+        "Calle Valle San Uriel",
+        "Calle Valle de San Miguel",
+        "Sin nombre en OSM",
+        "Calle Valle de San Miguel",
+        "Avenida Jardines Botánicos",
+        "Glorieta Jardines",
+        "Boulevard Jardines",
+        "Sin nombre en OSM"
+      ],
+      "classes_km": {
+        "residential": 2.0641906770584653,
+        "tertiary": 0.8461979884297075,
+        "path": 0.2472423113147994,
+        "footway": 0.03452813629889379
+      }
+    },
+    {
+      "from_id": "23",
+      "to_id": "24",
+      "km": 1.7184545688063235,
+      "walk_min": 29.459221179536975,
+      "walk_fast_min": 25.776818532094854,
+      "walk_slow_min": 34.36909137612647,
+      "arrival_elapsed_min": 894.4566101803786,
+      "stop_min": 0,
+      "coords": [
+        [
+          19.6368389,
+          -99.0351922
+        ],
+        [
+          19.6371437,
+          -99.0351292
+        ],
+        [
+          19.6370974,
+          -99.0346524
+        ],
+        [
+          19.6370535,
+          -99.034202
+        ],
+        [
+          19.6369983,
+          -99.0336346
+        ],
+        [
+          19.6369809,
+          -99.0334552
+        ],
+        [
+          19.636944,
+          -99.0330757
+        ],
+        [
+          19.6368922,
+          -99.0325432
+        ],
+        [
+          19.6368616,
+          -99.032228
+        ],
+        [
+          19.6368349,
+          -99.031954
+        ],
+        [
+          19.6368033,
+          -99.0316286
+        ],
+        [
+          19.6367684,
+          -99.03127
+        ],
+        [
+          19.63673,
+          -99.0308748
+        ],
+        [
+          19.6367142,
+          -99.0307123
+        ],
+        [
+          19.6366801,
+          -99.0303613
+        ],
+        [
+          19.6366565,
+          -99.030119
+        ],
+        [
+          19.6366331,
+          -99.0298787
+        ],
+        [
+          19.6366369,
+          -99.0293756
+        ],
+        [
+          19.6366595,
+          -99.0293019
+        ],
+        [
+          19.6366692,
+          -99.0292031
+        ],
+        [
+          19.6368144,
+          -99.028883
+        ],
+        [
+          19.6368665,
+          -99.0287851
+        ],
+        [
+          19.6367562,
+          -99.0286137
+        ],
+        [
+          19.6365953,
+          -99.0285716
+        ],
+        [
+          19.6364591,
+          -99.0285106
+        ],
+        [
+          19.6354853,
+          -99.0280294
+        ],
+        [
+          19.6352717,
+          -99.0279188
+        ],
+        [
+          19.6351503,
+          -99.0278551
+        ],
+        [
+          19.6350597,
+          -99.0278051
+        ],
+        [
+          19.6349252,
+          -99.0279048
+        ],
+        [
+          19.6349077,
+          -99.0278565
+        ],
+        [
+          19.6348747,
+          -99.0278194
+        ],
+        [
+          19.6348398,
+          -99.0278008
+        ],
+        [
+          19.6347893,
+          -99.0277926
+        ],
+        [
+          19.6347311,
+          -99.0278111
+        ],
+        [
+          19.6346593,
+          -99.0278297
+        ],
+        [
+          19.6344535,
+          -99.0278977
+        ],
+        [
+          19.634546,
+          -99.0278311
+        ],
+        [
+          19.6336056,
+          -99.0264135
+        ],
+        [
+          19.6339845,
+          -99.0261389
+        ],
+        [
+          19.6343394,
+          -99.0258749
+        ],
+        [
+          19.6347043,
+          -99.0256013
+        ],
+        [
+          19.6350743,
+          -99.0253331
+        ],
+        [
+          19.6354687,
+          -99.0250365
+        ],
+        [
+          19.6355085,
+          -99.0249723
+        ],
+        [
+          19.6358554,
+          -99.0242644
+        ],
+        [
+          19.6359302,
+          -99.0241241
+        ],
+        [
+          19.6359509,
+          -99.0240684
+        ],
+        [
+          19.6360209,
+          -99.0239281
+        ],
+        [
+          19.6360925,
+          -99.0237794
+        ],
+        [
+          19.6361466,
+          -99.0236476
+        ],
+        [
+          19.6360591,
+          -99.0235195
+        ],
+        [
+          19.6358659,
+          -99.0232207
+        ]
+      ],
+      "streets": [
+        "Sin nombre en OSM",
+        "Boulevard Jardines",
+        "Calle Jardín De Aranjuez",
+        "Boulevard Jardines",
+        "Calle Jardines del Real",
+        "Avenida Bosques de Ozumbilla",
+        "Sin nombre en OSM",
+        "Avenida Bosques de Ozumbilla",
+        "De los Lirios",
+        "Avenida de las Rosas",
+        "Calle Orquídeas"
+      ],
+      "classes_km": {
+        "footway": 0.09425160033508309,
+        "tertiary": 0.6945546356680316,
+        "residential": 0.85952408801934,
+        "secondary": 0.030664759556054834
+      }
+    },
+    {
+      "from_id": "24",
+      "to_id": "25",
+      "km": 1.5635030788377366,
+      "walk_min": 26.802909922932628,
+      "walk_fast_min": 23.45254618256605,
+      "walk_slow_min": 31.270061576754735,
+      "arrival_elapsed_min": 921.2595201033112,
+      "stop_min": 0,
+      "coords": [
+        [
+          19.6358659,
+          -99.0232207
+        ],
+        [
+          19.6357734,
+          -99.0230698
+        ],
+        [
+          19.6354532,
+          -99.0232436
+        ],
+        [
+          19.635371,
+          -99.0232926
+        ],
+        [
+          19.6352517,
+          -99.0233543
+        ],
+        [
+          19.634967,
+          -99.0235055
+        ],
+        [
+          19.634576,
+          -99.0237098
+        ],
+        [
+          19.6343585,
+          -99.0238354
+        ],
+        [
+          19.6341991,
+          -99.0240026
+        ],
+        [
+          19.6340938,
+          -99.0241324
+        ],
+        [
+          19.6340156,
+          -99.0242474
+        ],
+        [
+          19.6339304,
+          -99.0244454
+        ],
+        [
+          19.6338893,
+          -99.0245358
+        ],
+        [
+          19.6337118,
+          -99.0249254
+        ],
+        [
+          19.6334907,
+          -99.025404
+        ],
+        [
+          19.6332633,
+          -99.0258975
+        ],
+        [
+          19.6330625,
+          -99.026324
+        ],
+        [
+          19.6329993,
+          -99.0263428
+        ],
+        [
+          19.6329564,
+          -99.0263481
+        ],
+        [
+          19.6329059,
+          -99.0263334
+        ],
+        [
+          19.6328339,
+          -99.0262932
+        ],
+        [
+          19.6326182,
+          -99.0247805
+        ],
+        [
+          19.6325568,
+          -99.0248123
+        ],
+        [
+          19.6324839,
+          -99.0248465
+        ],
+        [
+          19.6324265,
+          -99.0248941
+        ],
+        [
+          19.6324025,
+          -99.0247333
+        ],
+        [
+          19.6321546,
+          -99.0228834
+        ],
+        [
+          19.6320408,
+          -99.0221006
+        ],
+        [
+          19.6317243,
+          -99.0202572
+        ],
+        [
+          19.6316275,
+          -99.0197055
+        ],
+        [
+          19.6313457,
+          -99.0198573
+        ],
+        [
+          19.6315398,
+          -99.0210678
+        ],
+        [
+          19.6313681,
+          -99.0211685
+        ],
+        [
+          19.6312688,
+          -99.0212191
+        ],
+        [
+          19.6311048,
+          -99.0213027
+        ],
+        [
+          19.630997,
+          -99.0213576
+        ],
+        [
+          19.6308466,
+          -99.0210646
+        ]
+      ],
+      "streets": [
+        "Calle Orquídeas",
+        "Avenida de los Tulipanes",
+        "Avenida Mexiquense",
+        "Calle Bosques de Italia",
+        "Avenida Mexiquense",
+        "Calle Felipe Villanueva",
+        "Calle Abraham González",
+        "Sin nombre en OSM"
+      ],
+      "classes_km": {
+        "residential": 0.675126249279082,
+        "secondary": 0.7458766485561408,
+        "footway": 0.10251780844362984
+      }
+    },
+    {
+      "from_id": "25",
+      "to_id": "26",
+      "km": 0.5729649370278502,
+      "walk_min": 9.822256063334574,
+      "walk_fast_min": 8.594474055417754,
+      "walk_slow_min": 11.459298740557005,
+      "arrival_elapsed_min": 931.0817761666457,
+      "stop_min": 0,
+      "coords": [
+        [
+          19.6308466,
+          -99.0210646
+        ],
+        [
+          19.630997,
+          -99.0213576
+        ],
+        [
+          19.6310459,
+          -99.0214529
+        ],
+        [
+          19.6311232,
+          -99.0216204
+        ],
+        [
+          19.6307736,
+          -99.0217966
+        ],
+        [
+          19.6306479,
+          -99.02186
+        ],
+        [
+          19.6305441,
+          -99.0219123
+        ],
+        [
+          19.6304091,
+          -99.0219804
+        ],
+        [
+          19.630038,
+          -99.0221654
+        ],
+        [
+          19.6299996,
+          -99.0220855
+        ],
+        [
+          19.6296363,
+          -99.0213003
+        ],
+        [
+          19.6292562,
+          -99.0214921
+        ],
+        [
+          19.6290975,
+          -99.0211634
+        ],
+        [
+          19.6290542,
+          -99.0210738
+        ],
+        [
+          19.6289699,
+          -99.0211191
+        ],
+        [
+          19.6279206,
+          -99.021683
+        ],
+        [
+          19.6278815,
+          -99.0216056
+        ]
+      ],
+      "streets": [
+        "Sin nombre en OSM",
+        "Calle Jesús García",
+        "Circuito Sector 35",
+        "Calle Felipe Villanueva",
+        "Calle Plan de San Luis"
+      ],
+      "classes_km": {
+        "footway": 0.06583315137499318,
+        "residential": 0.33968204059560236,
+        "secondary": 0.14126948918889543
+      }
+    },
+    {
+      "from_id": "26",
+      "to_id": "27",
+      "km": 0.29959999426687206,
+      "walk_min": 5.135999901717806,
+      "walk_fast_min": 4.493999914003081,
+      "walk_slow_min": 5.9919998853374405,
+      "arrival_elapsed_min": 936.2177760683635,
+      "stop_min": 0,
+      "coords": [
+        [
+          19.6278815,
+          -99.0216056
+        ],
+        [
+          19.6279206,
+          -99.021683
+        ],
+        [
+          19.6284203,
+          -99.0227294
+        ],
+        [
+          19.6290064,
+          -99.0238726
+        ]
+      ],
+      "streets": [
+        "Calle Plan de San Luis"
+      ],
+      "classes_km": {
+        "residential": 0.26832466893708495
+      }
+    },
+    {
+      "from_id": "27",
+      "to_id": "29",
+      "km": 0.6362451161520805,
+      "walk_min": 10.907059134035665,
+      "walk_fast_min": 9.543676742281207,
+      "walk_slow_min": 12.72490232304161,
+      "arrival_elapsed_min": 947.1248352023991,
+      "stop_min": 0,
+      "coords": [
+        [
+          19.6290064,
+          -99.0238726
+        ],
+        [
+          19.6292302,
+          -99.024334
+        ],
+        [
+          19.6293197,
+          -99.0245183
+        ],
+        [
+          19.629324,
+          -99.0246378
+        ],
+        [
+          19.6292815,
+          -99.0247189
+        ],
+        [
+          19.6292093,
+          -99.0247615
+        ],
+        [
+          19.6290975,
+          -99.0247746
+        ],
+        [
+          19.6289125,
+          -99.0246891
+        ],
+        [
+          19.6288424,
+          -99.0246827
+        ],
+        [
+          19.628709,
+          -99.0247189
+        ],
+        [
+          19.6286509,
+          -99.0247658
+        ],
+        [
+          19.6286258,
+          -99.024819
+        ],
+        [
+          19.6285987,
+          -99.0249084
+        ],
+        [
+          19.6297315,
+          -99.0255012
+        ],
+        [
+          19.6295483,
+          -99.0258823
+        ],
+        [
+          19.6293688,
+          -99.0262619
+        ],
+        [
+          19.6293206,
+          -99.0263554
+        ],
+        [
+          19.6291926,
+          -99.0266343
+        ],
+        [
+          19.6289955,
+          -99.0270511
+        ],
+        [
+          19.6289211,
+          -99.0272084
+        ],
+        [
+          19.6290345,
+          -99.0274408
+        ],
+        [
+          19.6290565,
+          -99.0274665
+        ],
+        [
+          19.6290894,
+          -99.0274782
+        ],
+        [
+          19.629118,
+          -99.0274782
+        ],
+        [
+          19.629151,
+          -99.0274642
+        ],
+        [
+          19.6291884,
+          -99.0275599
+        ],
+        [
+          19.6293574,
+          -99.0276495
+        ]
+      ],
+      "streets": [
+        "Calle Plan de San Luis",
+        "Calle Bosques de Polonia",
+        "Calle Bosques de Alemania",
+        "Sin nombre en OSM"
+      ],
+      "classes_km": {
+        "residential": 0.5303354567271478,
+        "footway": 0.07388350163002104
+      }
+    },
+    {
+      "from_id": "29",
+      "to_id": "28",
+      "km": 1.7135466398918722,
+      "walk_min": 29.375085255289235,
+      "walk_fast_min": 25.70319959837808,
+      "walk_slow_min": 34.27093279783744,
+      "arrival_elapsed_min": 976.4999204576884,
+      "stop_min": 0,
+      "coords": [
+        [
+          19.6293574,
+          -99.0276495
+        ],
+        [
+          19.6293146,
+          -99.0277518
+        ],
+        [
+          19.629279,
+          -99.027837
+        ],
+        [
+          19.6292472,
+          -99.0278204
+        ],
+        [
+          19.6292368,
+          -99.0279312
+        ],
+        [
+          19.6292236,
+          -99.0279755
+        ],
+        [
+          19.6291506,
+          -99.0280114
+        ],
+        [
+          19.629156,
+          -99.028024
+        ],
+        [
+          19.6291573,
+          -99.0280378
+        ],
+        [
+          19.6291543,
+          -99.0280512
+        ],
+        [
+          19.6291474,
+          -99.028063
+        ],
+        [
+          19.6291373,
+          -99.0280717
+        ],
+        [
+          19.6291251,
+          -99.0280765
+        ],
+        [
+          19.6291121,
+          -99.0280769
+        ],
+        [
+          19.6290996,
+          -99.0280728
+        ],
+        [
+          19.6291114,
+          -99.028132
+        ],
+        [
+          19.6291243,
+          -99.0281602
+        ],
+        [
+          19.6291466,
+          -99.028209
+        ],
+        [
+          19.6293424,
+          -99.0285102
+        ],
+        [
+          19.6294359,
+          -99.0286388
+        ],
+        [
+          19.6293833,
+          -99.0286753
+        ],
+        [
+          19.6290419,
+          -99.0289141
+        ],
+        [
+          19.6287009,
+          -99.0291462
+        ],
+        [
+          19.6286556,
+          -99.0291786
+        ],
+        [
+          19.628374,
+          -99.029377
+        ],
+        [
+          19.628274,
+          -99.0294486
+        ],
+        [
+          19.6280344,
+          -99.0296384
+        ],
+        [
+          19.6282709,
+          -99.0299993
+        ],
+        [
+          19.6284941,
+          -99.0303489
+        ],
+        [
+          19.6286381,
+          -99.0305568
+        ],
+        [
+          19.6287247,
+          -99.0307052
+        ],
+        [
+          19.6281172,
+          -99.0311372
+        ],
+        [
+          19.6281642,
+          -99.0312141
+        ],
+        [
+          19.6283193,
+          -99.0314755
+        ],
+        [
+          19.6283658,
+          -99.0315002
+        ],
+        [
+          19.6285275,
+          -99.0317514
+        ],
+        [
+          19.6285913,
+          -99.0318505
+        ],
+        [
+          19.6287107,
+          -99.0320399
+        ],
+        [
+          19.6286744,
+          -99.0320661
+        ],
+        [
+          19.6285799,
+          -99.0321356
+        ],
+        [
+          19.6287338,
+          -99.032384
+        ],
+        [
+          19.6285423,
+          -99.0325271
+        ],
+        [
+          19.628316,
+          -99.032683
+        ],
+        [
+          19.628366,
+          -99.0327399
+        ],
+        [
+          19.6284042,
+          -99.0327916
+        ],
+        [
+          19.6284264,
+          -99.0328464
+        ],
+        [
+          19.6285857,
+          -99.0329193
+        ],
+        [
+          19.6287798,
+          -99.0332039
+        ],
+        [
+          19.6288302,
+          -99.0332122
+        ],
+        [
+          19.6288755,
+          -99.0332369
+        ],
+        [
+          19.6289113,
+          -99.0332755
+        ],
+        [
+          19.628934,
+          -99.0333239
+        ],
+        [
+          19.6289411,
+          -99.0333812
+        ],
+        [
+          19.6289298,
+          -99.0334376
+        ],
+        [
+          19.6289015,
+          -99.0334869
+        ],
+        [
+          19.6288593,
+          -99.0335233
+        ],
+        [
+          19.6289027,
+          -99.0335733
+        ],
+        [
+          19.6290054,
+          -99.0336277
+        ],
+        [
+          19.6288761,
+          -99.0338995
+        ],
+        [
+          19.6287042,
+          -99.0342612
+        ],
+        [
+          19.6290592,
+          -99.0344517
+        ],
+        [
+          19.629445,
+          -99.0346594
+        ],
+        [
+          19.6292789,
+          -99.035046
+        ],
+        [
+          19.6292597,
+          -99.0350795
+        ],
+        [
+          19.6291362,
+          -99.0353383
+        ],
+        [
+          19.6290989,
+          -99.0354165
+        ],
+        [
+          19.628912,
+          -99.0358082
+        ],
+        [
+          19.6288315,
+          -99.0359877
+        ],
+        [
+          19.628737,
+          -99.0361982
+        ],
+        [
+          19.6287053,
+          -99.0362591
+        ],
+        [
+          19.6285407,
+          -99.036576
+        ],
+        [
+          19.6283662,
+          -99.0369648
+        ],
+        [
+          19.6282676,
+          -99.0371846
+        ],
+        [
+          19.6279846,
+          -99.0378153
+        ],
+        [
+          19.6279217,
+          -99.0379554
+        ],
+        [
+          19.627837,
+          -99.0381279
+        ],
+        [
+          19.6277373,
+          -99.038331
+        ],
+        [
+          19.6277198,
+          -99.0383614
+        ],
+        [
+          19.6275543,
+          -99.0387264
+        ],
+        [
+          19.6273713,
+          -99.0391167
+        ],
+        [
+          19.6272392,
+          -99.0394158
+        ],
+        [
+          19.6268819,
+          -99.0401236
+        ]
+      ],
+      "streets": [
+        "Sin nombre en OSM",
+        "Calle Bosques de Portugal",
+        "Sin nombre en OSM",
+        "Calle Bosques de México",
+        "Calle Bosques de la India",
+        "Calle Bosques Nipones",
+        "Sin nombre en OSM",
+        "Calle Bosques de Ozumbilla",
+        "Sin nombre en OSM",
+        "Calle Bosques de Ozumbilla",
+        "Calle Bosque de los Pirules",
+        "Sin nombre en OSM",
+        "Primera Cerrada de Bugambilias",
+        "Calle Bosque de las Bugambilias",
+        "Calle Bosque de los Cedros"
+      ],
+      "classes_km": {
+        "footway": 0.3798448592173908,
+        "residential": 1.0267722206366994,
+        "tertiary": 0.22833878269184416,
+        "secondary": 0.07369219969917502
+      }
+    },
+    {
+      "from_id": "28",
+      "to_id": "30",
+      "km": 0.6984179568013594,
+      "walk_min": 11.972879259451876,
+      "walk_fast_min": 10.476269352020392,
+      "walk_slow_min": 13.968359136027189,
+      "arrival_elapsed_min": 988.4727997171403,
+      "stop_min": 0,
+      "coords": [
+        [
+          19.6268819,
+          -99.0401236
+        ],
+        [
+          19.6255428,
+          -99.0394284
+        ],
+        [
+          19.6251378,
+          -99.0392155
+        ],
+        [
+          19.6247317,
+          -99.0390228
+        ],
+        [
+          19.623388,
+          -99.0382572
+        ],
+        [
+          19.6233164,
+          -99.0382218
+        ],
+        [
+          19.6232191,
+          -99.0381737
+        ],
+        [
+          19.6231091,
+          -99.0381193
+        ],
+        [
+          19.622733,
+          -99.0379334
+        ],
+        [
+          19.6223438,
+          -99.037741
+        ],
+        [
+          19.6222791,
+          -99.0377091
+        ],
+        [
+          19.6221389,
+          -99.0376397
+        ],
+        [
+          19.6217188,
+          -99.0374321
+        ],
+        [
+          19.6214063,
+          -99.0372597
+        ]
+      ],
+      "streets": [
+        "Calle Bosque de los Cipreses"
+      ],
+      "classes_km": {
+        "tertiary": 0.678886522630864
+      }
+    }
+  ],
+  "total_km": 57.660913316833174,
+  "stops_min": 0,
+  "elapsed_min": 988.4727997171403,
+  "offset_max_m": 87.51088247405806,
+  "direct_sexta_portugal_km": 1.3037027418926497,
+  "assumptions": {
+    "speed_kmh": 3.5,
+    "band_kmh": [
+      3,
+      4
+    ],
+    "stop_min": 0,
+    "food_rest_buffer_min": 0,
+    "network": "OSM, sin autopistas, troncales, rampas *_link ni accesos privados/prohibidos; penalización de vías principales. No valida banquetas ni seguridad."
+  },
+  "metadata": {
+    "title": "Caminata de regeneración",
+    "prepared_on": "2026-11-30",
+    "attribution": "© OpenStreetMap contributors",
+    "attribution_url": "https://www.openstreetmap.org/copyright",
+    "note": "Propuesta de recorrido sobre cartografía OSM. Las referencias y el orden corresponden al visor aprobado. Los puntos son de paso, sin estancias programadas; requiere revisión de accesos y banquetas en campo.",
+    "sources": [
+      "https://tecamac.gob.mx/docs/2025/Homepage/UBICACIONES%20CASILLAS.pdf",
+      "https://tecamac.gob.mx/pdfs/carousel/6aff9a0546fa7.pdf",
+      "https://cgproteccioncivil.edomex.gob.mx/sites/cgproteccioncivil.edomex.gob.mx/files/files/que%20ofrecemos_pdf/refugios%20temporales/RT/Tecamac.pdf",
+      "https://www.ieem.org.mx/eleccion-poder-judicial-2025/docs/encarte_025.pdf",
+      "https://www.bancoppel.com/pdf/corresponsales.pdf",
+      "https://tallercapital.mx/proyectos/parque-lineal-tecamac/"
+    ]
+  }
+}

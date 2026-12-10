@@ -2,6 +2,9 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import supabase, { supabaseStorage as supabaseAdmin } from '../supabase/client';
 import MapTerritorial from '../map/MapTerritorial';
+import CaminataRegeneracionPanel from '../componentes/CaminataRegeneracionPanel';
+import useCaminataSelection from '../hooks/useCaminataSelection';
+import { CAMINATA_MODE } from '../utils/caminataRegeneracion';
 import ToggleStatusButtonCP from './ToggleStatusButtonCP';
 import AFILIACION from '../data/afiliacion.json';
 import { backendFetch } from '../utils/backendFetch';
@@ -367,6 +370,28 @@ const Coordinador = () => {
   const [loadingSecInfo, setLoadingSecInfo]     = useState(false);
   const [focusCoords, setFocusCoords]           = useState(null);
   const [electoralMode, setElectoralMode]       = useState(null);
+  const caminata = useCaminataSelection();
+  const isCaminata = electoralMode === CAMINATA_MODE;
+  const selectCaminataPoint = id => {
+    caminata.selectPoint(id);
+    if (isMobile && sheetSnap === 'full') setSheetSnap('half');
+  };
+  const showCaminata = () => {
+    caminata.showAll();
+    if (isMobile && sheetSnap === 'full') setSheetSnap('half');
+  };
+  const changeCaminataDay = day => {
+    caminata.changeDay(day);
+    if (isMobile && sheetSnap === 'full') setSheetSnap('half');
+  };
+  const handleLayerChange = mode => {
+    if (mode === CAMINATA_MODE) {
+      caminata.showAll();
+      setLeftPanelOpen(true);
+      if (isMobile) setSheetSnap('half');
+    }
+    setElectoralMode(mode);
+  };
   const [mobilizerProgress, setMobilizerProgress] = useState({ bySection: {}, total: null, loaded: false, error: null });
   const [mobilizerRefresh, setMobilizerRefresh] = useState(0);
 
@@ -844,7 +869,7 @@ const Coordinador = () => {
 
   // ── Estadísticas electorales — escopo sector SP ───────────────────────────
   const electoralStats = useMemo(() => {
-    if (!electoralMode || electoralMode === 'semaforo_cred' || electoralMode === 'semaforo_mercado') return null;
+    if (!electoralMode || electoralMode === CAMINATA_MODE || electoralMode === 'semaforo_cred' || electoralMode === 'semaforo_mercado') return null;
     const isIEEM     = electoralMode === 'ayu_2021_ieem';
     const is2024IEEM = electoralMode === 'ayu_2024_ieem';
     const isSenado   = electoralMode === 'senado_2024';
@@ -1115,26 +1140,26 @@ const Coordinador = () => {
                 const afRows = AFILIACION.filter(r => Number(r.sp) === Number(user.poligono));
                 if (!afRows.length) return null;
 
-                const totEntregadas  = afRows.reduce((s, r) => s + (r.entregadas_sp || 0), 0);
+                const totImpresas  = afRows.reduce((s, r) => s + (r.impresiones || 0), 0);
                 const totComprobadas = afRows.reduce((s, r) => s + ((comprobadasMongo[r.seccion] ?? r.comprobadas) || 0), 0)
                                      + (comprobadasSp0[user.poligono] ?? 0);
                 const totAfiliados   = afRows.reduce((s, r) => s + (r.afiliados     || 0), 0);
-                const pct    = totEntregadas > 0 ? (totComprobadas / totEntregadas) * 100 : 0;
-                const noData = totEntregadas === 0;
+                const pct    = totImpresas > 0 ? (totComprobadas / totImpresas) * 100 : 0;
+                const noData = totImpresas === 0;
 
                 const semaforoColor = p => p >= 90 ? '#16A34A' : p >= 75 ? '#65A30D' : p >= 50 ? '#CA8A04' : p >= 25 ? '#EA580C' : '#DC2626';
-                const semaforoLabel = (p, nd) => nd ? 'Sin entregas' : p >= 90 ? 'Excelente' : p >= 75 ? 'Bien' : p >= 50 ? 'Regular' : p >= 25 ? 'Bajo' : 'Crítico';
+                const semaforoLabel = (p, nd) => nd ? 'Sin impresiones' : p >= 90 ? 'Excelente' : p >= 75 ? 'Bien' : p >= 50 ? 'Regular' : p >= 25 ? 'Bajo' : 'Crítico';
                 const barColor    = noData ? '#9CA3AF' : semaforoColor(pct);
                 const statusLabel = semaforoLabel(pct, noData);
 
                 const breakdown = afRows
-                  .filter(r => (r.entregadas_sp || 0) > 0)
+                  .filter(r => (r.impresiones || 0) > 0)
                   .map(r => ({
                     label: `Sec. ${r.seccion}`,
                     key:   r.seccion,
-                    entregadas_sp: r.entregadas_sp,
+                    impresiones: r.impresiones,
                     comprobadas:   comprobadasMongo[r.seccion] ?? r.comprobadas,
-                    pct: ((comprobadasMongo[r.seccion] ?? r.comprobadas) / r.entregadas_sp) * 100,
+                    pct: ((comprobadasMongo[r.seccion] ?? r.comprobadas) / r.impresiones) * 100,
                   }))
                   .sort((a, b) => a.pct - b.pct);
 
@@ -1145,7 +1170,7 @@ const Coordinador = () => {
                       <div className="flex items-center justify-between gap-2 mb-1.5">
                         <div>
                           <p className="text-[10px] font-black uppercase tracking-[0.18em] text-slate-400 leading-none mb-1">Entrega de credenciales</p>
-                          <p className="text-sm font-bold text-slate-800">Entregadas SP vs Comprobadas</p>
+                          <p className="text-sm font-bold text-slate-800">Total de credenciales vs Comprobadas</p>
                         </div>
                         <span className="text-xs font-bold px-2.5 py-1 rounded-full whitespace-nowrap flex-shrink-0 text-white"
                           style={{ backgroundColor: barColor }}>{statusLabel}</span>
@@ -1164,8 +1189,8 @@ const Coordinador = () => {
                           <p className="text-xl font-black tabular-nums text-slate-700">{fmt(totAfiliados)}</p>
                         </div>
                         <div className="bg-amber-50 rounded-xl p-3 text-center border border-amber-100">
-                          <p className="text-[10px] font-bold uppercase tracking-widest text-amber-500 leading-none mb-1.5">Entregadas al SP</p>
-                          <p className="text-xl font-black tabular-nums text-amber-700">{fmt(totEntregadas)}</p>
+                          <p className="text-[10px] font-bold uppercase tracking-widest text-amber-500 leading-none mb-1.5">Total de credenciales</p>
+                          <p className="text-xl font-black tabular-nums text-amber-700">{fmt(totImpresas)}</p>
                         </div>
                         <div className="bg-emerald-50 rounded-xl p-3 text-center border border-emerald-100">
                           <p className="text-[10px] font-bold uppercase tracking-widest text-emerald-600 leading-none mb-1.5">Comprobadas</p>
@@ -1188,7 +1213,7 @@ const Coordinador = () => {
                               style={{ width: `${Math.min(pct, 100)}%`, backgroundColor: barColor }} />
                           </div>
                           <p className="text-xs text-slate-400 text-center mt-1.5">
-                            {fmt(totComprobadas)} comprobadas de {fmt(totEntregadas)} entregadas al SP
+                            {fmt(totComprobadas)} comprobadas de {fmt(totImpresas)} impresas en total
                           </p>
                         </div>
                       )}
@@ -1444,14 +1469,14 @@ const Coordinador = () => {
                 {(() => {
                   const afRows = AFILIACION.filter(r => Number(r.sp) === Number(user.poligono));
                   if (!afRows.length) return null;
-                  const totEntregadas  = afRows.reduce((s, r) => s + (r.entregadas_sp || 0), 0);
+                  const totImpresas  = afRows.reduce((s, r) => s + (r.impresiones || 0), 0);
                   const totComprobadas = afRows.reduce((s, r) => s + ((comprobadasMongo[r.seccion] ?? r.comprobadas) || 0), 0)
                                        + (comprobadasSp0[user.poligono] ?? 0);
                   const totAfiliados   = afRows.reduce((s, r) => s + (r.afiliados     || 0), 0);
-                  const pct    = totEntregadas > 0 ? (totComprobadas / totEntregadas) * 100 : 0;
-                  const noData = totEntregadas === 0;
+                  const pct    = totImpresas > 0 ? (totComprobadas / totImpresas) * 100 : 0;
+                  const noData = totImpresas === 0;
                   const semColor = p => p >= 90 ? '#16A34A' : p >= 75 ? '#65A30D' : p >= 50 ? '#CA8A04' : p >= 25 ? '#EA580C' : '#DC2626';
-                  const semLabel = (p, nd) => nd ? 'Sin entregas' : p >= 90 ? 'Excelente' : p >= 75 ? 'Bien' : p >= 50 ? 'Regular' : p >= 25 ? 'Bajo' : 'Crítico';
+                  const semLabel = (p, nd) => nd ? 'Sin impresiones' : p >= 90 ? 'Excelente' : p >= 75 ? 'Bien' : p >= 50 ? 'Regular' : p >= 25 ? 'Bajo' : 'Crítico';
                   const barColor = noData ? '#9CA3AF' : semColor(pct);
                   return (
                     <div className="bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden">
@@ -1459,7 +1484,7 @@ const Coordinador = () => {
                         <div className="flex items-center justify-between gap-2 mb-1.5">
                           <div>
                             <p className="text-[10px] font-black uppercase tracking-[0.18em] text-slate-400 leading-none mb-1">Entrega de credenciales</p>
-                            <p className="text-sm font-bold text-slate-800">Entregadas SP vs Comprobadas</p>
+                            <p className="text-sm font-bold text-slate-800">Total de credenciales vs Comprobadas</p>
                           </div>
                           <span className="text-xs font-bold px-2.5 py-1 rounded-full whitespace-nowrap flex-shrink-0 text-white"
                             style={{ backgroundColor: barColor }}>{semLabel(pct, noData)}</span>
@@ -1476,8 +1501,8 @@ const Coordinador = () => {
                             <p className="text-xl font-black tabular-nums text-slate-700">{fmt(totAfiliados)}</p>
                           </div>
                           <div className="bg-amber-50 rounded-xl p-3 text-center border border-amber-100">
-                            <p className="text-[10px] font-bold uppercase tracking-widest text-amber-500 leading-none mb-1.5">Entregadas al SP</p>
-                            <p className="text-xl font-black tabular-nums text-amber-700">{fmt(totEntregadas)}</p>
+                            <p className="text-[10px] font-bold uppercase tracking-widest text-amber-500 leading-none mb-1.5">Total de credenciales</p>
+                            <p className="text-xl font-black tabular-nums text-amber-700">{fmt(totImpresas)}</p>
                           </div>
                           <div className="bg-emerald-50 rounded-xl p-3 text-center border border-emerald-100">
                             <p className="text-[10px] font-bold uppercase tracking-widest text-emerald-600 leading-none mb-1.5">Comprobadas</p>
@@ -1495,7 +1520,7 @@ const Coordinador = () => {
                               <div className="h-full rounded-full transition-all duration-700" style={{ width: `${Math.min(pct, 100)}%`, backgroundColor: barColor }} />
                             </div>
                             <p className="text-xs text-slate-400 text-center mt-1.5">
-                              {fmt(totComprobadas)} comprobadas de {fmt(totEntregadas)} entregadas al SP
+                              {fmt(totComprobadas)} comprobadas de {fmt(totImpresas)} impresas en total
                             </p>
                           </div>
                         )}
@@ -1675,7 +1700,7 @@ const Coordinador = () => {
                   secciones={seccionesSector}
                   fraccionesGeo={fraccionesConSM}
                   ciudadanos={ciudadanosGeo}
-                  selectedSeccion={seccionMapa ? Number(seccionMapa) : null}
+                  selectedSeccion={!isCaminata && seccionMapa ? Number(seccionMapa) : null}
                   onSelectSeccion={sec => { setSeccionMapa(String(sec.seccion)); setFocusCoords(null); }}
                   spName={fullName(user)}
                   focusCoords={focusCoords}
@@ -1686,7 +1711,14 @@ const Coordinador = () => {
                   mercadoBySec={mercadoBySec}
                   movilizadoresBySec={mobilizerProgress.bySection}
                   electoralModeExternal={electoralMode}
-                  onElectoralModeChange={setElectoralMode}
+                  onElectoralModeChange={handleLayerChange}
+                  hasCaminata
+                  caminataPointId={caminata.selectedPointId}
+                  onCaminataPointChange={selectCaminataPoint}
+                  caminataFocusRequest={caminata.focusRequest}
+                  caminataPlan={caminata.plan}
+                  caminataBottomInsetRatio={isMobile ? (sheetSnap === 'half' ? 0.5 : sheetSnap === 'full' ? 0.97 : 0) : 0}
+                  caminataBottomInsetPx={isMobile && sheetSnap === 'peek' ? 84 : 0}
                   initialStyle="claro"
                   gestureHandling="greedy"
                   readOnly
@@ -1877,6 +1909,18 @@ const Coordinador = () => {
 
               {/* ── Contenido scrollable ────────────────────────────────── */}
               <div className="flex-1 overflow-y-auto overscroll-contain p-3 space-y-3" style={!isMobile ? { minWidth: 300 } : {}}>
+                {isCaminata && (
+                  <>
+                    <div className="flex items-center justify-between gap-2">
+                      <p className="text-xs text-slate-600">Recorrido municipal · polígonos de tu sector</p>
+                      <button type="button" onClick={() => setElectoralMode(null)} className="min-h-[44px] text-xs font-semibold text-rose-900 underline">Ver territorial</button>
+                    </div>
+                    <CaminataRegeneracionPanel selectedPointId={caminata.selectedPointId}
+                      onSelectPoint={selectCaminataPoint} onShowAll={showCaminata}
+                      plan={caminata.plan} routeMode={caminata.routeMode} onRouteModeChange={caminata.changeRouteMode}
+                      planner={{ ...caminata, changeDay: changeCaminataDay }} />
+                  </>
+                )}
 
                 {electoralMode === 'semaforo_mov' && (
                   <MobilizerProgress progress={mobilizerProgress} sector={user.poligono} section={seccionMapa}
@@ -1889,7 +1933,7 @@ const Coordinador = () => {
                   const semColor = p =>
                     p >= 90 ? '#16A34A' : p >= 75 ? '#65A30D' : p >= 50 ? '#CA8A04' : p >= 25 ? '#EA580C' : '#DC2626';
                   const semLabel = (p, nd) =>
-                    nd ? 'Sin entregas' : p >= 90 ? 'Excelente' : p >= 75 ? 'Bien' : p >= 50 ? 'Regular' : p >= 25 ? 'Bajo' : 'Crítico';
+                    nd ? 'Sin impresiones' : p >= 90 ? 'Excelente' : p >= 75 ? 'Bien' : p >= 50 ? 'Regular' : p >= 25 ? 'Bajo' : 'Crítico';
 
                   const SCALE = [
                     { label: 'Excelente', range: '≥ 90%',  color: '#16A34A' },
@@ -1909,8 +1953,8 @@ const Coordinador = () => {
                     );
 
                     const comprobadas = comprobadasMongo[r.seccion] ?? r.comprobadas;
-                    const pct    = r.entregadas_sp > 0 ? (comprobadas / r.entregadas_sp) * 100 : 0;
-                    const noData = (r.entregadas_sp || 0) === 0;
+                    const pct    = r.impresiones > 0 ? (comprobadas / r.impresiones) * 100 : 0;
+                    const noData = (r.impresiones || 0) === 0;
                     const barColor    = noData ? '#9CA3AF' : semColor(pct);
                     const statusLabel = semLabel(pct, noData);
 
@@ -1937,7 +1981,7 @@ const Coordinador = () => {
                         <div className="grid grid-cols-2 gap-1.5">
                           {[
                             { label: 'Afiliados',      v: r.afiliados,            bg: 'bg-slate-50 border border-slate-100', txt: 'text-slate-700',   lbl: 'text-slate-400' },
-                            { label: 'Entregadas SP',  v: r.entregadas_sp,        bg: 'bg-amber-50',                         txt: 'text-amber-700',   lbl: 'text-amber-500' },
+                            { label: 'Total de credenciales',  v: r.impresiones,        bg: 'bg-amber-50',                         txt: 'text-amber-700',   lbl: 'text-amber-500' },
                             { label: 'Comprobadas',    v: comprobadas,            bg: 'bg-emerald-50',                       txt: 'text-emerald-700', lbl: 'text-emerald-600' },
                             { label: 'En stock',       v: r.en_stock,             bg: 'bg-blue-50',                          txt: 'text-blue-700',    lbl: 'text-blue-500' },
                             { label: 'Sin entregar',   v: r.sin_entregar,         bg: 'bg-red-50',                           txt: 'text-red-700',     lbl: 'text-red-400' },
@@ -1973,23 +2017,23 @@ const Coordinador = () => {
 
                   // ── Vista sector completo ───────────────────────────────
                   const afRows         = AFILIACION.filter(r => Number(r.sp) === Number(user.poligono));
-                  const totEntregadas  = afRows.reduce((s, r) => s + (r.entregadas_sp || 0), 0);
+                  const totImpresas  = afRows.reduce((s, r) => s + (r.impresiones || 0), 0);
                   const totComprobadas = afRows.reduce((s, r) => s + ((comprobadasMongo[r.seccion] ?? r.comprobadas) || 0), 0)
                                        + (comprobadasSp0[user.poligono] ?? 0);
                   const totAfiliados   = afRows.reduce((s, r) => s + (r.afiliados     || 0), 0);
-                  const pct    = totEntregadas > 0 ? (totComprobadas / totEntregadas) * 100 : 0;
-                  const noData = totEntregadas === 0;
+                  const pct    = totImpresas > 0 ? (totComprobadas / totImpresas) * 100 : 0;
+                  const noData = totImpresas === 0;
                   const barColor    = noData ? '#9CA3AF' : semColor(pct);
                   const statusLabel = semLabel(pct, noData);
 
                   const breakdown = afRows
-                    .filter(r => (r.entregadas_sp || 0) > 0)
+                    .filter(r => (r.impresiones || 0) > 0)
                     .map(r => ({
                       key:           r.seccion,
                       label:         `Sec. ${r.seccion}`,
-                      entregadas_sp: r.entregadas_sp,
+                      impresiones: r.impresiones,
                       comprobadas:   comprobadasMongo[r.seccion] ?? r.comprobadas,
-                      pct:           ((comprobadasMongo[r.seccion] ?? r.comprobadas) / r.entregadas_sp) * 100,
+                      pct:           ((comprobadasMongo[r.seccion] ?? r.comprobadas) / r.impresiones) * 100,
                     }))
                     .sort((a, b) => a.pct - b.pct);
 
@@ -2000,7 +2044,7 @@ const Coordinador = () => {
                         <div className="flex items-start justify-between gap-2">
                           <div>
                             <p className="text-[9px] font-bold uppercase tracking-[0.14em] text-slate-400 leading-none mb-1">Entrega de credenciales</p>
-                            <p className="text-xs font-bold text-slate-800 leading-snug">Entregadas SP vs Comprobadas</p>
+                            <p className="text-xs font-bold text-slate-800 leading-snug">Total de credenciales vs Comprobadas</p>
                           </div>
                           <span className="text-[9px] font-bold px-2 py-1 rounded-full whitespace-nowrap flex-shrink-0 text-white"
                             style={{ backgroundColor: barColor }}>{statusLabel}</span>
@@ -2018,8 +2062,8 @@ const Coordinador = () => {
                           <p className="text-sm font-black tabular-nums text-slate-700">{fmt(totAfiliados)}</p>
                         </div>
                         <div className="bg-amber-50 rounded-xl p-2 text-center">
-                          <p className="text-[8px] font-bold uppercase tracking-widest text-amber-500 leading-none mb-1">Entregadas</p>
-                          <p className="text-sm font-black tabular-nums text-amber-700">{fmt(totEntregadas)}</p>
+                          <p className="text-[8px] font-bold uppercase tracking-widest text-amber-500 leading-none mb-1">Total de credenciales</p>
+                          <p className="text-sm font-black tabular-nums text-amber-700">{fmt(totImpresas)}</p>
                         </div>
                         <div className="bg-emerald-50 rounded-xl p-2 text-center">
                           <p className="text-[8px] font-bold uppercase tracking-widest text-emerald-600 leading-none mb-1">Comprobadas</p>
@@ -2060,7 +2104,7 @@ const Coordinador = () => {
                                   <div className="flex items-center justify-between mb-0.5">
                                     <span className="text-[10px] font-semibold text-slate-700">{row.label}</span>
                                     <div className="flex items-center gap-1.5">
-                                      <span className="text-[9px] text-slate-400 tabular-nums">{fmt(row.comprobadas)}/{fmt(row.entregadas_sp)}</span>
+                                      <span className="text-[9px] text-slate-400 tabular-nums">{fmt(row.comprobadas)}/{fmt(row.impresiones)}</span>
                                       <span className="text-[9px] font-bold tabular-nums min-w-[2rem] text-right" style={{ color: rc }}>{row.pct.toFixed(0)}%</span>
                                     </div>
                                   </div>
@@ -2266,7 +2310,7 @@ const Coordinador = () => {
                 })()}
 
                 {/* ── Capa activa: Resultados electorales ─────────────────── */}
-                {electoralMode && electoralMode !== 'semaforo_cred' && electoralMode !== 'semaforo_mercado' && electoralMode !== 'semaforo_mov' && (() => {
+                {electoralMode && electoralMode !== CAMINATA_MODE && electoralMode !== 'semaforo_cred' && electoralMode !== 'semaforo_mercado' && electoralMode !== 'semaforo_mov' && (() => {
                   if (!electoralStats) return (
                     <div className="space-y-2">
                       <div className="rounded-xl border border-dashed border-slate-200 p-4 text-center">

@@ -269,6 +269,37 @@ export default function MoviladoresGestion() {
   } = useForm();
 
   const values = watch();
+  const curpToCheck = String(values.curp || '').trim().toUpperCase();
+  const [curpCheck, setCurpCheck] = useState({ curp: '', state: 'idle' });
+  const curpState = curpCheck.curp === curpToCheck ? curpCheck.state : 'idle';
+
+  useEffect(() => {
+    if (!CURP_REGEX.test(curpToCheck)) return;
+    let active = true;
+    setCurpCheck({ curp: curpToCheck, state: 'loading' });
+    const timeout = setTimeout(() => {
+      active = false;
+      setCurpCheck({ curp: curpToCheck, state: 'error' });
+    }, 12000);
+    const debounce = setTimeout(async () => {
+      try {
+        const { data, error } = await supabaseStorage.from('ciudadania')
+          .select('id, puesto').eq('curp', curpToCheck).maybeSingle();
+        if (!active) return;
+        setCurpCheck({ curp: curpToCheck, state: error ? 'error' : !data ? 'available'
+          : data.puesto?.toUpperCase() === 'BENEFICIARIO' ? 'beneficiary' : 'duplicate' });
+      } catch {
+        if (active) setCurpCheck({ curp: curpToCheck, state: 'error' });
+      } finally {
+        if (active) clearTimeout(timeout);
+      }
+    }, 350);
+    return () => {
+      active = false;
+      clearTimeout(debounce);
+      clearTimeout(timeout);
+    };
+  }, [curpToCheck]);
 
   // ── SM loader ──────────────────────────────────────────────────────────────
   useEffect(() => {
@@ -545,8 +576,18 @@ export default function MoviladoresGestion() {
                     maxLength={18}
                     placeholder="GALO800101HMCRZN09"
                     autoComplete="off"
-                    className={`${cx(errors.curp, !!values.curp)} uppercase tracking-wider`}
+                    aria-describedby="mgs-curp-check"
+                    aria-invalid={!!errors.curp || curpState === 'duplicate'}
+                    className={`${cx(errors.curp || curpState === 'duplicate', curpState === 'available')} uppercase tracking-wider`}
                   />
+                  <div id="mgs-curp-check" aria-live="polite" className={`mt-2 text-xs ${curpState === 'duplicate' ? 'text-red-700' : curpState === 'available' ? 'text-emerald-700' : 'text-slate-600'}`}>
+                    {curpState === 'loading' && <span className="flex items-center gap-2"><span aria-hidden="true" className="h-3 w-3 rounded-full border-2 border-slate-200 border-t-blue-600 animate-spin" />Buscando CURP en el sistema…</span>}
+                    {curpState === 'duplicate' && 'Esta CURP ya está registrada en el sistema. No se puede crear otro registro.'}
+                    {curpState === 'beneficiary' && 'Esta CURP ya existe como beneficiario. Puedes continuar: al guardar se actualizarán sus datos y se convertirá a movilizador.'}
+                    {curpState === 'available' && 'CURP no registrada. Puedes continuar con la captura.'}
+                    {curpState === 'error' && 'No se pudo consultar la CURP. Se verificará nuevamente al guardar.'}
+                    {curpState === 'idle' && (curpToCheck.length === 18 ? 'Revisa el formato de la CURP para poder consultarla.' : 'Al completar la CURP se comprobará si ya está registrada.')}
+                  </div>
                 </Field>
               </div>
               <Field label="Teléfono" error={errors.telefono_1} required>

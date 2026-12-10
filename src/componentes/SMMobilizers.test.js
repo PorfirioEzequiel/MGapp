@@ -13,14 +13,16 @@ const progress = count => ({ loaded: true, bySM: {
   otra: [{ id: 99, name: 'Otra SM' }],
 } });
 
-test.each([0, 3, 10, 12])('muestra %i de diez y una lista del mismo tamaño sin modificar la card', count => {
+test.each([[0, 0], [3, 15], [10, 50], [20, 100], [24, 100]])('muestra %i de veinte y una lista del mismo tamaño sin modificar la card', (count, expectedPct) => {
   render(<SMMobilizers sm={sm} progress={progress(count)} />);
   const card = screen.getByRole('region', { name: 'Movilizadores de SM prueba' });
   const content = card.innerHTML;
   const button = within(card).getByRole('button', { name: 'Ver listado de movilizadores de SM prueba' });
-  expect(card).toHaveTextContent(`${count} de 10`);
+  expect(card).toHaveTextContent(`${count} de 20`);
   expect(card).not.toHaveTextContent(/mínimo|MGS/);
-  expect(within(card).getByRole('progressbar')).toHaveAttribute('aria-valuenow', String(Math.min(count * 10, 100)));
+  const bar = within(card).getByRole('progressbar');
+  expect(bar).toHaveAttribute('aria-valuenow', String(expectedPct));
+  expect(bar).toHaveAttribute('aria-valuetext', `${count} de 20 movilizadores`);
   fireEvent.click(button);
   const dialog = screen.getByRole('dialog', { name: 'MOVILIZADORES' });
   expect(button).toHaveAttribute('aria-expanded', 'true');
